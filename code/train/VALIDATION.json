@@ -1,0 +1,11 @@
+{
+  "syntax_check": "PASS",
+  "isolated_prepare_test": "PASS",
+  "original_collection_authority_builder": "PASS",
+  "first_32_tasks_match_backup_source_root_context_scaffold_budget_mask_and_tier": true,
+  "historical_replay_copied": false,
+  "gpu_execution_of_unified_package": "NOT_RUN",
+  "native_terminal_tree_backup_verified": false,
+  "paper_reproduction_verified": false,
+  "test_script": "outputs/test_unified_prepare.py"
+}

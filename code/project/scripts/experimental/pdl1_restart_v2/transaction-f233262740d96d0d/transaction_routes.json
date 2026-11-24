@@ -1,0 +1,54 @@
+{
+  "contract": "PDL1_RESTART_V2_TRANSACTION_ROUTES",
+  "routes": {
+    "advance_generation4_v3_counterfactual_parent_fallback.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/training-routes-469c621eae9ef459/fallback_route_entry.py",
+      "sha256": "7d70c8909371e5396b3f6c1355642f045bcbdf8bcb2f7ad446f15e6cbc8438b0"
+    },
+    "build_generation4_reward_v4_no_anchor_semantic_replay.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/private-replay-48f6ed58920755f2/private_semantic_replay.py",
+      "sha256": "48f6ed58920755f203c3a413a6ea38ba659d1e867b5c304702408d4c7ee2b6e5"
+    },
+    "build_generation4_v3_counterfactual_branch_plan.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/collection-b54ca3e39b63a82c/visit_plan_adapter.py",
+      "sha256": "eb82ba46b358143ef4c19297decfe56f7f8657236070a9e0abdd90f10916bc68"
+    },
+    "build_generation4_v3_counterfactual_cumulative_training_manifest.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/data-routes-b5194d4e223dc92c/cumulative_route_entry.py",
+      "sha256": "f631577d3f3127d9f10b1e4cd454c7686c0bb0aee546f93372de5c73894c88ae"
+    },
+    "compile_generation4_v3_counterfactual_training_snapshot.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/data-routes-b5194d4e223dc92c/compiler_route_entry.py",
+      "sha256": "f403b5256305b8a57732d2c9a7b45de37d3e57deb9b109bf51ea263cd1b172fe"
+    },
+    "materialize_generation4_reward_v4_no_anchor_semantic_tensors.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/root-binding-61dfdcc01ddc59a7/semantic_fragment_route.py",
+      "sha256": "4de2f8ef486553c8b81601bcea28bdecbaa3dc10ff44c89c9edcdc02d640c050"
+    },
+    "materialize_generation4_single_iteration_dynamic_root_tensors_v4.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/root-binding-61dfdcc01ddc59a7/dynamic_tensor_route.py",
+      "sha256": "b9ae31de18514c66c13f7a7e3e180713bc8f9fae17430c59abdcb96b964612be"
+    },
+    "materialize_generation4_v3_delayed_credit.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/private-delayed-0fde2d501382dd53/private_delayed_credit.py",
+      "sha256": "0fde2d501382dd5399cc18207725389d53bd6c376ea7f54e9d487a91168ca342"
+    },
+    "merge_generation4_v3_counterfactual_credit.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/merge-route-f59e1dfa5042edd8/merge_credit_route.py",
+      "sha256": "ca341ac3f98bf0c69c058c181fb17c008f1f180afe86c6498d6981ed47d76a60"
+    },
+    "promote_generation4_v3_counterfactual_isolated.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/training-routes-469c621eae9ef459/promote_route_entry.py",
+      "sha256": "ebee9a529c7ec95f49a0f3f23f9b005ffd202f66a5d06fd5da3afa53633b47d8"
+    },
+    "run_generation4_reward_v4_no_anchor_search.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/value-capture-912d600afb908c3f/value_search_entry.py",
+      "sha256": "0ad3dec810c05ade24a7615050556c2608cbe40321054887b185a72e41dcd843"
+    },
+    "train_generation4_v3_counterfactual.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/experimental/pdl1_restart_v2/training-routes-469c621eae9ef459/train_route_entry.py",
+      "sha256": "caa4689d11e5628d3900feb54b2fc9a46387a366ea72a54c490587d41892ce48"
+    }
+  },
+  "training_enabled": true
+}

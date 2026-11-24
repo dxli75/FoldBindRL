@@ -1,0 +1,13 @@
+{
+  "rotamer_database": "/absolute/path/to/rotamer_database",
+  "receptor": "/absolute/path/to/receptor",
+  "scaffold_root": "/absolute/path/to/scaffold_root",
+  "esmfold_python": "/absolute/path/to/esmfold_python",
+  "esmfold_hub": "/absolute/path/to/esmfold_hub",
+  "boltz_python": "/absolute/path/to/boltz_python",
+  "boltz_entry": "/absolute/path/to/boltz_entry",
+  "boltz_cache": "/absolute/path/to/boltz_cache",
+  "dssp_binary": "/absolute/path/to/dssp_binary",
+  "dssp_dictionary": "/absolute/path/to/dssp_dictionary",
+  "dssp_resources": "/absolute/path/to/dssp_resources"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "HISTORICAL_LOCKED_TEST_REPLAY_NOT_NEW_HELDOUT_EVIDENCE",
+  "source_context_id": "cb3473f9dcfc85fcc8ce6f46d5b1da0456ab4d5e21b3aee6bfb83d9e2ff06d3d",
+  "original_alias_map_contains_selected_context": false,
+  "original_provider_branch": "source context, runtime_queryable_only, empty packing_alternatives",
+  "excluded": [
+    "rotamer statistics",
+    "historical packing evidence",
+    "other-target resources"
+  ],
+  "files": {
+    "cache/generalized_scaffold_pose_contexts/3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218.json": "3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218",
+    "cache/generation4_mcts_root_portfolios/b0fa01856c0693ff40959c2d5b64a87f6acad742145f0bcd2dd6fb10ee2f0311.json": "b0fa01856c0693ff40959c2d5b64a87f6acad742145f0bcd2dd6fb10ee2f0311",
+    "cache/geometry_bound_design_position_masks/efa4458ee12862f26842f0b8c40e97ca56a70f3f7dae17699419465b55bc6f85.json": "2a9584a5a5be2dfdd553a9e6016b9610f67b7a87ee4ec54c461ef8c4069fddf4",
+    "cache/interaction_fields/de992963c0ed2f23c5104ec342c369b53fa012a87fc23257df85072d7908687d.json": "27da047fe5c8a430c4a55670fee759a4ea03a0e02985a272d8d32f45db130705",
+    "cache/terminal_workplans/4926c303b3947127c882ff52d425e354d8d51c096e15b403f01e2ba2af57662b.json": "4926c303b3947127c882ff52d425e354d8d51c096e15b403f01e2ba2af57662b",
+    "resources/target_patches/pdl1_generic_v1/design_patch.yaml": "0c4d2a4716fc2ccfd31fd607e30516fc9d534e35774df187196fb52375bd5726",
+    "resources/targets/pdl1_generic_v1/manifests/target_manifest.json": "b717e266adac071ef29e98b9a73d917381a693501c96883b28cdb59de75fbc0c"
+  }
+}

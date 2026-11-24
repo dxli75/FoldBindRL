@@ -1,0 +1,59 @@
+spec_version: 1.0.0
+
+target:
+  target_id: her2_ecd_affibody_site_v1
+  source_structure: resources/targets/her2_ecd_affibody_site_v1/normalized/clean_her2_ecd_affibody_site_v1.pdb
+
+binding_site:
+  mode: explicit_residues
+  receptor_chain: A
+  residues:
+    - '363'
+    - '364'
+    - '366'
+    - '367'
+    - '370'
+    - '386'
+    - '387'
+    - '388'
+    - '389'
+    - '390'
+    - '392'
+    - '393'
+    - '395'
+    - '396'
+    - '418'
+    - '419'
+    - '420'
+    - '421'
+    - '425'
+    - '476'
+    - '477'
+    - '478'
+    - '492'
+    - '493'
+    - '494'
+    - '495'
+    - '496'
+    - '507'
+    - '508'
+scaffold_search:
+  topology: HHH
+  minimum_length: 45
+  maximum_length: 75
+  prefilter_limit: 512
+
+pose_search:
+  separation_minimum: 6.0
+  separation_maximum: 24.0
+  coarse_pose_limit: 200000
+  refine_pose_limit: 512
+
+interaction:
+  target_rotamers_required: true
+  directional_hydrogen_bonds_required: true
+
+selection:
+  output_context_count: 32
+  maximum_sequence_identity: 0.90
+  maximum_per_structural_cluster: 2

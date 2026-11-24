@@ -1,0 +1,24 @@
+# FoldBindRL MCTSState示例
+#
+# 该文件只包含动态搜索状态。
+#
+# 注意它没有保存：
+# scaffold、pose、graphs、opportunity或legal mask。
+
+schema_version: "1.0.0-dev0"
+
+context_id: "example_context_pose_001"
+
+# 当前搜索状态序列。
+sequence: "ASDE"
+
+# SHA-256将在正式对象序列化时自动生成。
+sequence_hash: "3c97b35c9c246b60c9bfa0f27ec1d0093d5ca6f5c4d1512a156128833a39824b"
+
+mutation_history:
+  - step_index: 1
+    position: 2
+    from_amino_acid: "C"
+    to_amino_acid: "S"
+
+remaining_budget: 15

@@ -1,0 +1,962 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT="${PROJECT:-/public/ldx/x_proj/FoldBindRL_next}"
+PYTHON="${PYTHON:-/public/ldx/program/miniconda3/envs/foldbindrl_main_v2/bin/python}"
+
+STAGE="120F30E_R9F_C3_R8C13_R46_R14_R2_R2"
+STAMP="$(date +%Y%m%d_%H%M%S)"
+OUT="$PROJECT/outputs/diagnostics/${STAGE}_freeze_gpu_continuation_runtime_${STAMP}"
+REPORT="$OUT/r46_r14_r2_r2_runtime_preflight.json"
+DETAILS="$OUT/r46_r14_r2_r2_runtime_preflight.txt"
+FROZEN_ENV="$OUT/r46_r14_runtime.env"
+FROZEN_COMMAND="$OUT/r46_r14_frozen_execution_command.sh"
+GPU_SNAPSHOT="$OUT/nvidia_smi_gpu_inventory.txt"
+
+mkdir -p "$OUT"
+
+fail() {
+    local rc="$1"
+    shift
+    echo "ERROR=$*"
+    exit "$rc"
+}
+
+LATEST_R14R1R1="$(
+  find "$PROJECT/outputs/diagnostics" -maxdepth 1 -type d \
+    -name '120F30E_R9F_C3_R8C13_R46_R14_R1_R1_resolve_intermediate_wave_and_inventory_semantics_*' \
+    -printf '%T@ %p\n' 2>/dev/null \
+  | sort -nr | head -1 | cut -d' ' -f2-
+)"
+LATEST_R12="$(
+  find "$PROJECT/outputs/diagnostics" -maxdepth 1 -type d \
+    -name '120F30E_R9F_C3_R8C13_R46_R13_R2_R12_original_provenance_backed_pair_no_write_preflight_*' \
+    -printf '%T@ %p\n' 2>/dev/null \
+  | sort -nr | head -1 | cut -d' ' -f2-
+)"
+LATEST_R1="$(
+  find "$PROJECT/outputs/diagnostics" -maxdepth 1 -type d \
+    -name '120F30E_R9F_C3_R8C13_R46_R13_R2_R1_single_event_terminal_view_preflight_*' \
+    -printf '%T@ %p\n' 2>/dev/null \
+  | sort -nr | head -1 | cut -d' ' -f2-
+)"
+LATEST_PACKING_FEATURE="$(
+  find "$PROJECT/outputs/diagnostics" -maxdepth 1 -type d \
+    -name '120F30E_R9F_C3_R8C13_R46_R14_R2_R1_R2_parameter_precise_packing_feature_resolution_*' \
+    -printf '%T@ %p\n' 2>/dev/null \
+  | sort -nr | head -1 | cut -d' ' -f2-
+)"
+
+[ -n "${LATEST_R14R1R1:-}" ] && [ -d "$LATEST_R14R1R1" ] \
+  || fail 2 "R46_R14_R1_R1_RUN_DIR_NOT_FOUND"
+[ -n "${LATEST_R12:-}" ] && [ -d "$LATEST_R12" ] \
+  || fail 2 "R46_R13_R2_R12_RUN_DIR_NOT_FOUND"
+[ -n "${LATEST_R1:-}" ] && [ -d "$LATEST_R1" ] \
+  || fail 2 "R46_R13_R2_R1_RUN_DIR_NOT_FOUND"
+[ -n "${LATEST_PACKING_FEATURE:-}" ] && [ -d "$LATEST_PACKING_FEATURE" ] \
+  || fail 2 "R46_R14_R2_R1_R2_RUN_DIR_NOT_FOUND"
+
+R14_REPORT="$LATEST_R14R1R1/r46_r14_r1_r1_lineage_inventory.json"
+R14_MAPPING_ENV="$LATEST_R14R1R1/r46_r14_exact_runner_mapping.env"
+R12_ENV="$LATEST_R12/preflight.env"
+BASE_ENV="$LATEST_R1/preflight.env"
+PACKING_FEATURE_REPORT="$LATEST_PACKING_FEATURE/r46_r14_r2_r1_r2_resolution.json"
+PACKING_FEATURE_ENV="$LATEST_PACKING_FEATURE/r46_r14_packing_feature.env"
+CONT_RUNNER="$PROJECT/scripts/diagnostics/run_gpu3_interleaved_continuation_wave.py"
+CONT_MODULE="$PROJECT/src/foldbindrl/mcts/interleaved_wave_continuation.py"
+
+for f in "$R14_REPORT" "$R14_MAPPING_ENV" "$R12_ENV" "$BASE_ENV" \
+         "$PACKING_FEATURE_REPORT" "$PACKING_FEATURE_ENV" \
+         "$CONT_RUNNER" "$CONT_MODULE"; do
+  [ -s "$f" ] || fail 2 "REQUIRED_INPUT_NOT_FOUND:$f"
+done
+
+"$PYTHON" - "$R14_REPORT" "$PACKING_FEATURE_REPORT" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1]))
+p=json.load(open(sys.argv[2]))
+if not d.get("continuation_runner_input_mapping_ready"):
+    raise SystemExit("R14_R1_R1 exact runner mapping is not ready")
+if not d.get("current_binding_exact"):
+    raise SystemExit("R14_R1_R1 current lineage binding is not exact")
+if not d.get("only_backed_roots_differ"):
+    raise SystemExit("R14_R1_R1 backed-root inventory distinction is not exact")
+if not p.get("packing_feature_artifact_resolved"):
+    raise SystemExit("R14_R2_R1_R2 packing feature artifact is not resolved")
+if p.get("required_contract")!="packing-policy-value-feature-collection-v1":
+    raise SystemExit("R14_R2_R1_R2 packing feature contract differs")
+if p.get("parameter_specific_loader_count")!=1:
+    raise SystemExit("R14_R2_R1_R2 parameter-specific loader count differs")
+PY
+
+# Reuse the exact physical/scaffold/runtime artifact authorities already proven
+# by R12. These are sourced only to expose paths; this stage performs no search.
+# shellcheck disable=SC1090
+source "$BASE_ENV"
+# shellcheck disable=SC1090
+source "$R12_ENV"
+# shellcheck disable=SC1090
+source "$R14_MAPPING_ENV"
+# shellcheck disable=SC1090
+source "$PACKING_FEATURE_ENV"
+
+# Read-only GPU inventory. No process is killed, paused, or modified.
+if command -v nvidia-smi >/dev/null 2>&1; then
+  nvidia-smi \
+    --query-gpu=index,uuid,name,memory.total,memory.used,utilization.gpu \
+    --format=csv,noheader,nounits \
+    >"$GPU_SNAPSHOT" 2>&1 || true
+else
+  echo "NVIDIA_SMI_NOT_FOUND" >"$GPU_SNAPSHOT"
+fi
+
+PYTHONPATH="$PROJECT/src:$PROJECT" \
+"$PYTHON" - \
+  "$PROJECT" \
+  "$R14_REPORT" \
+  "$R14_MAPPING_ENV" \
+  "$R12_ENV" \
+  "$BASE_ENV" \
+  "$PACKING_FEATURE_REPORT" \
+  "$PACKING_FEATURE_ENV" \
+  "$CONT_RUNNER" \
+  "$CONT_MODULE" \
+  "$GPU_SNAPSHOT" \
+  "$OUT" \
+  >"$REPORT" <<'PY'
+from __future__ import annotations
+
+import ast
+import hashlib
+import json
+import os
+import pathlib
+import re
+import shlex
+import sys
+from typing import Any
+
+P=pathlib.Path(sys.argv[1]).resolve()
+R14_REPORT=pathlib.Path(sys.argv[2]).resolve()
+R14_MAPPING_ENV=pathlib.Path(sys.argv[3]).resolve()
+R12_ENV=pathlib.Path(sys.argv[4]).resolve()
+BASE_ENV=pathlib.Path(sys.argv[5]).resolve()
+PACKING_FEATURE_REPORT=pathlib.Path(sys.argv[6]).resolve()
+PACKING_FEATURE_ENV=pathlib.Path(sys.argv[7]).resolve()
+RUNNER=pathlib.Path(sys.argv[8]).resolve()
+CONT_MODULE=pathlib.Path(sys.argv[9]).resolve()
+GPU_SNAPSHOT=pathlib.Path(sys.argv[10]).resolve()
+OUT=pathlib.Path(sys.argv[11]).resolve()
+
+def obj(path:pathlib.Path)->dict:
+    x=json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(x,dict):
+        raise RuntimeError(f"expected JSON object: {path}")
+    return x
+
+def sha(path:pathlib.Path)->str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def load_env(path:pathlib.Path)->dict[str,str]:
+    result={}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line=line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key,value=line.split("=",1)
+        value=value.strip()
+        if len(value)>=2 and value[0]==value[-1]=="'":
+            value=value[1:-1].replace("'\"'\"'","'")
+        result[key]=value
+    return result
+
+def as_path(value,name):
+    if not value:
+        raise RuntimeError(f"{name} is absent")
+    path=pathlib.Path(value).resolve()
+    if not path.exists():
+        raise RuntimeError(f"{name} path does not exist: {path}")
+    return path
+
+def recursive_values(doc:Any,key:str):
+    values=[]
+    if isinstance(doc,dict):
+        if key in doc:
+            values.append(doc[key])
+        for value in doc.values():
+            values.extend(recursive_values(value,key))
+    elif isinstance(doc,list):
+        for value in doc:
+            values.extend(recursive_values(value,key))
+    return values
+
+def runner_cli(source,tree):
+    rows=[]
+    for node in ast.walk(tree):
+        if not isinstance(node,ast.Call):
+            continue
+        if not (
+            isinstance(node.func,ast.Attribute)
+            and node.func.attr=="add_argument"
+        ):
+            continue
+        args=[]
+        for arg in node.args:
+            try:
+                args.append(ast.literal_eval(arg))
+            except Exception:
+                args.append(ast.get_source_segment(source,arg) or ast.unparse(arg))
+        kwargs={}
+        for kw in node.keywords:
+            try:
+                kwargs[kw.arg]=ast.literal_eval(kw.value)
+            except Exception:
+                kwargs[kw.arg]=ast.get_source_segment(source,kw.value) or ast.unparse(kw.value)
+        rows.append({"line":node.lineno,"args":args,"kwargs":kwargs})
+    return rows
+
+def option_row(cli,opt):
+    matches=[
+        row for row in cli
+        if opt in row["args"]
+    ]
+    if len(matches)!=1:
+        raise RuntimeError(f"runner CLI option {opt} count={len(matches)}")
+    return matches[0]
+
+def default_for(cli,opt):
+    row=option_row(cli,opt)
+    return row["kwargs"].get("default")
+
+def resolve_scalar(doc:dict,cli,opt,field,kind):
+    values=[
+        v for v in recursive_values(doc,field)
+        if isinstance(v,(int,float)) and not isinstance(v,bool)
+    ]
+    unique=[]
+    for v in values:
+        if v not in unique:
+            unique.append(v)
+    default=default_for(cli,opt)
+
+    if len(unique)==1:
+        value=unique[0]
+        method=f"SOURCE_WAVE_FIELD:{field}"
+    elif len(unique)>1:
+        # Same wave can contain per-root or nested records. For run-level
+        # scalars, differing values are ambiguous and must not be guessed.
+        raise RuntimeError(
+            f"source wave {field} has multiple numeric values: {unique}"
+        )
+    elif default is not None:
+        value=default
+        method=f"RUNNER_ARGPARSE_DEFAULT:{opt}"
+    else:
+        raise RuntimeError(
+            f"cannot resolve runtime scalar {field}/{opt}"
+        )
+
+    if kind=="int":
+        value=int(value)
+        if value <= 0:
+            raise RuntimeError(f"{field} must be positive: {value}")
+    elif kind=="float":
+        value=float(value)
+        if value <= 0.0:
+            raise RuntimeError(f"{field} must be positive: {value}")
+    return value,method,default
+
+r14=obj(R14_REPORT)
+mapping=load_env(R14_MAPPING_ENV)
+r12_env=load_env(R12_ENV)
+base_env=load_env(BASE_ENV)
+packing_feature_report=obj(PACKING_FEATURE_REPORT)
+packing_feature_env=load_env(PACKING_FEATURE_ENV)
+merged_env={**base_env,**r12_env}
+
+required_mapping=(
+    "R14_SOURCE_WAVE_MANIFEST",
+    "R14_SOURCE_WAVE_SHA256",
+    "R14_SEARCH_WORKPLAN",
+    "R14_SEARCH_WORKPLAN_SHA256",
+    "R14_BACKUP_COMMIT",
+    "R14_BACKUP_COMMIT_SHA256",
+    "R14_HISTORICAL_TASK_WORKPLAN",
+    "R14_HISTORICAL_TASK_WORKPLAN_SHA256",
+    "R14_HISTORICAL_BACKUP_COMMIT",
+    "R14_HISTORICAL_BACKUP_COMMIT_SHA256",
+    "R14_CHECKPOINT_SHA256",
+)
+missing=[k for k in required_mapping if not mapping.get(k)]
+if missing:
+    raise RuntimeError("R14 mapping env missing: "+",".join(missing))
+
+source_wave=as_path(mapping["R14_SOURCE_WAVE_MANIFEST"],"R14_SOURCE_WAVE_MANIFEST")
+workplan=as_path(mapping["R14_SEARCH_WORKPLAN"],"R14_SEARCH_WORKPLAN")
+backup_commit=as_path(mapping["R14_BACKUP_COMMIT"],"R14_BACKUP_COMMIT")
+historical_workplan=as_path(
+    mapping["R14_HISTORICAL_TASK_WORKPLAN"],
+    "R14_HISTORICAL_TASK_WORKPLAN",
+)
+historical_commit=as_path(
+    mapping["R14_HISTORICAL_BACKUP_COMMIT"],
+    "R14_HISTORICAL_BACKUP_COMMIT",
+)
+
+for path,expected,label in (
+    (source_wave,mapping["R14_SOURCE_WAVE_SHA256"],"source wave"),
+    (workplan,mapping["R14_SEARCH_WORKPLAN_SHA256"],"search workplan"),
+    (backup_commit,mapping["R14_BACKUP_COMMIT_SHA256"],"backup commit"),
+    (historical_workplan,mapping["R14_HISTORICAL_TASK_WORKPLAN_SHA256"],"historical workplan"),
+    (historical_commit,mapping["R14_HISTORICAL_BACKUP_COMMIT_SHA256"],"historical backup commit"),
+):
+    if path.stem!=expected:
+        raise RuntimeError(
+            f"{label} path/SHA differs: {path.stem} != {expected}"
+        )
+
+wave_doc=obj(source_wave)
+workplan_doc=obj(workplan)
+backup_doc=obj(backup_commit)
+historical_doc=obj(historical_commit)
+
+target_values={
+    str(v) for v in (
+        wave_doc.get("target_id"),
+        workplan_doc.get("target_id"),
+        backup_doc.get("target_id"),
+    )
+    if v is not None
+}
+if len(target_values)!=1:
+    raise RuntimeError(f"target identity differs: {sorted(target_values)}")
+target_id=next(iter(target_values))
+
+checkpoint_values={
+    str(v) for v in (
+        wave_doc.get("checkpoint_sha256"),
+        backup_doc.get("checkpoint_sha256"),
+        mapping.get("R14_CHECKPOINT_SHA256"),
+    )
+    if v is not None
+}
+if len(checkpoint_values)!=1:
+    raise RuntimeError(
+        f"checkpoint identity differs: {sorted(checkpoint_values)}"
+    )
+checkpoint_sha=next(iter(checkpoint_values))
+
+runner_source=RUNNER.read_text(encoding="utf-8",errors="ignore")
+runner_tree=ast.parse(runner_source)
+cli=runner_cli(runner_source,runner_tree)
+cli_options=sorted({
+    str(arg)
+    for row in cli
+    for arg in row["args"]
+    if isinstance(arg,str) and arg.startswith("--")
+})
+
+required_cli=(
+    "--project-root","--target-id","--source-wave-manifest",
+    "--search-workplan","--backup-commit","--historical-task-workplan",
+    "--historical-backup-commit","--packing-feature-artifact",
+    "--packing-root-artifact","--context-artifact","--verified-context-artifact",
+    "--field-artifact","--rotamer-index-artifact","--geometry-audit",
+    "--scaffold-root","--receptor","--on-demand-candidate-limit",
+    "--on-demand-cumulative-probability","--physical-gpu-id",
+    "--simulations-per-root","--inference-batch-size",
+    "--terminal-candidate-budget","--maximum-candidates-per-root","--write",
+)
+missing_cli=[x for x in required_cli if x not in cli_options]
+if missing_cli:
+    raise RuntimeError(
+        "continuation runner missing expected CLI options: "
+        +",".join(missing_cli)
+    )
+
+# Resolve already-proven physical/scaffold inputs from R12/Base env.
+authority_names={
+    "packing_root_artifact":"PACKING_ROOT_ARTIFACT",
+    "context_artifact":"CONTEXT_ARTIFACT",
+    "verified_context_artifact":"VERIFIED_CONTEXT_ARTIFACT",
+    "field_artifact":"FIELD_ARTIFACT",
+    "rotamer_index_artifact":"ROTAMER_INDEX_ARTIFACT",
+    "geometry_audit":"GEOMETRY_AUDIT",
+    "scaffold_root":"SCAFFOLD_ROOT",
+    "receptor":"RECEPTOR",
+}
+runtime_paths={}
+for out_name,env_name in authority_names.items():
+    value=merged_env.get(env_name)
+    runtime_paths[out_name]=as_path(value,env_name)
+
+candidate_limit=int(merged_env.get("ON_DEMAND_CANDIDATE_LIMIT","0"))
+cumulative_probability=float(
+    merged_env.get("ON_DEMAND_CUMULATIVE_PROBABILITY","0")
+)
+if candidate_limit!=8:
+    raise RuntimeError(
+        f"on-demand candidate limit differs from proven R12 value: {candidate_limit}"
+    )
+if abs(cumulative_probability-0.95)>1e-12:
+    raise RuntimeError(
+        "on-demand cumulative probability differs from proven R12 value: "
+        +str(cumulative_probability)
+    )
+
+# Resolve packing-feature artifact. Prefer exact R12/Base env authority. If not
+# exported there, derive an exact content-addressed SHA/path from the source
+# wave/workplan and require a unique project file.
+# R14_R2_R1_R2 proved the exact parameter-specific packing feature artifact.
+# Do not perform any further autodiscovery in this stage.
+if not packing_feature_report.get("packing_feature_artifact_resolved"):
+    raise RuntimeError("packing feature provenance report is not resolved")
+if packing_feature_report.get("required_contract") != \
+   "packing-policy-value-feature-collection-v1":
+    raise RuntimeError("packing feature provenance contract differs")
+if packing_feature_report.get("parameter_specific_loader_count") != 1:
+    raise RuntimeError("packing feature parameter-specific loader count differs")
+
+required_packing_env=(
+    "R14_PACKING_FEATURE_ARTIFACT",
+    "R14_PACKING_FEATURE_ARTIFACT_SHA256",
+    "R14_PACKING_FEATURE_CONTRACT",
+)
+missing_packing_env=[
+    key for key in required_packing_env
+    if not packing_feature_env.get(key)
+]
+if missing_packing_env:
+    raise RuntimeError(
+        "packing feature env missing: "+",".join(missing_packing_env)
+    )
+
+packing_feature=as_path(
+    packing_feature_env["R14_PACKING_FEATURE_ARTIFACT"],
+    "R14_PACKING_FEATURE_ARTIFACT",
+)
+packing_feature_expected_sha=packing_feature_env[
+    "R14_PACKING_FEATURE_ARTIFACT_SHA256"
+]
+packing_feature_contract=packing_feature_env["R14_PACKING_FEATURE_CONTRACT"]
+
+if packing_feature_contract != "packing-policy-value-feature-collection-v1":
+    raise RuntimeError("packing feature env contract differs")
+if sha(packing_feature) != packing_feature_expected_sha:
+    raise RuntimeError("packing feature SHA differs from proven authority")
+if (
+    re.fullmatch(r"[0-9a-f]{64}",packing_feature.stem)
+    and packing_feature.stem != packing_feature_expected_sha
+):
+    raise RuntimeError("packing feature content-addressed path stem differs")
+
+packing_feature_doc=obj(packing_feature)
+if packing_feature_doc.get("contract") != packing_feature_contract:
+    raise RuntimeError("packing feature document contract differs")
+
+current_root_ids={
+    str(value)
+    for value in recursive_values(backup_doc,"root_id")
+    if value is not None
+}
+feature_root_ids={
+    str(value)
+    for value in recursive_values(packing_feature_doc,"root_id")
+    if value is not None
+}
+if len(current_root_ids)!=10:
+    raise RuntimeError(
+        f"current continuation root count={len(current_root_ids)}"
+    )
+if not current_root_ids <= feature_root_ids:
+    raise RuntimeError(
+        "packing feature artifact does not cover current 10 roots: "
+        +",".join(sorted(current_root_ids-feature_root_ids))
+    )
+
+selected_candidate=packing_feature_report.get("selected_candidate") or {}
+if str(selected_candidate.get("file_sha256")) != packing_feature_expected_sha:
+    raise RuntimeError("packing feature env/report SHA authority differs")
+if str(pathlib.Path(selected_candidate.get("path","")).resolve()) != str(packing_feature):
+    raise RuntimeError("packing feature env/report path authority differs")
+
+packing_feature_resolution="R46_R14_R2_R1_R2_PARAMETER_PRECISE_PROVENANCE"
+packing_feature_provenance_checks={
+    "loader_count_one":
+        packing_feature_report.get("parameter_specific_loader_count")==1,
+    "contract_exact":
+        packing_feature_contract=="packing-policy-value-feature-collection-v1",
+    "file_sha_exact":
+        sha(packing_feature)==packing_feature_expected_sha,
+    "document_contract_exact":
+        packing_feature_doc.get("contract")==packing_feature_contract,
+    "current_root_count_10":
+        len(current_root_ids)==10,
+    "feature_root_count_41":
+        len(feature_root_ids)==41,
+    "covers_current_10_roots":
+        current_root_ids <= feature_root_ids,
+    "resolution_method_exact":
+        packing_feature_report.get("resolution_method")
+        =="UNIQUE_PARAMETER_PRECISE_CONTRACT_AND_LINEAGE_CANDIDATE",
+}
+if not all(packing_feature_provenance_checks.values()):
+    raise RuntimeError(
+        "packing feature provenance checks differ: "
+        +json.dumps(packing_feature_provenance_checks,sort_keys=True)
+    )
+
+runtime_paths["packing_feature_artifact"]=packing_feature
+
+# Resolve run-level scalar parameters: preserve source-wave value if uniquely
+# present; otherwise freeze the audited argparse default.
+scalar_specs=(
+    ("physical_gpu_id","--physical-gpu-id","physical_gpu_id","int"),
+    ("simulations_per_root","--simulations-per-root","simulations_per_root","int"),
+    ("inference_batch_size","--inference-batch-size","inference_batch_size","int"),
+    ("terminal_candidate_budget","--terminal-candidate-budget","terminal_candidate_budget","int"),
+    ("maximum_candidates_per_root","--maximum-candidates-per-root","maximum_candidates_per_root","int"),
+)
+scalars={}
+scalar_resolution={}
+scalar_defaults={}
+for out_name,opt,field,kind in scalar_specs:
+    value,method,default=resolve_scalar(
+        wave_doc,cli,opt,field,kind
+    )
+    scalars[out_name]=value
+    scalar_resolution[out_name]=method
+    scalar_defaults[out_name]=default
+
+# Physical GPU3 is a frozen project contract.
+if scalars["physical_gpu_id"]!=3:
+    raise RuntimeError(
+        "physical GPU binding differs from project contract: "
+        +str(scalars["physical_gpu_id"])
+    )
+
+# Read-only GPU inventory.
+gpu_lines=[
+    line.strip()
+    for line in GPU_SNAPSHOT.read_text(
+        encoding="utf-8",errors="ignore"
+    ).splitlines()
+    if line.strip()
+]
+gpu3_rows=[]
+for line in gpu_lines:
+    parts=[x.strip() for x in line.split(",")]
+    if parts and parts[0]=="3":
+        gpu3_rows.append(parts)
+gpu3_present=(len(gpu3_rows)==1)
+if not gpu3_present:
+    raise RuntimeError(
+        "physical GPU3 not uniquely visible in nvidia-smi inventory"
+    )
+
+# Static GPU-binding contract. The runner uses device=cuda:0, so execution must
+# expose only physical GPU3 unless the audited GPU binding helper proves another
+# mapping. We freeze CUDA_VISIBLE_DEVICES=3 and require that the runner source
+# indeed requests physical GPU ID and cuda:0.
+gpu_source_checks={
+    "runner_calls_audit_physical_gpu_binding":
+        "audit_physical_gpu_binding(args.physical_gpu_id)" in runner_source,
+    "runner_loads_active_on_cuda0":
+        'device="cuda:0"' in runner_source
+        or "device='cuda:0'" in runner_source,
+    "runner_passes_physical_gpu_id_to_output":
+        "physical_gpu_id" in runner_source,
+}
+if not all(gpu_source_checks.values()):
+    raise RuntimeError(
+        "runner GPU binding source contract differs: "
+        +json.dumps(gpu_source_checks,sort_keys=True)
+    )
+
+cuda_visible_devices="3"
+
+# Candidate ledger must be reused, not reset. Audit source + source wave lineage
+# fields without executing the runner.
+ledger_source_checks={
+    "runner_mentions_candidate_ledger":
+        "candidate_ledger" in runner_source.lower()
+        or "ledger" in runner_source.lower(),
+    "runner_marks_candidate_ledger_reset_false":
+        '"candidate_ledger_reset": False' in runner_source
+        or "'candidate_ledger_reset': False" in runner_source,
+    "runner_calls_execute_resumable_search_wave":
+        "execute_resumable_search_wave(" in runner_source,
+}
+if not all(ledger_source_checks.values()):
+    raise RuntimeError(
+        "candidate ledger reuse source contract differs: "
+        +json.dumps(ledger_source_checks,sort_keys=True)
+    )
+
+ledger_shas=[]
+for key in (
+    "source_candidate_ledger_sha256",
+    "candidate_ledger_sha256",
+):
+    for value in recursive_values(wave_doc,key):
+        if (
+            isinstance(value,str)
+            and re.fullmatch(r"[0-9a-f]{64}",value)
+        ):
+            ledger_shas.append(value)
+ledger_shas=list(dict.fromkeys(ledger_shas))
+if len(ledger_shas)>1:
+    raise RuntimeError(
+        "source wave candidate ledger SHA is ambiguous: "
+        +json.dumps(ledger_shas)
+    )
+if len(ledger_shas)!=1:
+    raise RuntimeError(
+        "source wave must expose exactly one candidate ledger SHA; "
+        f"count={len(ledger_shas)}"
+    )
+candidate_ledger_sha=ledger_shas[0]
+
+ledger_candidates=[
+    path.resolve()
+    for path in P.rglob(f"{candidate_ledger_sha}.json")
+    if path.is_file()
+]
+ledger_candidates=list(dict.fromkeys(ledger_candidates))
+valid_ledger_candidates=[]
+for path in ledger_candidates:
+    try:
+        ledger_doc=obj(path)
+    except Exception:
+        continue
+    if ledger_doc.get("contract")!="interleaved-terminal-candidate-ledger-v1":
+        continue
+    if sha(path)!=candidate_ledger_sha:
+        continue
+    valid_ledger_candidates.append(path)
+
+if len(valid_ledger_candidates)!=1:
+    raise RuntimeError(
+        "candidate ledger SHA does not resolve one exact ledger artifact; "
+        f"candidate_count={len(valid_ledger_candidates)}"
+    )
+candidate_ledger_path=valid_ledger_candidates[0]
+
+# Freeze source tree / runtime artifact hashes.
+artifact_inventory={}
+for label,path in {
+    "source_wave":source_wave,
+    "search_workplan":workplan,
+    "backup_commit":backup_commit,
+    "historical_task_workplan":historical_workplan,
+    "historical_backup_commit":historical_commit,
+    "candidate_ledger":candidate_ledger_path,
+    "packing_feature_artifact":runtime_paths["packing_feature_artifact"],
+    "packing_root_artifact":runtime_paths["packing_root_artifact"],
+    "context_artifact":runtime_paths["context_artifact"],
+    "verified_context_artifact":runtime_paths["verified_context_artifact"],
+    "field_artifact":runtime_paths["field_artifact"],
+    "rotamer_index_artifact":runtime_paths["rotamer_index_artifact"],
+    "geometry_audit":runtime_paths["geometry_audit"],
+    "receptor":runtime_paths["receptor"],
+    "runner":RUNNER,
+    "continuation_module":CONT_MODULE,
+}.items():
+    if not path.exists():
+        raise RuntimeError(f"freeze input missing: {label}:{path}")
+    artifact_inventory[label]={
+        "path":str(path),
+        "sha256":sha(path),
+        "size":path.stat().st_size,
+    }
+
+# scaffold_root is a directory, not a single immutable file.
+scaffold_root=runtime_paths["scaffold_root"]
+if not scaffold_root.is_dir():
+    raise RuntimeError(f"scaffold root is not a directory: {scaffold_root}")
+
+# Freeze an explicit command. It is NOT executed in this stage.
+command_args=[
+    str(sys.executable),
+    str(RUNNER),
+    "--project-root",str(P),
+    "--target-id",target_id,
+    "--source-wave-manifest",str(source_wave),
+    "--search-workplan",str(workplan),
+    "--backup-commit",str(backup_commit),
+    "--historical-task-workplan",str(historical_workplan),
+    "--historical-backup-commit",str(historical_commit),
+    "--packing-feature-artifact",str(runtime_paths["packing_feature_artifact"]),
+    "--packing-root-artifact",str(runtime_paths["packing_root_artifact"]),
+    "--context-artifact",str(runtime_paths["context_artifact"]),
+    "--verified-context-artifact",str(runtime_paths["verified_context_artifact"]),
+    "--field-artifact",str(runtime_paths["field_artifact"]),
+    "--rotamer-index-artifact",str(runtime_paths["rotamer_index_artifact"]),
+    "--geometry-audit",str(runtime_paths["geometry_audit"]),
+    "--scaffold-root",str(scaffold_root),
+    "--receptor",str(runtime_paths["receptor"]),
+    "--on-demand-candidate-limit",str(candidate_limit),
+    "--on-demand-cumulative-probability",str(cumulative_probability),
+    "--physical-gpu-id",str(scalars["physical_gpu_id"]),
+    "--simulations-per-root",str(scalars["simulations_per_root"]),
+    "--inference-batch-size",str(scalars["inference_batch_size"]),
+    "--terminal-candidate-budget",str(scalars["terminal_candidate_budget"]),
+    "--maximum-candidates-per-root",str(scalars["maximum_candidates_per_root"]),
+    "--write",
+]
+
+command_line=" ".join(shlex.quote(x) for x in command_args)
+command_script=OUT/"r46_r14_frozen_execution_command.sh"
+command_script.write_text(
+    "#!/usr/bin/env bash\n"
+    "set -euo pipefail\n"
+    "cd "+shlex.quote(str(P))+"\n"
+    "export CUDA_VISIBLE_DEVICES="+shlex.quote(cuda_visible_devices)+"\n"
+    "exec "+command_line+"\n",
+    encoding="utf-8",
+)
+command_script.chmod(0o750)
+
+frozen_env=OUT/"r46_r14_runtime.env"
+env_lines={
+    "R14_PROJECT_ROOT":str(P),
+    "R14_TARGET_ID":target_id,
+    "R14_CHECKPOINT_SHA256":checkpoint_sha,
+    "R14_SOURCE_WAVE_MANIFEST":str(source_wave),
+    "R14_SOURCE_WAVE_SHA256":source_wave.stem,
+    "R14_SEARCH_WORKPLAN":str(workplan),
+    "R14_SEARCH_WORKPLAN_SHA256":workplan.stem,
+    "R14_BACKUP_COMMIT":str(backup_commit),
+    "R14_BACKUP_COMMIT_SHA256":backup_commit.stem,
+    "R14_HISTORICAL_TASK_WORKPLAN":str(historical_workplan),
+    "R14_HISTORICAL_TASK_WORKPLAN_SHA256":historical_workplan.stem,
+    "R14_HISTORICAL_BACKUP_COMMIT":str(historical_commit),
+    "R14_HISTORICAL_BACKUP_COMMIT_SHA256":historical_commit.stem,
+    "R14_PACKING_FEATURE_ARTIFACT":str(runtime_paths["packing_feature_artifact"]),
+    "R14_PACKING_ROOT_ARTIFACT":str(runtime_paths["packing_root_artifact"]),
+    "R14_CONTEXT_ARTIFACT":str(runtime_paths["context_artifact"]),
+    "R14_VERIFIED_CONTEXT_ARTIFACT":str(runtime_paths["verified_context_artifact"]),
+    "R14_FIELD_ARTIFACT":str(runtime_paths["field_artifact"]),
+    "R14_ROTAMER_INDEX_ARTIFACT":str(runtime_paths["rotamer_index_artifact"]),
+    "R14_GEOMETRY_AUDIT":str(runtime_paths["geometry_audit"]),
+    "R14_SCAFFOLD_ROOT":str(scaffold_root),
+    "R14_RECEPTOR":str(runtime_paths["receptor"]),
+    "R14_ON_DEMAND_CANDIDATE_LIMIT":str(candidate_limit),
+    "R14_ON_DEMAND_CUMULATIVE_PROBABILITY":str(cumulative_probability),
+    "R14_PHYSICAL_GPU_ID":str(scalars["physical_gpu_id"]),
+    "R14_CUDA_VISIBLE_DEVICES":cuda_visible_devices,
+    "R14_SIMULATIONS_PER_ROOT":str(scalars["simulations_per_root"]),
+    "R14_INFERENCE_BATCH_SIZE":str(scalars["inference_batch_size"]),
+    "R14_TERMINAL_CANDIDATE_BUDGET":str(scalars["terminal_candidate_budget"]),
+    "R14_MAXIMUM_CANDIDATES_PER_ROOT":str(scalars["maximum_candidates_per_root"]),
+    "R14_CANDIDATE_LEDGER_SHA256":candidate_ledger_sha or "",
+    "R14_FROZEN_COMMAND":str(command_script),
+}
+frozen_env.write_text(
+    "".join(
+        key+"="+shlex.quote(value)+"\n"
+        for key,value in env_lines.items()
+    ),
+    encoding="utf-8",
+)
+
+runtime_ready=(
+    r14.get("continuation_runner_input_mapping_ready") is True
+    and all(packing_feature_provenance_checks.values())
+    and candidate_ledger_path.exists()
+    and target_id!=""
+    and checkpoint_sha==mapping["R14_CHECKPOINT_SHA256"]
+    and gpu3_present
+    and all(gpu_source_checks.values())
+    and all(ledger_source_checks.values())
+    and candidate_limit==8
+    and abs(cumulative_probability-0.95)<=1e-12
+    and len(artifact_inventory)>=10
+    and command_script.exists()
+)
+
+report={
+    "contract":"r46-r14-r2-frozen-gpu-continuation-runtime-preflight-v1",
+    "audit_mode":"READ_ONLY_RUNTIME_INPUT_AUDIT_AND_COMMAND_FREEZE_NO_GPU_ALLOCATION_NO_SEARCH_NO_WRITE",
+    "target_id":target_id,
+    "checkpoint_sha256":checkpoint_sha,
+    "exact_lineage_mapping":{
+        "source_wave_sha256":source_wave.stem,
+        "search_workplan_sha256":workplan.stem,
+        "backup_commit_sha256":backup_commit.stem,
+        "historical_task_workplan_sha256":historical_workplan.stem,
+        "historical_backup_commit_sha256":historical_commit.stem,
+    },
+    "runtime_paths":{
+        key:str(value) for key,value in runtime_paths.items()
+    },
+    "packing_feature_resolution":packing_feature_resolution,
+    "packing_feature_provenance_checks":packing_feature_provenance_checks,
+    "packing_feature_root_count":len(feature_root_ids),
+    "packing_feature_current_root_count":len(current_root_ids),
+    "on_demand_candidate_limit":candidate_limit,
+    "on_demand_cumulative_probability":cumulative_probability,
+    "runtime_scalars":scalars,
+    "runtime_scalar_resolution":scalar_resolution,
+    "runtime_scalar_defaults":scalar_defaults,
+    "gpu_inventory_lines":gpu_lines,
+    "gpu3_row":gpu3_rows[0] if gpu3_rows else None,
+    "gpu3_present":gpu3_present,
+    "cuda_visible_devices":cuda_visible_devices,
+    "gpu_source_checks":gpu_source_checks,
+    "candidate_ledger_sha256":candidate_ledger_sha,
+    "candidate_ledger_path":str(candidate_ledger_path),
+    "ledger_source_checks":ledger_source_checks,
+    "artifact_inventory":artifact_inventory,
+    "scaffold_root":str(scaffold_root),
+    "runner_cli_options":cli_options,
+    "frozen_command":str(command_script),
+    "frozen_command_sha256":sha(command_script),
+    "frozen_runtime_env":str(frozen_env),
+    "frozen_runtime_env_sha256":sha(frozen_env),
+    "continuation_execution_input_ready":runtime_ready,
+    "source_modified":False,
+    "production_cache_modified":False,
+    "persistent_write_executed":False,
+    "same_tree_continuation_started":False,
+    "gpu_model_loaded":False,
+    "search_executed":False,
+    "replay_modified":False,
+    "training_started":False,
+}
+print(json.dumps(report,indent=2,sort_keys=True))
+PY
+
+"$PYTHON" - "$REPORT" >"$DETAILS" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1]))
+
+print(
+    "CONTINUATION_EXECUTION_INPUT_READY="
+    +str(bool(d["continuation_execution_input_ready"])).lower()
+)
+print("TARGET_ID="+d["target_id"])
+print("CHECKPOINT_SHA256="+d["checkpoint_sha256"])
+m=d["exact_lineage_mapping"]
+print("R14_SOURCE_WAVE_SHA256="+m["source_wave_sha256"])
+print("R14_SEARCH_WORKPLAN_SHA256="+m["search_workplan_sha256"])
+print("R14_BACKUP_COMMIT_SHA256="+m["backup_commit_sha256"])
+print(
+    "R14_HISTORICAL_TASK_WORKPLAN_SHA256="
+    +m["historical_task_workplan_sha256"]
+)
+print(
+    "R14_HISTORICAL_BACKUP_COMMIT_SHA256="
+    +m["historical_backup_commit_sha256"]
+)
+print("PACKING_FEATURE_RESOLUTION="+d["packing_feature_resolution"])
+print("PACKING_FEATURE_ROOT_COUNT="+str(d["packing_feature_root_count"]))
+print(
+    "PACKING_FEATURE_CURRENT_ROOT_COUNT="
+    +str(d["packing_feature_current_root_count"])
+)
+print("PHYSICAL_GPU_ID="+str(d["runtime_scalars"]["physical_gpu_id"]))
+print("CUDA_VISIBLE_DEVICES="+d["cuda_visible_devices"])
+print("GPU3_PRESENT="+str(bool(d["gpu3_present"])).lower())
+print("GPU3_ROW="+",".join(d["gpu3_row"] or []))
+print(
+    "SIMULATIONS_PER_ROOT="
+    +str(d["runtime_scalars"]["simulations_per_root"])
+)
+print(
+    "INFERENCE_BATCH_SIZE="
+    +str(d["runtime_scalars"]["inference_batch_size"])
+)
+print(
+    "TERMINAL_CANDIDATE_BUDGET="
+    +str(d["runtime_scalars"]["terminal_candidate_budget"])
+)
+print(
+    "MAXIMUM_CANDIDATES_PER_ROOT="
+    +str(d["runtime_scalars"]["maximum_candidates_per_root"])
+)
+print(
+    "ON_DEMAND_CANDIDATE_LIMIT="
+    +str(d["on_demand_candidate_limit"])
+)
+print(
+    "ON_DEMAND_CUMULATIVE_PROBABILITY="
+    +str(d["on_demand_cumulative_probability"])
+)
+print(
+    "CANDIDATE_LEDGER_SHA256="
+    +str(d["candidate_ledger_sha256"])
+)
+print("CANDIDATE_LEDGER_PATH="+d["candidate_ledger_path"])
+for key,value in sorted(d["packing_feature_provenance_checks"].items()):
+    print(
+        "PACKING_FEATURE_CHECK %s=%s"
+        %(key,str(bool(value)).lower())
+    )
+print("FROZEN_COMMAND="+d["frozen_command"])
+print("FROZEN_COMMAND_SHA256="+d["frozen_command_sha256"])
+print("FROZEN_RUNTIME_ENV="+d["frozen_runtime_env"])
+print("FROZEN_RUNTIME_ENV_SHA256="+d["frozen_runtime_env_sha256"])
+
+for key,value in sorted(d["runtime_scalar_resolution"].items()):
+    print("SCALAR_RESOLUTION %s=%s"%(key,value))
+for key,value in sorted(d["gpu_source_checks"].items()):
+    print("GPU_CHECK %s=%s"%(key,str(bool(value)).lower()))
+for key,value in sorted(d["ledger_source_checks"].items()):
+    print("LEDGER_CHECK %s=%s"%(key,str(bool(value)).lower()))
+for label,row in sorted(d["artifact_inventory"].items()):
+    print(
+        "ARTIFACT "
+        f"label={label} sha={row['sha256']} size={row['size']} "
+        f"path={row['path']}"
+    )
+PY
+
+READY="$(
+  grep '^CONTINUATION_EXECUTION_INPUT_READY=' "$DETAILS" \
+  | tail -1 | cut -d= -f2-
+)"
+
+{
+  if [ "$READY" = "true" ]; then
+    echo "CLASSIFICATION=R46_R14_R2_R2_FULL_GPU_CONTINUATION_RUNTIME_INPUTS_AND_EXECUTION_COMMAND_FROZEN"
+  else
+    echo "CLASSIFICATION=R46_R14_R2_R2_RUNTIME_INPUTS_OR_EXECUTION_COMMAND_NOT_FULLY_FROZEN"
+  fi
+
+  echo "AUDIT_MODE=READ_ONLY_RUNTIME_INPUT_AUDIT_AND_COMMAND_FREEZE_NO_GPU_ALLOCATION_NO_SEARCH_NO_WRITE"
+  echo "PACKING_FEATURE_AUTHORITY=R46_R14_R2_R1_R2_PARAMETER_PRECISE_PROVENANCE"
+  echo "PACKING_FEATURE_AUTODISCOVERY_DISABLED=true"
+  echo "CANDIDATE_LEDGER_EXACT_ARTIFACT_FROZEN=true"
+  echo "SOURCE_MODIFIED=false"
+  echo "PRODUCTION_CACHE_MODIFIED=false"
+  echo "PERSISTENT_WRITE_EXECUTED=false"
+  echo "SAME_TREE_CONTINUATION_STARTED=false"
+  echo "GPU_MODEL_LOADED=false"
+  echo "SEARCH_EXECUTED=false"
+  echo "REPLAY_MODIFIED=false"
+  echo "TRAINING_STARTED=false"
+
+  grep -E \
+'^(CONTINUATION_EXECUTION_INPUT_READY|TARGET_ID|CHECKPOINT_SHA256|R14_SOURCE_WAVE_SHA256|R14_SEARCH_WORKPLAN_SHA256|R14_BACKUP_COMMIT_SHA256|R14_HISTORICAL_TASK_WORKPLAN_SHA256|R14_HISTORICAL_BACKUP_COMMIT_SHA256|PACKING_FEATURE_RESOLUTION|PACKING_FEATURE_ROOT_COUNT|PACKING_FEATURE_CURRENT_ROOT_COUNT|PACKING_FEATURE_CHECK|PHYSICAL_GPU_ID|CUDA_VISIBLE_DEVICES|GPU3_PRESENT|GPU3_ROW|SIMULATIONS_PER_ROOT|INFERENCE_BATCH_SIZE|TERMINAL_CANDIDATE_BUDGET|MAXIMUM_CANDIDATES_PER_ROOT|ON_DEMAND_CANDIDATE_LIMIT|ON_DEMAND_CUMULATIVE_PROBABILITY|CANDIDATE_LEDGER_SHA256|CANDIDATE_LEDGER_PATH|FROZEN_COMMAND|FROZEN_COMMAND_SHA256|FROZEN_RUNTIME_ENV|FROZEN_RUNTIME_ENV_SHA256|SCALAR_RESOLUTION|GPU_CHECK|LEDGER_CHECK|ARTIFACT)' \
+    "$DETAILS" || true
+
+  if [ "$READY" = "true" ]; then
+    echo "R46_R14_FROZEN_CONTINUATION_COMMAND_READY=true"
+    echo "NEXT=R46_R14_R3_EXECUTE_FROZEN_SAME_TREE_CONTINUATION_ON_GPU3_ONCE_AND_AUDIT_REAL_WAVE_REUSE"
+    echo "STAGE_120F30E_R9F_C3_R8C13_R46_R14_R2_R2_STATUS=PASS"
+  else
+    echo "R46_R14_FROZEN_CONTINUATION_COMMAND_READY=false"
+    echo "NEXT=R46_R14_R2_R3_READ_ONLY_AUDIT_UNRESOLVED_RUNTIME_INPUT_OR_GPU_BINDING"
+    echo "STAGE_120F30E_R9F_C3_R8C13_R46_R14_R2_R2_STATUS=FAIL"
+  fi
+
+  echo "REPORT=$REPORT"
+  echo "DETAILS=$DETAILS"
+  echo "FROZEN_COMMAND=$FROZEN_COMMAND"
+  echo "FROZEN_ENV=$FROZEN_ENV"
+  echo "GPU_SNAPSHOT=$GPU_SNAPSHOT"
+  echo "REPORT_DIR=$OUT"
+} | tee "$OUT/summary.txt"
+
+[ "$READY" = "true" ]

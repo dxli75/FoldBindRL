@@ -1,0 +1,7 @@
+python_executable = /public/ldx/program/miniconda3/envs/foldbindrl_boltz2/bin/python
+python_version = 3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]
+platform = Linux-6.8.0-79-generic-x86_64-with-glibc2.35
+boltz_version = 2.2.1
+torch_version = 2.11.0+cu128
+torch_cuda = 12.8
+cuda_available = True

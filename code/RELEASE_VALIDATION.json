@@ -1,0 +1,62 @@
+{
+  "status": "PUBLIC_GENERATION_PASS_USER_REPORTED",
+  "python_files_parsed": 657,
+  "original_algorithm_files_compared": 633,
+  "algorithm_changes": false,
+  "resource_lookup_changes": [
+    "code/generate/launch.py",
+    "code/generate/gpu0_policy_real_smoke/run.py"
+  ],
+  "public_input_hashes_verified": true,
+  "restricted_database_bundled": false,
+  "review_archive_required": false,
+  "old_deployment_required_for_example": false,
+  "gpu_end_to_end_verified_for_this_revision": true,
+  "raw_rotamer_rebuild_runtime_tested": false,
+  "receptor_helper_runtime_tested": false,
+  "previous_revision_gpu_result": "Archive-dependent isolated generation passed; does not validate this revision",
+  "scope": "One pinned historical generation example, not full training dataset or all paper results",
+  "evidence_source": "User-supplied RTX4090 terminal transcript; not independently executed by the packaging host",
+  "gpu_generation_result": {
+    "status": "PASS",
+    "stages_executed": [
+      "generation",
+      "monomer",
+      "gate",
+      "complex",
+      "interface",
+      "reward"
+    ],
+    "selected_proposal_ranks": [
+      1,
+      0,
+      1,
+      2
+    ],
+    "review_archive_used": false,
+    "old_deployment_used": false,
+    "end_to_end_evaluation_exercised": true,
+    "training_executed": false,
+    "mcts_executed": false,
+    "scope": "HISTORICAL_LOCKED_TEST_REPLAY_NOT_NEW_HELDOUT_EVIDENCE",
+    "global_joint_packing_verified": false,
+    "isolation_check": "Recorded inputs and audited preparation code; not an OS file-access trace"
+  },
+  "prior_training_validation": {
+    "status": "PASS_USER_REPORTED_RESTORED_DEPLOYMENT",
+    "round_count": 1,
+    "parameter_update_executed": true,
+    "promotion_executed": true,
+    "candidate_reload_passed": true,
+    "public_input_only_training_verified": false
+  },
+  "prior_scaffold_validation": {
+    "audit_parse_pass_count": 66808,
+    "audit_parse_fail_count": 0,
+    "hhh_index_entry_count": 25579,
+    "recommended_hhh_count": 17668,
+    "single_scaffold_geometry": "PASS_USER_REPORTED",
+    "receptor_conditioned_query": "USER_REPORTED_COMPLETE_FULL_REPORT_NOT_BUNDLED"
+  },
+  "release_change": "Documentation and validation metadata only; generation code and model weights unchanged from the successful public example"
+}

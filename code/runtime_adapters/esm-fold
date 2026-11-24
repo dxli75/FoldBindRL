@@ -1,0 +1,43 @@
+#!/home/hrl/foldbindrl_envs/esmfold_restore/bin/python
+"""Deployment adapter: serial ESMFold inference, not an original server CLI."""
+import argparse,re
+from pathlib import Path
+import torch,esm
+p=argparse.ArgumentParser()
+p.add_argument('-i',required=True,type=Path);p.add_argument('-o',required=True,type=Path)
+p.add_argument('--num-recycles',type=int,default=4)
+p.add_argument('--chunk-size',type=int,default=128)
+p.add_argument('--max-tokens-per-batch',type=int,default=1024)
+a=p.parse_args()
+assert a.num_recycles>=1 and a.chunk_size>=1 and a.max_tokens_per_batch>=1
+records=[]
+for line in a.i.read_text().splitlines():
+ line=line.strip()
+ if not line:continue
+ if line.startswith('>'):
+  name=line[1:].split()[0]
+  assert re.fullmatch(r'[A-Za-z0-9_-]+',name),'Unsafe FASTA identifier'
+  records.append([name,''])
+ else:
+  assert records,'Missing FASTA header'
+  records[-1][1]+=line
+assert records and len({x[0] for x in records})==len(records)
+for name,seq in records:
+ assert seq and re.fullmatch('[ACDEFGHIKLMNPQRSTVWY]+',seq),'Noncanonical sequence'
+ assert len(seq)<=a.max_tokens_per_batch,'Sequence exceeds serial adapter token limit'
+a.o.mkdir(parents=True,exist_ok=True)
+for name,seq in records:assert not (a.o/(name+'.pdb')).exists(),'Output already exists'
+torch.hub.set_dir('/home/hrl/foldbindrl_runtime_cache/torch/hub')
+for name in ('esmfold_3B_v1.pt','esm2_t36_3B_UR50D.pt','esm2_t36_3B_UR50D-contact-regression.pt'):
+ assert (Path(torch.hub.get_dir())/'checkpoints'/name).is_file(),name
+# Cached weights only: fail rather than start an unplanned download.
+def no_download(*args,**kwargs):raise RuntimeError('Network weight download disabled')
+torch.hub.download_url_to_file=no_download
+assert torch.cuda.is_available(),'CUDA unavailable'
+model=esm.pretrained.esmfold_v1().eval().cuda();model.set_chunk_size(a.chunk_size)
+with torch.inference_mode():
+ for name,seq in records:
+  pdb=model.infer_pdb(seq,num_recycles=a.num_recycles)
+  assert any(x.startswith('ATOM') for x in pdb.splitlines()),'No ATOM records'
+  dest=a.o/(name+'.pdb');dest.write_text(pdb)
+  print('WROTE',dest,flush=True)

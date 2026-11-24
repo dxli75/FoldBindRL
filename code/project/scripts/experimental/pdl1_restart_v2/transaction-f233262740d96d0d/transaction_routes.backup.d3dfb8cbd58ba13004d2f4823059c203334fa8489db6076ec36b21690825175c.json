@@ -1,0 +1,16 @@
+{
+  "contract": "PDL1_RESTART_V2_TRANSACTION_ROUTES",
+  "training_enabled": false,
+  "routes": {
+    "run_generation4_reward_v4_no_anchor_search.py": null,
+    "build_generation4_v3_counterfactual_branch_plan.py": null,
+    "materialize_generation4_single_iteration_dynamic_root_tensors_v4.py": null,
+    "merge_generation4_v3_counterfactual_credit.py": null,
+    "materialize_generation4_reward_v4_no_anchor_semantic_tensors.py": null,
+    "build_generation4_v3_counterfactual_cumulative_training_manifest.py": null,
+    "compile_generation4_v3_counterfactual_training_snapshot.py": null,
+    "train_generation4_v3_counterfactual.py": null,
+    "promote_generation4_v3_counterfactual_isolated.py": null,
+    "advance_generation4_v3_counterfactual_parent_fallback.py": null
+  }
+}

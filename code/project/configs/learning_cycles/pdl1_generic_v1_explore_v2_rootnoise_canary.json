@@ -1,0 +1,63 @@
+{
+  "artifacts": {
+    "context": "cache/generalized_scaffold_pose_contexts/3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218.json",
+    "field": "cache/interaction_fields/de992963c0ed2f23c5104ec342c369b53fa012a87fc23257df85072d7908687d.json",
+    "metric_source_workplan": "cache/terminal_workplans/9e5ceffbd2d3b646ccad8abea2e9b99a3ad8bdc23c1e439f7f0318826151b8be.json",
+    "packing_features": "cache/packing_policy_features/5a44fab71aaa9a82c162437f294ed76bfd6578d103d26fde981ae4ff6d7f46e9.json",
+    "packing_roots": "cache/packing_bound_seed_roots/30a4cda8ab6efd576d0eb55f366b27b67b8d426afd48daba5a7fd2f0719ddb93.json",
+    "scaffold_root": "resources/scaffold_library/raw/cao_2021/scaffolds",
+    "simultaneous_packing": "cache/simultaneous_sidechain_packings/4ef37b8636aac094cb0d946b3a2cdb02ef6c14d5f4f9446480ac775b2d5a802a.json",
+    "target_manifest": "resources/targets/pdl1_generic_v1/manifests/target_manifest.json",
+    "target_patch": "resources/target_patches/pdl1_generic_v1/design_patch.yaml",
+    "terminal_truth_ledger": "cache/terminal_truth_ledgers/271178f06522717b712a53a2f2d04963f4fcbc26e6d43add729c4b14b077bd1f.json",
+    "verified_contexts": "cache/rotamer_verified_contexts/8a601833b20bf6ce5d2d08d15f93a25f398a8917a2d559b3f21ea5e7b8a04fe8.json"
+  },
+  "boltz2": {
+    "timeout_seconds": 43200
+  },
+  "boltz_cache": "/public/ldx/x_proj/FoldBindRL_next/cache/boltz2",
+  "boltz_executable": "/public/ldx/program/miniconda3/envs/foldbindrl_boltz2/bin/boltz",
+  "boltz_python": "/public/ldx/program/miniconda3/envs/foldbindrl_boltz2/bin/python",
+  "contract": "production-learning-cycle-config-v1",
+  "esm_fold": "/public/ldx/program/miniconda3/envs/foldbindrl_esmfold/bin/esm-fold",
+  "esmfold": {
+    "chunk_size": 128,
+    "max_tokens_per_batch": 1024,
+    "num_recycles": 4,
+    "timeout_seconds": 7200
+  },
+  "mkdssp": "/public/ldx/program/miniconda3/envs/dssp_env/bin/mkdssp",
+  "physical_gpu_id": 3,
+  "portfolio": {
+    "maximum_candidate_count": 64,
+    "maximum_candidates_per_context": 8,
+    "maximum_candidates_per_root": 3
+  },
+  "provider_audit_sample_limit": 32,
+  "python": "/public/ldx/program/miniconda3/envs/foldbindrl_main_v2/bin/python",
+  "search": {
+    "c_puct": 2.5,
+    "inference_batch_size": 32,
+    "maximum_branching": 16,
+    "maximum_pending_terminal_requests_per_root": 12,
+    "root_dirichlet_alpha": 0.3,
+    "root_dirichlet_enabled": true,
+    "root_dirichlet_epsilon": 0.25,
+    "root_dirichlet_seed": 20260812,
+    "simulations_per_root": 256
+  },
+  "target_id": "pdl1_generic_v1",
+  "training": {
+    "batch_size": 8,
+    "early_stopping_patience": 20,
+    "epochs": 100,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.0001,
+    "metric_tolerance": 1e-05,
+    "minimum_improvement": 1e-06,
+    "minimum_policy_top1_accuracy": 0.5,
+    "split_seed": 20260811,
+    "validation_scaffold_fraction": 0.2,
+    "weight_decay": 0.0001
+  }
+}

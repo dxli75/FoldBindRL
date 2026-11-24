@@ -1,0 +1,31 @@
+#!/home/hrl/foldbindrl_envs/main_restore/bin/python
+import os
+import sys
+from pathlib import Path
+
+binary = "/home/hrl/foldbindrl_envs/esmfold_restore/bin/mkdssp"
+dictionary = "/home/hrl/foldbindrl_envs/esmfold_restore/share/libcifpp/mmcif_pdbx.dic"
+resources = "/mnt/shared/xxy/foldbindrl_runtime_cache/dssp_resources_IxW7iw"
+args = sys.argv[1:]
+
+if any(x in args for x in ("--version", "--help", "-h")):
+    os.execv(binary, [binary, *args])
+
+# 在切换目录前，将输入、输出及字典路径转换为绝对路径。
+value_options = {"--output-format", "--min-pp-stretch", "--mmcif-dictionary"}
+previous = None
+for i, value in enumerate(args):
+    if previous:
+        if previous == "--mmcif-dictionary":
+            args[i] = str(Path(value).resolve())
+        previous = None
+    elif value in value_options:
+        previous = value
+    elif not value.startswith("-"):
+        args[i] = str(Path(value).resolve())
+
+assert Path(resources, "components.cif").is_file()
+if not any(x.startswith("--mmcif-dictionary") for x in args):
+    args = ["--mmcif-dictionary", dictionary, *args]
+os.chdir(resources)
+os.execv(binary, [binary, *args])

@@ -1,0 +1,11 @@
+{
+  "file": "scripts/run/run_terminal_workplan_esmfold.py",
+  "accepted_sha256": [
+    "2046b59a836b351abe12dc7503e4b59913af98a12d177e011bb1765ccf5d988a",
+    "7f04f82e51f42fb4259ea151e7a7b8919c0ba8ad1092693c5a7432b6c1a3099e"
+  ],
+  "change": "Keep prediction temporary directory with mkdtemp/nullcontext instead of TemporaryDirectory cleanup",
+  "reconstructed_deployed_bytes_match": true,
+  "prediction_and_scoring_logic_changed": false,
+  "note": "Actual selected file SHA256 remains pinned in each run input_hashes; resume rejects changes"
+}

@@ -1,0 +1,6 @@
+{
+  "generation_step_loop_ast_identical": true,
+  "selection_file_byte_identical": true,
+  "scope": "TRAIN root deployment smoke, one trained checkpoint; not original 37-root comparative experiment",
+  "gpu_execution_verified": false
+}

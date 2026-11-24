@@ -1,0 +1,46 @@
+# FoldBindRL DesignRequest示例
+#
+# 注意：
+# 1. 这是数据契约示例，不是可直接运行的正式任务。
+# 2. structure_path和目标残基仅用于演示字段格式。
+# 3. 正式运行前必须由input层验证结构文件和残基是否真实存在。
+
+schema_version: "1.0.0-dev0"
+
+request_id: "example_hhh_exact_001"
+config_version: "design_request_v1"
+
+receptor:
+  structure_path: "resources/receptors/example_receptor.cif"
+  chain_id: "A"
+
+target_patch:
+  residues:
+    - chain_id: "A"
+      residue_number: 10
+      insertion_code: ""
+    - chain_id: "A"
+      residue_number: 11
+      insertion_code: ""
+    - chain_id: "A"
+      residue_number: 25
+      insertion_code: ""
+
+  padding_radius: 6.0
+  off_patch_policy: "penalize"
+
+binder:
+  length_mode: "exact"
+  exact_length: 58
+  length_range: null
+
+  allowed_topologies:
+    - "HHH"
+
+budget:
+  max_scaffolds: 5000
+  poses_per_scaffold: 100
+  admitted_contexts: 50
+  seed_sequences_per_context: 4
+  mcts_simulations: 64
+  max_mutation_fraction: 0.30

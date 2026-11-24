@@ -1,0 +1,112 @@
+--- scripts/experimental/pdl1_restart_v2/transaction-f233262740d96d0d/full_transaction_private.py (backup)
++++ scripts/experimental/pdl1_restart_v2/transaction-f233262740d96d0d/full_transaction_private.py (deployment)
+@@ -28,6 +28,7 @@
+   atomic(materialize,doc)
+ def stage(root,name,argv,env,materialize=False):
+  result=root/(name+'.json')
++ print('STAGE '+str(root.name)+'/'+name+(' [reuse]' if passed(result) else ' [execute]'),flush=True)
+  if not passed(result):run(argv,root/(name+'.stdout'),root/(name+'.stderr'),env,result if materialize else None)
+  if not passed(result):raise RuntimeError(name+' did not produce PASS')
+  return result
+@@ -48,9 +49,9 @@
+ def main():
+  q=argparse.ArgumentParser();q.add_argument('--project',type=Path,required=True);q.add_argument('--python',type=Path,required=True);q.add_argument('--state',type=Path,required=True);q.add_argument('--physical-gpu-id',type=int,required=True);q.add_argument('--result',type=Path,required=True);a=q.parse_args();p=a.project.resolve();py=a.python.resolve();sp=a.state.resolve();s=load(sp);root=sp.parent
+  validate_runtime(p,sp)
+- if s.get('reward_version')!=V or s.get('phase') not in ('INITIALIZED','COLLECTING','COLLECTION_COMPLETE','REWARD_V4_COMMITTED','SEMANTIC_REPLAY_V4_COMMITTED','DELAYED_CREDIT_COMMITTED','TENSORS_V4_COMMITTED','CUMULATIVE_DELAYED_CREDIT_COMMITTED','COMPILED_SNAPSHOT_COMMITTED','TRAINING_COMPLETE','VALIDATION_COMPLETE'):raise RuntimeError('full transaction requires a resumable pre-tensor V4 state')
++ if s.get('reward_version')!=V or s.get('phase') not in ('INITIALIZED','COLLECTING','COLLECTION_COMPLETE','REWARD_V4_COMMITTED','SEMANTIC_REPLAY_V4_COMMITTED','DELAYED_CREDIT_COMMITTED','TENSORS_V4_COMMITTED','CUMULATIVE_DELAYED_CREDIT_COMMITTED','COMPILED_SNAPSHOT_COMMITTED','TRAINING_COMPLETE','VALIDATION_COMPLETE','PROMOTION_COMPLETE'):raise RuntimeError('full transaction requires a resumable pre-tensor V4 state')
+  initial_phase=str(s['phase'])
+- config=p/'configs/learning_cycles/pdl1_generic_v1.json';protocol=p/'configs/training/generation4_reward_v4_no_anchor_execution_protocol.json';env={**os.environ,'PYTHONPATH':str(p/'src'),'CUDA_VISIBLE_DEVICES':str(a.physical_gpu_id)}
++ config=Path(os.environ['FOLDBINDRL_DEPLOYMENT_CONFIG']);protocol=p/'configs/training/generation4_reward_v4_no_anchor_execution_protocol.json';env={**os.environ,'PYTHONPATH':str(p/'src'),'CUDA_VISIBLE_DEVICES':str(a.physical_gpu_id)}
+  binding=root/'00_collection_authority_binding.json'
+  if not passed(binding):stage(root,'00_collection_authority_binding',[py,p/'scripts/run/build_generation4_reward_v4_no_anchor_collection_authority.py','--project',p,'--transaction-state',sp,'--result',binding],env)
+  b=load(binding);authority=Path(b['collection_authority']);ledger=Path(b['search_ledger']);checkpoint=Path(s['parent_checkpoint']);train_root=root/'train_collection0000'
+
+--- scripts/run/build_generation4_reward_v4_no_anchor_collection_authority.py (backup)
++++ scripts/run/build_generation4_reward_v4_no_anchor_collection_authority.py (deployment)
+@@ -33,7 +33,7 @@
+  candidates.sort(key=lambda x:str(x[0]))
+  return candidates[0],requested
+ def main():
+- q=argparse.ArgumentParser();q.add_argument('--project',type=Path,required=True);q.add_argument('--transaction-state',type=Path,required=True);q.add_argument('--result',type=Path,required=True);a=q.parse_args();p=a.project.resolve();s=load(a.transaction_state);queue=load(s['queue']);queue_ids={str(x['root_id']) for x in queue['roots']};resolved,requested=resolve_source(Path('/public/ldx/x_proj/FoldBindRL_next'),queue,queue_ids);sourcep,source,portfolio,pd=resolved;byid={str(x['root_id']):x for x in pd['roots']}
++ q=argparse.ArgumentParser();q.add_argument('--project',type=Path,required=True);q.add_argument('--transaction-state',type=Path,required=True);q.add_argument('--result',type=Path,required=True);a=q.parse_args();p=a.project.resolve();s=load(a.transaction_state);queue=load(s['queue']);queue_ids={str(x['root_id']) for x in queue['roots']};resolved,requested=resolve_source(p,queue,queue_ids);sourcep,source,portfolio,pd=resolved;byid={str(x['root_id']):x for x in pd['roots']}
+  rows=queue['roots'][int(s['queue_cursor']):];selected=[]
+  for row in rows:
+   if str(row['root_id']) not in byid:raise RuntimeError('queue root absent from canonical final portfolio')
+
+--- scripts/data/build_generation4_checkpoint_scoped_cycle_terminal_portfolio.py (backup)
++++ scripts/data/build_generation4_checkpoint_scoped_cycle_terminal_portfolio.py (deployment)
+@@ -66,7 +66,7 @@
+     cycle_authority=authority if cycle_mode else None
+     if cycle_mode: authority=load(Path(cycle_authority["source_production_authority"]))
+     elif authority.get("contract") != "generation4-production-mixed-tier-wave-authority-v1": raise RuntimeError("production authority differs")
+-    portfolio_path = Path('/public/ldx/x_proj/FoldBindRL_next') / "cache/generation4_mcts_root_portfolios" / (authority["portfolio_sha256"] + ".json")
++    portfolio_path = project / "cache/generation4_mcts_root_portfolios" / (authority["portfolio_sha256"] + ".json")
+     source_path = project / config["artifacts"]["context"]
+     roots = load(portfolio_path); source = load(source_path)
+     root_by = {str(x["root_id"]): x for x in roots["roots"]}
+
+--- scripts/experimental/pdl1_restart_v2/value-capture-912d600afb908c3f/search_with_value_capture.py (backup)
++++ scripts/experimental/pdl1_restart_v2/value-capture-912d600afb908c3f/search_with_value_capture.py (deployment)
+@@ -112,10 +112,10 @@
+         print(json.dumps({"contract":"generation4-cycle-search-precompute-canary-v1","status":"PASS","cycle_id":cycle_authority["cycle_id"],"cycle_wave_index":a.wave_index,"authority_sha256":Path(a.authority).stem,"search_ledger_sha256":ledger_identity},sort_keys=True))
+         return
+ 
+-    portfolio_path=Path('/public/ldx/x_proj/FoldBindRL_next')/"cache/generation4_mcts_root_portfolios"/(authority["portfolio_sha256"]+".json")
+-    query_path=Path('/public/ldx/x_proj/FoldBindRL_next')/"cache/generation4_queryable_mcts_contexts"/(authority["queryable_context_sha256"]+".json")
+-    verified_path=Path('/public/ldx/x_proj/FoldBindRL_next')/"cache/rotamer_verified_contexts"/(authority["verified_context_sha256"]+".json")
+-    mask_path=Path('/public/ldx/x_proj/FoldBindRL_next')/"cache/geometry_bound_design_position_masks"/(authority["geometry_design_mask_sha256"]+".json")
++    portfolio_path=project/"cache/generation4_mcts_root_portfolios"/(authority["portfolio_sha256"]+".json")
++    query_path=project/"cache/generation4_queryable_mcts_contexts"/(authority["queryable_context_sha256"]+".json")
++    verified_path=project/"cache/rotamer_verified_contexts"/(authority["verified_context_sha256"]+".json")
++    mask_path=project/"cache/geometry_bound_design_position_masks"/(authority["geometry_design_mask_sha256"]+".json")
+     source_path=project/str(config["artifacts"]["context"]); field_path=project/str(config["artifacts"]["field"])
+     scaffold_root=project/str(config["artifacts"]["scaffold_root"]); od=config["on_demand_packing"]
+     required=[portfolio_path,query_path,verified_path,mask_path,source_path,field_path,scaffold_root,
+@@ -142,7 +142,7 @@
+     resolver=StaticGeometryResolver(project_root=project,context_artifact=source_path,
+         verified_context_artifact=verified_path,field_artifact=field_path,scaffold_root=scaffold_root,
+         receptor_path=Path(od["receptor"]))
+-    raw_packing=BBDepOnDemandPackingProvider(project_root=Path('/public/ldx/x_proj/FoldBindRL_next'),resolver=resolver,context_artifact=source_path,
++    raw_packing=BBDepOnDemandPackingProvider(project_root=project,resolver=resolver,context_artifact=source_path,
+         verified_context_artifact=verified_path,index_artifact=Path(od["rotamer_index_artifact"]),
+         geometry_audit_artifact=Path(od["geometry_audit"]),config=OnDemandRotamerPackingConfig(
+             maximum_candidates_per_amino_acid=int(od["candidate_limit"]),
+
+--- scripts/run/run_generation4_dynamic_wave_reward_tail.sh (backup)
++++ scripts/run/run_generation4_dynamic_wave_reward_tail.sh (deployment)
+@@ -21,26 +21,26 @@
+ PORT_RESULT=$RUN_ROOT/02_terminal_portfolio.json; ESM_WP_RESULT=$RUN_ROOT/03_esmfold_workplan.json; ESM_RESULT=$RUN_ROOT/04_esmfold_run.json
+ PORT=$(passpath "$PORT_RESULT" portfolio); FANOUT=$(passpath "$PORT_RESULT" fanout); COUNT=$(get "$PORT_RESULT" physical_candidate_count)
+ ESM_WP=$(passpath "$ESM_WP_RESULT" cache_path); ESM=$(passpath "$ESM_RESULT" cache_path)
+-CONTEXT=$PROJECT/$(cfg artifacts.context); VERIFIED_RESULT=$RUN_ROOT/05_monomer_reference_alias.json; if [[ ! -f "$VERIFIED_RESULT" ]]; then "$PYTHON" "$PROJECT/scripts/data/build_generation4_monomer_reference_bindings.py" --project "$PROJECT" --portfolio "$PORT" --source-contexts "$CONTEXT" --base-verified "$PROJECT/$(cfg artifacts.verified_contexts)" --output "$VERIFIED_RESULT" 2>>"$ERR"; fi; VERIFIED=$(passpath "$VERIFIED_RESULT" artifact); METRIC=$PROJECT/$(cfg artifacts.metric_source_workplan); SCAFFOLD=$PROJECT/$(cfg artifacts.scaffold_root); TARGET=$PROJECT/$(cfg artifacts.target_manifest); PATCH=$PROJECT/$(cfg artifacts.target_patch); MKDSSP=$(cfg mkdssp)
++CONTEXT=$PROJECT/$(cfg artifacts.context); VERIFIED_RESULT=$RUN_ROOT/05_monomer_reference_alias.json; if [[ ! -f "$VERIFIED_RESULT" ]] || ! jsonpass "$VERIFIED_RESULT"; then "$PYTHON" "$PROJECT/scripts/data/build_generation4_monomer_reference_bindings.py" --project "$PROJECT" --portfolio "$PORT" --source-contexts "$CONTEXT" --base-verified "$PROJECT/$(cfg artifacts.verified_contexts)" --output "$VERIFIED_RESULT" 2>>"$ERR"; fi; VERIFIED=$(passpath "$VERIFIED_RESULT" artifact); METRIC=$PROJECT/$(cfg artifacts.metric_source_workplan); SCAFFOLD=$PROJECT/$(cfg artifacts.scaffold_root); TARGET=$PROJECT/$(cfg artifacts.target_manifest); PATCH=$PROJECT/$(cfg artifacts.target_patch); MKDSSP=$(cfg mkdssp)
+ MON=$RUN_ROOT/05_monomer_gate.json
+ if [[ ! -f "$MON" ]] || ! jsonpass "$MON"; then "$PYTHON" "$PROJECT/scripts/data/evaluate_mcts_portfolio_monomer_gate.py" --project-root "$PROJECT" --portfolio "$PORT" --esmfold-workplan "$ESM_WP" --esmfold-run "$ESM" --context-artifact "$CONTEXT" --verified-context-artifact "$VERIFIED" --metric-source-workplan "$METRIC" --scaffold-root "$SCAFFOLD" --mkdssp "$MKDSSP" --expected-candidate-count "$COUNT" --write >"$MON" 2>>"$ERR"; fi
+ MONA=$(passpath "$MON" cache_path); PASS=$(get "$MON" monomer_gate_pass_count)
+ BWP=$RUN_ROOT/06_boltz_workplan.json
+-if [[ ! -f "$BWP" ]]; then "$PYTHON" "$PROJECT/scripts/data/build_mcts_portfolio_boltz2_workplan.py" --project-root "$PROJECT" --monomer-gate-artifact "$MONA" --metric-source-workplan "$METRIC" --target-manifest "$TARGET" --expected-candidate-count "$PASS" --write >"$BWP" 2>>"$ERR"; fi
++if [[ ! -f "$BWP" ]] || ! jsonpass "$BWP"; then "$PYTHON" "$PROJECT/scripts/data/build_mcts_portfolio_boltz2_workplan.py" --project-root "$PROJECT" --monomer-gate-artifact "$MONA" --metric-source-workplan "$METRIC" --target-manifest "$TARGET" --expected-candidate-count "$PASS" --write >"$BWP" 2>>"$ERR"; fi
+ BWPA=$(passpath "$BWP" cache_path); BR=$RUN_ROOT/07_boltz2.json
+-if [[ ! -f "$BR" ]]; then "$PYTHON" "$PROJECT/scripts/run/run_boltz2_complex_workplan.py" --project-root "$PROJECT" --workplan "$BWPA" --boltz-python "$(cfg boltz_python)" --boltz-executable "$(cfg boltz_executable)" --boltz-cache "$(cfg boltz_cache)" --work-root "$RUN_ROOT/boltz_work" --physical-gpu-id "$PHYSICAL_GPU_ID" --task-limit 0 --timeout "$(cfg boltz2.timeout_seconds)" --write >"$BR" 2>>"$ERR"; fi
++if [[ ! -f "$BR" ]] || ! jsonpass "$BR"; then "$PYTHON" "$PROJECT/scripts/run/run_boltz2_complex_workplan.py" --project-root "$PROJECT" --workplan "$BWPA" --boltz-python "$(cfg boltz_python)" --boltz-executable "$(cfg boltz_executable)" --boltz-cache "$(cfg boltz_cache)" --work-root "$RUN_ROOT/boltz_work" --physical-gpu-id "$PHYSICAL_GPU_ID" --task-limit 0 --timeout "$(cfg boltz2.timeout_seconds)" --write >"$BR" 2>>"$ERR"; fi
+ BRA=$(passpath "$BR" cache_path); IN=$RUN_ROOT/08_interface.json
+-if [[ ! -f "$IN" ]]; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_complex_interface_evidence.py" --project-root "$PROJECT" --boltz-run-artifact "$BRA" --boltz-workplan "$BWPA" --monomer-gate-artifact "$MONA" --target-manifest "$TARGET" --target-patch "$PATCH" --expected-candidate-count "$PASS" --write >"$IN" 2>>"$ERR"; fi
++if [[ ! -f "$IN" ]] || ! jsonpass "$IN"; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_complex_interface_evidence.py" --project-root "$PROJECT" --boltz-run-artifact "$BRA" --boltz-workplan "$BWPA" --monomer-gate-artifact "$MONA" --target-manifest "$TARGET" --target-patch "$PATCH" --expected-candidate-count "$PASS" --write >"$IN" 2>>"$ERR"; fi
+ INA=$(passpath "$IN" cache_path); VA=$RUN_ROOT/09_validity.json
+-if [[ ! -f "$VA" ]]; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_complex_validity_gate.py" --project-root "$PROJECT" --interface-evidence-artifact "$INA" --expected-candidate-count "$PASS" --write >"$VA" 2>>"$ERR"; fi
++if [[ ! -f "$VA" ]] || ! jsonpass "$VA"; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_complex_validity_gate.py" --project-root "$PROJECT" --interface-evidence-artifact "$INA" --expected-candidate-count "$PASS" --write >"$VA" 2>>"$ERR"; fi
+ VAA=$(passpath "$VA" cache_path); VP=$(get "$VA" validity_pass_count); CH=$RUN_ROOT/10_chemistry.json
+-if [[ ! -f "$CH" ]]; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_interface_chemistry.py" --project-root "$PROJECT" --interface-evidence-artifact "$INA" --validity-gate-artifact "$VAA" --target-manifest "$TARGET" --target-patch "$PATCH" --expected-passing-count "$VP" --write >"$CH" 2>>"$ERR"; fi
++if [[ ! -f "$CH" ]] || ! jsonpass "$CH"; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_interface_chemistry.py" --project-root "$PROJECT" --interface-evidence-artifact "$INA" --validity-gate-artifact "$VAA" --target-manifest "$TARGET" --target-patch "$PATCH" --expected-passing-count "$VP" --write >"$CH" 2>>"$ERR"; fi
+ CHA=$(passpath "$CH" cache_path); AN=$RUN_ROOT/11_anchor.json
+-if [[ ! -f "$AN" ]]; then "$PYTHON" "$PROJECT/scripts/data/build_raw_packing_bound_anchor_realization.py" --project-root "$PROJECT" --chemistry-artifact "$CHA" --validity-gate-artifact "$VAA" --expected-candidate-count "$VP" --write >"$AN" 2>>"$ERR"; fi
++if [[ ! -f "$AN" ]] || ! jsonpass "$AN"; then "$PYTHON" "$PROJECT/scripts/data/build_raw_packing_bound_anchor_realization.py" --project-root "$PROJECT" --chemistry-artifact "$CHA" --validity-gate-artifact "$VAA" --expected-candidate-count "$VP" --write >"$AN" 2>>"$ERR"; fi
+ ANA=$(passpath "$AN" cache_path); TE=$RUN_ROOT/12_terminal_reward.json
+-if [[ ! -f "$TE" ]]; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_terminal_evaluations.py" --project-root "$PROJECT" --portfolio-artifact "$PORT" --monomer-gate-artifact "$MONA" --interface-evidence-artifact "$INA" --validity-gate-artifact "$VAA" --chemistry-artifact "$CHA" --anchor-realization-artifact "$ANA" --expected-candidate-count "$COUNT" --write >"$TE" 2>>"$ERR"; fi
++if [[ ! -f "$TE" ]] || ! jsonpass "$TE"; then "$PYTHON" "$PROJECT/scripts/data/cache_mcts_portfolio_terminal_evaluations.py" --project-root "$PROJECT" --portfolio-artifact "$PORT" --monomer-gate-artifact "$MONA" --interface-evidence-artifact "$INA" --validity-gate-artifact "$VAA" --chemistry-artifact "$CHA" --anchor-realization-artifact "$ANA" --expected-candidate-count "$COUNT" --write >"$TE" 2>>"$ERR"; fi
+ TEA=$(passpath "$TE" cache_path); FO=$RUN_ROOT/13_reward_fanout.json
+-if [[ ! -f "$FO" ]]; then "$PYTHON" "$PROJECT/scripts/data/build_generation4_terminal_reward_fanout_plan.py" --project-root "$PROJECT" --fanout "$FANOUT" --terminal-evaluation "$TEA" --write >"$FO" 2>>"$ERR"; fi
++if [[ ! -f "$FO" ]] || ! jsonpass "$FO"; then "$PYTHON" "$PROJECT/scripts/data/build_generation4_terminal_reward_fanout_plan.py" --project-root "$PROJECT" --fanout "$FANOUT" --terminal-evaluation "$TEA" --write >"$FO" 2>>"$ERR"; fi
+ FOA=$(passpath "$FO" cache_path)
+ "$PYTHON" - "$RUN_ROOT/reward_stages.complete.json" "$COUNT" "$PASS" "$VP" "$TEA" "$FOA" <<'PY'
+ import json,sys

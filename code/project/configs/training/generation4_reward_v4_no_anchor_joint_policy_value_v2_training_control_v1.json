@@ -1,0 +1,62 @@
+{
+  "contract": "generation4-reward-v4-no-anchor-joint-policy-value-v2-training-control-v1",
+  "formal_parent_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/checkpoints/mcts_policy_value/0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91.pt",
+  "fresh_model_registry": true,
+  "fresh_replay_namespace": true,
+  "fresh_search_tree": true,
+  "inherit_generation3_parameters": false,
+  "reuse_generation1_3_replay": "OFFLINE_PREFLIGHT_ONLY",
+  "stage_a": {
+    "failure_stage_role": "AUXILIARY_ONLY",
+    "maximum_steps": 150,
+    "name": "DIRECT_VALUE_AND_SHARED_PLUS_AUXILIARY_FAILURE_STAGE",
+    "no_eligible_state": "ABORT_ITERATION_NO_PROMOTION",
+    "output": "RAW_VALUE_TRAINING_AND_CLAMP_MINUS1_PLUS1_FOR_MCTS",
+    "patience_evaluations": 5,
+    "selection": [
+      "RMSE_NOT_MATERIALLY_WORSE",
+      "MAE_NOT_MATERIALLY_WORSE",
+      "OVERALL_SPEARMAN_POSITIVE",
+      "VIABLE_SPEARMAN_POSITIVE",
+      "PREDICTION_TARGET_STD_RATIO_AT_LEAST_0.10"
+    ],
+    "validation_interval_steps": 10
+  },
+  "stage_b": {
+    "maximum_steps": 150,
+    "name": "POLICY_ADAPTER_AND_HEAD",
+    "no_eligible_state": "ABORT_ITERATION_NO_PROMOTION",
+    "patience_evaluations": 5,
+    "selection": [
+      "POLICY_CROSS_ENTROPY_IMPROVES",
+      "POLICY_KL_AT_MOST_0.10",
+      "POLICY_ENTROPY_FINITE",
+      "ILLEGAL_ACTION_PROBABILITY_ZERO",
+      "VALUE_OUTPUT_BITWISE_UNCHANGED"
+    ],
+    "validation_interval_steps": 10,
+    "value_parameters_frozen": true
+  },
+  "stage_c": {
+    "maximum_steps": 50,
+    "name": "GUARDED_SHARED_JOINT_REFINEMENT",
+    "no_eligible_state": "FALLBACK_TO_SELECTED_STAGE_B",
+    "patience_evaluations": 3,
+    "selection": [
+      "POLICY_CE_IMPROVES",
+      "POLICY_KL_AT_MOST_0.10",
+      "VALUE_RMSE_RATIO_AT_MOST_1.05",
+      "VALUE_MAE_RATIO_AT_MOST_1.05",
+      "OVERALL_AND_VIABLE_SPEARMAN_NONNEGATIVE",
+      "VALUE_SCALE_NOT_COLLAPSED"
+    ],
+    "validation_interval_steps": 10
+  },
+  "universal_rules": [
+    "SAVE_BEST_ELIGIBLE_STATE_NOT_LAST_STATE",
+    "NEVER_PROMOTE_WITHOUT_ELIGIBLE_STAGE_A_AND_STAGE_B",
+    "PROVIDER_STRICT_LOAD_REQUIRED",
+    "POLICY_INVALID_ACTION_MASS_ZERO",
+    "CANDIDATE_QUARANTINED_UNTIL_GATE_PASS"
+  ]
+}

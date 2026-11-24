@@ -1,0 +1,1 @@
+New deployment adapter, not restored server code. Uses existing ESMFold model and weights. Serial prediction (one sequence per call); max-tokens-per-batch is enforced as a per-sequence limit. GPU inference untested here. This is not an end-to-end FoldBindRL package. Original files and environment are unchanged.

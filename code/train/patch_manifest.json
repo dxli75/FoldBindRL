@@ -1,0 +1,27 @@
+[
+  {
+    "file": "scripts/experimental/pdl1_restart_v2/transaction-f233262740d96d0d/full_transaction_private.py",
+    "original_sha256": "3e9ad347921c5332802f8835e32df67ea080673933d7924aa7e9c115a70c8618",
+    "deployed_sha256": "23ed6f44c634231be56dedb1f7aea960757afcf6eb1011406a5e1790e36975ee"
+  },
+  {
+    "file": "scripts/run/build_generation4_reward_v4_no_anchor_collection_authority.py",
+    "original_sha256": "71ea59f48fede3c11d75ebe103312783f21bebe0659b4bfe0111599379d30d78",
+    "deployed_sha256": "2ca931a028a4a89d8291e69fa17cf2d7d77c1524507f8f3ff577ce5df8175258"
+  },
+  {
+    "file": "scripts/data/build_generation4_checkpoint_scoped_cycle_terminal_portfolio.py",
+    "original_sha256": "b3bfe36cc22f1b70903ffd8474cc67a0e25fceec116d999fcf78bfab2f8e7674",
+    "deployed_sha256": "d350f91b2b534e8bf74267bd49d24ff23ae420ed6209be5c91f1438c4dde6aff"
+  },
+  {
+    "file": "scripts/experimental/pdl1_restart_v2/value-capture-912d600afb908c3f/search_with_value_capture.py",
+    "original_sha256": "fac50af4b4aee22679d3b4d26ef0ffd2d994d55e60eb7079e7497d2ee4b9a7ad",
+    "deployed_sha256": "092c8eae41cf90b3c80757d1a3c990e6324e427df55d6c8379474a70d01533fc"
+  },
+  {
+    "file": "scripts/run/run_generation4_dynamic_wave_reward_tail.sh",
+    "original_sha256": "b41659a8415420cd67941eac4cb4b66eebf349a7695067372eda347f3fbe0ea7",
+    "deployed_sha256": "a639f5ab4f43e9c21258abb4a24a594ef27334f806b3665dd15581c4a58c8022"
+  }
+]

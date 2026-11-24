@@ -1,0 +1,8 @@
+{
+  "syntax": "PASS",
+  "unit_tests_passed": 12,
+  "generation_loop_ast_identical": true,
+  "selection_bytes_identical": true,
+  "gpu_execution_verified": false,
+  "test_scope": "original selection tests with device assertion migrated, resume integrity tests; no mocked GPU success"
+}

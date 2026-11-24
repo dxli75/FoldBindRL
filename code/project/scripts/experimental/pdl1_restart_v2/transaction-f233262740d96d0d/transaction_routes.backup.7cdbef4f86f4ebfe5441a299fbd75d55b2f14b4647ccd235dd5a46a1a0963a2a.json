@@ -1,0 +1,31 @@
+{
+  "contract": "PDL1_RESTART_V2_TRANSACTION_ROUTES",
+  "training_enabled": false,
+  "routes": {
+    "run_generation4_reward_v4_no_anchor_search.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_restart_v2/collection-b54ca3e39b63a82c/search_adapter_entry.py",
+      "sha256": "a474c0db705986410dfc10b0c1d2bbd93e85d8cd05320be685cdd395126e0a48"
+    },
+    "build_generation4_v3_counterfactual_branch_plan.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_restart_v2/collection-b54ca3e39b63a82c/visit_plan_adapter.py",
+      "sha256": "eb82ba46b358143ef4c19297decfe56f7f8657236070a9e0abdd90f10916bc68"
+    },
+    "materialize_generation4_single_iteration_dynamic_root_tensors_v4.py": null,
+    "merge_generation4_v3_counterfactual_credit.py": null,
+    "materialize_generation4_reward_v4_no_anchor_semantic_tensors.py": null,
+    "build_generation4_v3_counterfactual_cumulative_training_manifest.py": null,
+    "compile_generation4_v3_counterfactual_training_snapshot.py": null,
+    "train_generation4_v3_counterfactual.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_restart_v2/training-routes-469c621eae9ef459/train_route_entry.py",
+      "sha256": "18acf97f77193ea2920863a0714e8cf6dca2e4296b0bbba10ea213882253e7c0"
+    },
+    "promote_generation4_v3_counterfactual_isolated.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_restart_v2/training-routes-469c621eae9ef459/promote_route_entry.py",
+      "sha256": "ebee9a529c7ec95f49a0f3f23f9b005ffd202f66a5d06fd5da3afa53633b47d8"
+    },
+    "advance_generation4_v3_counterfactual_parent_fallback.py": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_restart_v2/training-routes-469c621eae9ef459/fallback_route_entry.py",
+      "sha256": "7d70c8909371e5396b3f6c1355642f045bcbdf8bcb2f7ad446f15e6cbc8438b0"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "contract": "generation4-reward-v4-no-anchor-joint-policy-value-v3-delayed-credit-formal-config-v1",
+  "policy_target": {
+    "advantage_clip": 2.0,
+    "beta": 1.0,
+    "parent_kl_weight": 0.05,
+    "type": "ADVANTAGE_TILTED_BEHAVIOR_VISIT_SINGLE_CE",
+    "zero_advantage_fallback": "EXACT_BEHAVIOR_VISIT"
+  },
+  "production_registry": "pdl1_generic_v1_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit",
+  "q_action_head": "EXCLUDED",
+  "replay": "CUMULATIVE_DELAYED_STRUCTURE_REWARD",
+  "restart_checkpoint_sha256": "0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91",
+  "search": {
+    "c_puct": 2.5,
+    "simulations_per_root": 48
+  },
+  "stage_c_failure": "FALLBACK_TO_STAGE_B",
+  "value_objective": "EXACT_V2_THREE_CLASS_CONDITIONAL_MUTATION_AWARE_VALUE"
+}

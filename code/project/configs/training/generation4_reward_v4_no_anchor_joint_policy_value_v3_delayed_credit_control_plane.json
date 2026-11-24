@@ -1,0 +1,24 @@
+{
+  "contract": "generation4-v3-delayed-credit-isolated-control-plane-v1",
+  "gpu": null,
+  "isolated_branch": true,
+  "iterations": {
+    "end": 10,
+    "start": 1
+  },
+  "production_pointer_mutation_allowed": false,
+  "restart_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/checkpoints/mcts_policy_value/0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91.pt",
+  "search": {
+    "c_puct": 2.5,
+    "simulations_per_root": 48
+  },
+  "stage_control": {
+    "evaluation_interval": 10,
+    "maximum_steps": 150,
+    "no_eligible_forbids_promotion": true,
+    "patience_after_first_eligible": 5,
+    "save_best_eligible_not_last": true
+  },
+  "trainer": "/public/ldx/x_proj/FoldBindRL_next/scripts/run/train_generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit.py",
+  "training_config": "/public/ldx/x_proj/FoldBindRL_next/configs/training/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_formal.json"
+}

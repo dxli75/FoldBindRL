@@ -1,0 +1,48 @@
+patch_version: 1.0.0
+patch_id: pdl1_generic_v1_design_patch_v1
+target_id: pdl1_generic_v1
+receptor_resource_id: pdl1_generic_v1_receptor_only_v1
+chain_id: A
+residues:
+- 2
+- 6
+- 9
+- 37
+- 39
+- 41
+- 49
+- 59
+- 96
+- 98
+- 100
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+source_residue_labels:
+- '19'
+- '23'
+- '26'
+- '54'
+- '56'
+- '58'
+- '66'
+- '76'
+- '113'
+- '115'
+- '117'
+- '119'
+- '120'
+- '121'
+- '122'
+- '123'
+- '124'
+- '125'
+derivation:
+  mode: reference_partner
+  source_structure_sha256: e0514bc4c74cd1a2fbcb22e023893bf0d69e7b3bab796dbb7fa0acb7b96fa8ad
+  design_spec_fingerprint: 6a808cca393f31dbe1d288d784ddccdc0db5baa3df710fcb2ea60b82122ae3d5
+native_contact_pattern_required: false

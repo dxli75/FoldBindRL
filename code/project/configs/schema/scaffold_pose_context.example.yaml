@@ -1,0 +1,132 @@
+# FoldBindRL ScaffoldPoseContext示例
+#
+# 这是结构化数据契约示例，不是真实设计结果。
+#
+# interaction_opportunity与legal_action_mask的列顺序固定为：
+#
+# A C D E F G H I K L M N P Q R S T V W Y
+#
+# 当前示例binder只有4 aa，用于保持示例文件可读。
+
+schema_version: "1.0.0-dev0"
+
+context_id: "example_context_pose_001"
+
+scaffold:
+  schema_version: "1.0.0-dev0"
+  scaffold_id: "example_scaffold_4aa"
+  sequence: "ACDE"
+  length: 4
+  topology_class: "TEST"
+  topology_fingerprint: "TEST.v1"
+  structure_path: "resources/scaffold_library/normalized/example_4aa.cif"
+
+  sse_segments:
+    - segment_id: "H1"
+      sse_class: "helix"
+      start_position: 1
+      end_position: 4
+
+  core_positions:
+    - 1
+
+  surface_positions:
+    - 2
+    - 3
+    - 4
+
+  structure_cluster: "test_cluster_001"
+  source_category: "GENERIC_MONOMER"
+
+  provenance_hash: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+
+# 该变换表示：
+# x_receptor = R @ x_scaffold + t
+pose_transform:
+  rotation_matrix:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+
+  translation_xyz:
+    - 5.0
+    - -2.0
+    - 1.0
+
+target_patch_graph:
+  graph_id: "target_patch_graph_001"
+
+  node_ids:
+    - "A:10"
+    - "A:11"
+
+  edges:
+    - source_id: "A:10"
+      target_id: "A:11"
+      edge_type: "patch_neighbor"
+      distance_angstrom: 5.2
+      weight: 1.0
+
+  directed: false
+
+cross_interface_graph:
+  graph_id: "cross_interface_graph_001"
+
+  node_ids:
+    - "A:10"
+    - "A:11"
+    - "binder:2"
+    - "binder:3"
+
+  edges:
+    - source_id: "binder:2"
+      target_id: "A:10"
+      edge_type: "cross_interface_candidate"
+      distance_angstrom: 4.1
+      weight: 0.9
+
+    - source_id: "binder:3"
+      target_id: "A:11"
+      edge_type: "cross_interface_candidate"
+      distance_angstrom: 4.6
+      weight: 0.8
+
+  directed: false
+
+# shape = [4, 20]
+#
+# 每行对应一个binder位置；
+# 每列按固定20种氨基酸顺序。
+interaction_opportunity:
+  - [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+  - [0.10, 0.20, 0.10, 0.10, 0.30, 0.10, 0.20, 0.15, 0.10, 0.25, 0.20, 0.35, 0.05, 0.40, 0.15, 0.30, 0.25, 0.20, 0.35, 0.25]
+  - [0.10, 0.05, 0.45, 0.40, 0.05, 0.10, 0.20, 0.05, 0.30, 0.05, 0.05, 0.35, 0.05, 0.30, 0.25, 0.20, 0.20, 0.05, 0.05, 0.05]
+  - [0.05, 0.05, 0.35, 0.45, 0.05, 0.10, 0.20, 0.05, 0.30, 0.05, 0.05, 0.25, 0.05, 0.35, 0.25, 0.15, 0.20, 0.05, 0.05, 0.05]
+
+matched_anchor_ids:
+  - "anchor_A10_OD1_hbond_001"
+
+anchor_coverage: 0.50
+
+backbone_clash_score: 0.00
+
+shape_compatibility: 0.82
+
+residue_roles:
+  - "fixed"
+  - "interface"
+  - "interface"
+  - "support"
+
+# shape = [4, 20]
+#
+# True代表该位置允许使用对应氨基酸。
+#
+# 第1位为FIXED，因此只有父序列A允许。
+legal_action_mask:
+  - [true,  false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+  - [false, true,  false, false, false, false, false, false, false, false, false, false, false, false, false, true,  false, false, false, false]
+  - [false, false, true,  true,  false, false, false, false, false, false, false, true,  false, true,  false, false, false, false, false, false]
+  - [false, false, true,  true,  false, false, false, false, true,  false, false, false, false, true,  false, false, false, false, false, false]
+
+admission_pass: true

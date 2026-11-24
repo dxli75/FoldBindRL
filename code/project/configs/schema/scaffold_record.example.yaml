@@ -1,0 +1,71 @@
+# FoldBindRL ScaffoldRecord示例
+#
+# 这是数据契约示例，不是正式骨架库记录。
+#
+# 所有core_positions、surface_positions和SSE区间都使用：
+#   1-based sequence position
+#
+# 不使用PDB residue number。
+
+schema_version: "1.0.0-dev0"
+
+scaffold_id: "generic_hhh_scaffold_0001"
+
+sequence: "AEKLAKLEAAGADKPEADKLAEAGADKPEADKLAEAGADKPEADKLAEAGADKPEAAA"
+length: 58
+
+topology_class: "HHH"
+topology_fingerprint: "HHH.h3.v1"
+
+structure_path: "resources/scaffold_library/normalized/generic_hhh_scaffold_0001.cif"
+
+sse_segments:
+  - segment_id: "H1"
+    sse_class: "helix"
+    start_position: 2
+    end_position: 16
+
+  - segment_id: "H2"
+    sse_class: "helix"
+    start_position: 21
+    end_position: 35
+
+  - segment_id: "H3"
+    sse_class: "helix"
+    start_position: 40
+    end_position: 55
+
+core_positions:
+  - 3
+  - 6
+  - 10
+  - 13
+  - 23
+  - 27
+  - 31
+  - 42
+  - 46
+  - 50
+
+surface_positions:
+  - 2
+  - 5
+  - 8
+  - 11
+  - 14
+  - 22
+  - 25
+  - 29
+  - 33
+  - 41
+  - 44
+  - 48
+  - 53
+
+structure_cluster: "hhh_cluster_001"
+
+# 正式通用骨架检索只能接受GENERIC_MONOMER来源。
+source_category: "GENERIC_MONOMER"
+
+# 示例SHA-256，仅展示格式。
+provenance_hash: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"

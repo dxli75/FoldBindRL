@@ -1,0 +1,15 @@
+{
+  "base_checkpoint_loading": "STRICT",
+  "boltz_native_score_allowed": false,
+  "conditional_reward_domain": "PASS_ONLY",
+  "contract": "generation4-reward-v4-no-anchor-three-class-conditional-value-v1",
+  "failure_stage_classes": [
+    "MONOMER_FAIL",
+    "COMPLEX_FAIL",
+    "PASS"
+  ],
+  "isolated_branch_required": true,
+  "policy_path": "UNCHANGED",
+  "scalar_value_composition": "P_PASS*CONDITIONAL_REWARD+(1-P_PASS)*-1",
+  "structure_coordinate_evidence_allowed": true
+}

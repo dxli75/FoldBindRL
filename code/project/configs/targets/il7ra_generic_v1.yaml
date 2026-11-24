@@ -1,0 +1,47 @@
+spec_version: 1.0.0
+
+target:
+  target_id: il7ra_generic_v1
+  source_structure: resources/targets/il7ra_generic_v1/normalized/clean_il7ra_generic_v1.pdb
+
+binding_site:
+  mode: explicit_residues
+  receptor_chain: A
+  residues:
+    - '15'
+    - '41'
+    - '42'
+    - '43'
+    - '61'
+    - '62'
+    - '63'
+    - '64'
+    - '65'
+    - '66'
+    - '88'
+    - '122'
+    - '123'
+    - '175'
+    - '176'
+    - '177'
+
+scaffold_search:
+  topology: HHH
+  minimum_length: 45
+  maximum_length: 75
+  prefilter_limit: 512
+
+pose_search:
+  separation_minimum: 6.0
+  separation_maximum: 24.0
+  coarse_pose_limit: 200000
+  refine_pose_limit: 512
+
+interaction:
+  target_rotamers_required: true
+  directional_hydrogen_bonds_required: true
+
+selection:
+  output_context_count: 32
+  maximum_sequence_identity: 0.90
+  maximum_per_structural_cluster: 2

@@ -1,0 +1,508 @@
+--- original/test_selection.py
++++ test_selection.py
+@@ -44,11 +44,11 @@
+         root=Path(__file__).parent
+         for name in ('gpu0_policy_real_smoke/run.py','gpu0_policy_formal37_monomer/run.py','gpu0_policy_formal37_complex/run.py'):
+             source=(root/name).read_text()
+-            self.assertNotIn("CUDA_VISIBLE_DEVICES='0'",source)
+-            self.assertNotIn("CUDA_VISIBLE_DEVICES']='0'",source)
+-            self.assertNotIn("'--physical-gpu-id','0'",source)
+-        source=(root/'start.py').read_text()
++            self.assertNotIn("CUDA_VISIBLE_DEVICES='1'",source)
++            self.assertNotIn("CUDA_VISIBLE_DEVICES']='1'",source)
++            self.assertNotIn("'--physical-gpu-id','1'",source)
++        source=(root/'launch.py').read_text()
+         self.assertNotIn("manifest['old_rewards']",source)
+-        self.assertIn("policy_value4_gpu1_v1",source)
++        self.assertIn("POLICY_VALUE4_4090_DEPLOYMENT_TEST_V1",source)
+ 
+ if __name__=='__main__':unittest.main()
+--- original/gpu0_policy_formal37_complex/run.py
++++ gpu0_policy_formal37_complex/run.py
+@@ -1,3 +1,6 @@
++from deployment_runtime import D, CFG, CONFIG, PROJECT, PACKAGE, TOTAL, MODEL_NAMES
++M=P=PROJECT
++B=PACKAGE
+ """Formal37 complexes, isolated outputs, original frozen Boltz configuration."""
+ import os
+ import hashlib
+@@ -8,8 +11,6 @@
+ import tempfile
+ import tarfile
+ 
+-M=Path('/public/ldx/x_proj/FoldBindRL_next')
+-P=M/'scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project'
+ G=Path(os.environ['EXPANSION_ROOT'])/'gate'
+ def load(p):return json.loads(p.read_text())
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -26,8 +27,8 @@
+     rows=[r for r in load(path) if r['monomer_gate']['gate_status']=='PASS']
+     unique_count=len({r['sequence'] for r in rows})
+     if unique_count==0:raise ValueError('No passing monomers; no Boltz tasks')
+-    config_path=asset('configs/learning_cycles/pdl1_generic_v1_explore_v3_on_demand.json')
+-    if sha(config_path)!='f1f83b353fe2a239672b3e0f4f5371da48f4398fda7dca94aa68a3ec89ca9c15':raise ValueError('Config drift')
++    config_path=CONFIG
++    if sha(config_path)!=D['config_sha256']:raise ValueError('Config drift')
+     cfg=load(config_path);metric_path=asset(cfg['artifacts']['metric_source_workplan'])
+     if sha(metric_path)!=metric_path.stem:raise ValueError('Metric hash mismatch')
+     metric=load(metric_path);c=metric['config']
+@@ -53,26 +54,22 @@
+           'recycling_steps':int(c['boltz_recycling_steps']),'sampling_steps':int(c['boltz_sampling_steps']),'diffusion_samples':int(c['boltz_diffusion_samples'])})
+     runner=P/'scripts/run/run_boltz2_complex_workplan.py'
+     if sha(runner)!='0ed43b5bf00ce0a57b5fde6b5d2e323a6fd3e77700ae13041ac78074d52b2136':raise ValueError('Boltz runner drift')
+-    shared=P/'scripts/shared-assets-yjg5ky93';exe=shared/'boltz'
+-    for p,h in [(exe,'f20621539e70696d0ed89e93adb1f83c02f08da84652bc33738b419ca415c0b4'),(shared/'boltz_readonly.py','d687b4748b9304157748805b3b75d868a1de2bf85035d5686e8fc6146e1d1c1a')]:
+-        if sha(p)!=h:raise ValueError('Read-only asset wrapper differs')
+-    binding=load(shared/'binding.json')
+-    if binding['cache']!=cfg['boltz_cache'] or binding['entry']!=cfg['boltz_executable']:raise ValueError('Wrapper binding differs')
++    exe=Path(cfg['boltz_executable'])
+     work=Path(os.environ['EXPANSION_ROOT'])/'complex';work.mkdir(parents=True,exist_ok=True);print('OUTPUT='+str(work),flush=True)
+     wp={'contract':'boltz2-complex-execution-workplan-v1','adapter_contract':'POLICY_FORMAL37_COMPLEX_V1','target_id':'pdl1_generic_v1',
+         'task_count':unique_count,'tasks':tasks,'mcts_backup_count':0,'rl_replay_record_count':0,'source_policy_gate_sha256':sha(path),'metric_source_workplan_sha256':sha(metric_path)}
+     payload=canonical(wp);wp_path=work/(hashlib.sha256(payload).hexdigest()+'.json');wp_path.write_bytes(payload)
+     write(work/'attempt_mapping.json',rows);write(work/'PROGRESS.json',{'status':'RUNNING','stage':'BOLTZ_FORMAL37_309'})
+-    env=dict(os.environ);env.update(CUDA_VISIBLE_DEVICES='1',PYTHONPATH=str(P/'src'),PYTHONDONTWRITEBYTECODE='1')
++    env=dict(os.environ);env.update(CUDA_VISIBLE_DEVICES='0',PYTHONPATH=str(P/'src'),PYTHONDONTWRITEBYTECODE='1')
+     try:
+         with (work/'boltz.stdout').open('w') as stdout,(work/'boltz.stderr').open('w') as stderr:
+             subprocess.run([sys.executable,'-B',str(runner),'--project-root',str(work/'project'),'--workplan',str(wp_path),
+                 '--boltz-python',cfg['boltz_python'],'--boltz-executable',str(exe),'--boltz-cache',cfg['boltz_cache'],
+-                '--work-root',str(work/'boltz_work'),'--physical-gpu-id','1','--task-limit','0','--timeout',str(cfg['boltz2']['timeout_seconds']),'--write'],env=env,stdout=stdout,stderr=stderr,check=True)
++                '--work-root',str(work/'boltz_work'),'--physical-gpu-id','0','--task-limit','0','--timeout',str(cfg['boltz2']['timeout_seconds']),'--write'],env=env,stdout=stdout,stderr=stderr,check=True)
+         receipt=json.loads((work/'boltz.stdout').read_text().strip().splitlines()[-1])
+         if receipt.get('status')!='PASS' or receipt.get('verified_record_count')!=unique_count:raise ValueError('Boltz receipt failed')
+-        report={'status':'FORMAL37_COMPLEX_PREDICTION_COMPLETE','work':str(work),'boltz':receipt,'unique_sequences':unique_count,'mapped_attempts':len(rows),'total_attempts':6216,'global_joint_packing_verified':False,
+-                'gpu':1,'training_started':False,'test_generation_started':False,'remaining':['INTERFACE_VALIDITY_AND_REWARD_EVALUATION']}
++        report={'status':'FORMAL37_COMPLEX_PREDICTION_COMPLETE','work':str(work),'boltz':receipt,'unique_sequences':unique_count,'mapped_attempts':len(rows),'total_attempts':TOTAL,'global_joint_packing_verified':False,
++                'gpu':0,'training_started':False,'test_generation_started':False,'remaining':['INTERFACE_VALIDITY_AND_REWARD_EVALUATION']}
+         write(work/'report.json',report);write(work/'PROGRESS.json',{'status':'PASS'})
+     except Exception as e:write(work/'PROGRESS.json',{'status':'FAILED','error':str(e)});raise
+     archive=work/'GPU1_POLICY_VALUE_FORMAL37_COMPLEX_RESULT.tar.gz'
+--- original/gpu0_policy_formal37_gate/run.py
++++ gpu0_policy_formal37_gate/run.py
+@@ -1,3 +1,6 @@
++from deployment_runtime import D, CFG, CONFIG, PROJECT, PACKAGE, TOTAL, MODEL_NAMES
++M=P=PROJECT
++B=PACKAGE
+ import os
+ """Frozen scaffold-conditioned gate; no prediction, training or source writes."""
+ import os
+@@ -6,8 +9,6 @@
+ from pathlib import Path
+ from dataclasses import asdict
+ from collections import Counter
+-M=Path('/public/ldx/x_proj/FoldBindRL_next')
+-P=M/'scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project'
+ SOURCE=Path(os.environ['EXPANSION_ROOT'])/'monomer'
+ def load(p):return json.loads(p.read_text())
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -30,9 +31,9 @@
+     for name,digest in pins.items():
+         if sha(SOURCE/name)!=digest:raise ValueError('Source drift: '+name)
+     report=load(SOURCE/'report.json');rows=load(SOURCE/'successful_handoff.json');attempts=load(SOURCE/'attempts.json')
+-    if report['status']!='FORMAL37_POLICY_TO_ESMFOLD_PASS' or len(rows)!=report['eligible_attempts'] or len(attempts)!=6216:raise ValueError('Inventory differs')
+-    config_path=asset('configs/learning_cycles/pdl1_generic_v1_explore_v3_on_demand.json')
+-    if sha(config_path)!='f1f83b353fe2a239672b3e0f4f5371da48f4398fda7dca94aa68a3ec89ca9c15':raise ValueError('Config drift')
++    if report['status']!='FORMAL37_POLICY_TO_ESMFOLD_PASS' or len(rows)!=report['eligible_attempts'] or len(attempts)!=TOTAL:raise ValueError('Inventory differs')
++    config_path=CONFIG
++    if sha(config_path)!=D['config_sha256']:raise ValueError('Config drift')
+     config=load(config_path);metric_path=asset(config['artifacts']['metric_source_workplan'])
+     if sha(metric_path)!=metric_path.stem:raise ValueError('Metric source drift')
+     metric_source=load(metric_path)
+@@ -73,8 +74,8 @@
+     out=Path(os.environ['EXPANSION_ROOT'])/'gate';out.mkdir(parents=True,exist_ok=True)
+     write(out/'unique_gate_results.json',list(results.values()));write(out/'attempt_gate_results.json',mapped)
+     write(out/'all_attempts.json',attempts)
+-    by_model={m:{'attempts':sum(r['model']==m for r in attempts),'gate_evaluated':sum(r['model']==m for r in mapped),'gate_pass':sum(r['model']==m and r['monomer_gate']['gate_status']=='PASS' for r in mapped)} for m in ('initial','round05','round10')}
+-    final={'status':'FORMAL37_MONOMER_GATE_COMPLETE','source':str(SOURCE),'output':str(out),'total_attempts':6216,'packing_rejected_attempts':6216-len(rows),'gate_evaluated_attempts':len(rows),'unique_root_prediction_pairs':len(results),'by_model':by_model,'metric_source_sha256':sha(metric_path),'gpu_used':False,'prediction_reexecuted':False,'training_started':False,'boltz_started':False,'global_joint_packing_verified':False,'remaining':['BOLTZ_COMPLEX_PREDICTION_AND_EVALUATION'],'limitations':['Frozen gate metrics; optional exposed-hydrophobic diagnostic not recomputed','Historical test use remains unknown']}
++    by_model={m:{'attempts':sum(r['model']==m for r in attempts),'gate_evaluated':sum(r['model']==m for r in mapped),'gate_pass':sum(r['model']==m and r['monomer_gate']['gate_status']=='PASS' for r in mapped)} for m in MODEL_NAMES}
++    final={'status':'FORMAL37_MONOMER_GATE_COMPLETE','source':str(SOURCE),'output':str(out),'total_attempts':TOTAL,'packing_rejected_attempts':TOTAL-len(rows),'gate_evaluated_attempts':len(rows),'unique_root_prediction_pairs':len(results),'by_model':by_model,'metric_source_sha256':sha(metric_path),'gpu_used':False,'prediction_reexecuted':False,'training_started':False,'boltz_started':False,'global_joint_packing_verified':False,'remaining':['BOLTZ_COMPLEX_PREDICTION_AND_EVALUATION'],'limitations':['Frozen gate metrics; optional exposed-hydrophobic diagnostic not recomputed','Historical test use remains unknown']}
+     write(out/'metric_config.json',asdict(gate_config));write(out/'report.json',final)
+     archive=out/'GPU1_POLICY_VALUE_FORMAL37_GATE_RESULT.tar.gz'
+     with tarfile.open(archive,'w:gz') as t:
+--- original/gpu0_policy_formal37_interface/run.py
++++ gpu0_policy_formal37_interface/run.py
+@@ -1,3 +1,6 @@
++from deployment_runtime import D, CFG, CONFIG, PROJECT, PACKAGE, TOTAL, MODEL_NAMES
++M=P=PROJECT
++B=PACKAGE
+ """Read existing formal predictions; evaluate geometry and chemistry on CPU."""
+ import hashlib
+ import json
+@@ -7,8 +10,6 @@
+ import tarfile
+ import tempfile
+ 
+-M = Path('/public/ldx/x_proj/FoldBindRL_next')
+-P = M / 'scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project'
+ SOURCE = Path(os.environ['EXPANSION_ROOT'])/'complex'
+ GATE = Path(os.environ['EXPANSION_ROOT'])/'gate/attempt_gate_results.json'
+ RUN_SHA = json.loads((SOURCE/'report.json').read_text())['boltz']['artifact_sha256']
+@@ -44,8 +45,8 @@
+     run, wp = load(run_path), load(wp_path)
+     if run['boltz2_workplan_sha256'] != WP_SHA: raise ValueError('Run/workplan mismatch')
+     if wp['source_policy_gate_sha256'] != sha(GATE): raise ValueError('Gate binding mismatch')
+-    cfg_path = P/'configs/learning_cycles/pdl1_generic_v1_explore_v3_on_demand.json'
+-    check(cfg_path, 'f1f83b353fe2a239672b3e0f4f5371da48f4398fda7dca94aa68a3ec89ca9c15')
++    cfg_path = CONFIG
++    check(cfg_path, D['config_sha256'])
+     cfg = load(cfg_path)
+     target = TargetRegistryLoader(ProjectPaths.from_project_root(M)).load(
+         manifest_path=M/cfg['artifacts']['target_manifest'], patch_path=M/cfg['artifacts']['target_patch'])
+@@ -98,10 +99,10 @@
+         'gpu_used': False, 'prediction_reexecuted': False, 'training_started': False, 'test_generation_started': False,
+         'source_files_modified': False, 'score_is_affinity': False,
+         'remaining': ['FROZEN_REWARD_EVALUATION_AND_STATISTICS'],
+-        'limitations': ['Formal37 evaluation; total denominator remains 6216, 2072 per model',
++        'limitations': ['Deployment smoke only; denominator is recorded in RUN.json',
+             'Upstream failures remain in their original attempt ledger; these evaluated rows are not the full success-rate denominator',
+             'Geometry validity and chemistry are not experimental binding evidence; final Reward not calculated']}
+-    report['by_model'] = {m: {'total_attempts':2072, 'complex_evaluated_attempts':sum(r['model']==m for r in mapped), 'validity_pass_attempts':sum(r['model']==m and r['complex_evaluation']['validity']['validity_status']=='PASS' for r in mapped)} for m in ('initial','round05','round10')}
++    report['by_model'] = {m: {'total_attempts':TOTAL, 'complex_evaluated_attempts':sum(r['model']==m for r in mapped), 'validity_pass_attempts':sum(r['model']==m and r['complex_evaluation']['validity']['validity_status']=='PASS' for r in mapped)} for m in MODEL_NAMES}
+     report['global_joint_packing_verified'] = False
+     write(out/'report.json', report)
+     return report
+--- original/gpu0_policy_formal37_monomer/run.py
++++ gpu0_policy_formal37_monomer/run.py
+@@ -1,3 +1,6 @@
++from deployment_runtime import D, CFG, CONFIG, PROJECT, PACKAGE, TOTAL, MODEL_NAMES
++M=P=PROJECT
++B=PACKAGE
+ """Policy terminal handoff to existing ESMFold worker; isolated non-test outputs."""
+ import hashlib
+ import importlib.util
+@@ -10,13 +13,10 @@
+ import tempfile
+ from local_evidence import audit_local
+ 
+-M=Path('/public/ldx/x_proj/FoldBindRL_next')
+-P=M/'scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project'
+-B=M/'scripts/experimental/pdl1_policy_only_evaluation/79a45dcda53647eb0e48ab7e89155b77709c04ba73e4dadb5219b76603db9fe4/budget8/8d35d957bc94dd0b24d31d5ec95340d0a76d18306e849996e527ec7610b23650'
+ SOURCE=Path(os.environ['EXPANSION_ROOT'])/'generation'
+ ROOT='3642e6404b415ee023d113278ddaeee0460225ef2f84ab69a8e07e51d2dcac0c'
+ REPORT_SHA='a2f0e36a9a88a98c5ce61a10af9c39cbdcf1d76432d034684c54906992955858'
+-RUNNER_SHA='2046b59a836b351abe12dc7503e4b59913af98a12d177e011bb1765ccf5d988a'
++RUNNER_SHAS=('2046b59a836b351abe12dc7503e4b59913af98a12d177e011bb1765ccf5d988a','7f04f82e51f42fb4259ea151e7a7b8919c0ba8ad1092693c5a7432b6c1a3099e')
+ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def load(p):return json.loads(Path(p).read_text())
+ def write(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
+@@ -29,14 +29,11 @@
+     helper=Path(__file__).resolve().parent.parent/'gpu0_policy_preflight/review.py'
+     spec=importlib.util.spec_from_file_location('handoff_audit',helper);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+     source=load(SOURCE/'RESULT.json')
+-    if source['total_attempts']!=6216:raise ValueError('Unexpected expansion inventory')
++    if source['total_attempts']!=TOTAL:raise ValueError('Unexpected expansion inventory')
+     eligible_count=source['eligible_attempts']
+-    protocol_path=B/'sampling_protocol.json'
+-    if sha(protocol_path)!=B.name:raise ValueError('Protocol drift')
+-    protocol=load(protocol_path)
+-    if len(protocol['generation_root_ids'])!=37:raise ValueError('Cohort differs')
++    protocol={'generation_root_ids':D['root_ids'],'models':D['models']}
+     source['attempts']=load(SOURCE/'attempts.json')
+-    if len(source['attempts'])!=6216:raise ValueError('Attempt count differs')
++    if len(source['attempts'])!=TOTAL:raise ValueError('Attempt count differs')
+     report_sha=sha(SOURCE/'attempts.json')
+     rows=[];success=[];seen=set()
+     for entry in source['attempts']:
+@@ -60,12 +57,12 @@
+                 evidence['path']=str(path.parent/evidence['relative_path'])
+         row['final_packing_evidence']=row['local_evidence_steps'][-1]['evidence']
+         success.append(row)
+-    if len(success)!=eligible_count or len(seen)!=6216:raise ValueError('Attempt eligibility mismatch')
++    if len(success)!=eligible_count or len(seen)!=TOTAL:raise ValueError('Attempt eligibility mismatch')
+     unique_count=len({r['sequence'] for r in success})
+     runner=P/'scripts/run/run_terminal_workplan_esmfold.py'
+-    if sha(runner)!=RUNNER_SHA:raise ValueError('ESMFold runner drift')
+-    config_path=P/'configs/learning_cycles/pdl1_generic_v1_explore_v3_on_demand.json'
+-    if sha(config_path)!='f1f83b353fe2a239672b3e0f4f5371da48f4398fda7dca94aa68a3ec89ca9c15':raise ValueError('Evaluation config drift')
++    if sha(runner) not in RUNNER_SHAS:raise ValueError('ESMFold runner drift')
++    config_path=CONFIG
++    if sha(config_path)!=D['config_sha256']:raise ValueError('Evaluation config drift')
+     config=load(config_path)
+     work=Path(os.environ['EXPANSION_ROOT'])/'monomer';work.mkdir(parents=True,exist_ok=True);print('OUTPUT='+str(work),flush=True)
+     private=work/'project';private.mkdir(exist_ok=True);store=ESMFoldRecordStore(private)
+@@ -84,10 +81,10 @@
+     prepare_terminal_esmfold_requests(wp,project_root=private)
+     write(work/'attempts.json',rows);write(work/'successful_handoff.json',success)
+     write(work/'PROGRESS.json',{'status':'RUNNING','stage':'FORMAL37_ESMFOLD','unique_sequences':unique_count,'test_generation_started':False})
+-    env=dict(os.environ);env.update(CUDA_VISIBLE_DEVICES='1',PYTHONPATH=str(P/'src'),PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
++    env=dict(os.environ);env.update(CUDA_VISIBLE_DEVICES='0',PYTHONPATH=str(P/'src'),PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
+     argv=[sys.executable,'-B',str(runner),'--project-root',str(private),'--terminal-workplan',str(wp_path),
+           '--esm-fold',config['esm_fold'],'--mkdssp',config['mkdssp'],'--work-root',str(work/'esmfold_work'),
+-          '--physical-gpu-id','1','--request-limit','0','--timeout',str(config['esmfold']['timeout_seconds']),'--write']
++          '--physical-gpu-id','0','--request-limit','0','--timeout',str(config['esmfold']['timeout_seconds']),'--write']
+     try:
+         with (work/'esmfold.stdout').open('w') as stdout,(work/'esmfold.stderr').open('w') as stderr:
+             subprocess.run(argv,env=env,stdout=stdout,stderr=stderr,check=True)
+@@ -100,8 +97,8 @@
+         write(work/'successful_handoff.json',success)
+         report={'status':'FORMAL37_POLICY_TO_ESMFOLD_PASS','work':str(work),'esmfold':receipt,
+                 'packing_evidence_scope':'PER_STEP_LOCAL_SIMULTANEOUS_PACKING','global_joint_packing_verified':False,
+-                'total_attempts':6216,'packing_rejected_attempts':6216-eligible_count,'eligible_attempts':eligible_count,'unique_predicted_sequences':unique_count,
+-                'gpu':1,'training_started':False,'test_generation_started':False,'boltz_started':False,
++                'total_attempts':TOTAL,'packing_rejected_attempts':TOTAL-eligible_count,'eligible_attempts':eligible_count,'unique_predicted_sequences':unique_count,
++                'gpu':0,'training_started':False,'test_generation_started':False,'boltz_started':False,
+                 'remaining':['SCAFFOLD_CONDITIONED_MONOMER_GATE_AND_COMPLEX_EVALUATION','FORMAL_COMPLEX_EVALUATION']}
+         write(work/'report.json',report);write(work/'PROGRESS.json',{'status':'PASS','stage':'FORMAL37_MONOMER_COMPLETE'})
+     except Exception as e:
+--- original/gpu0_policy_formal37_reward/run.py
++++ gpu0_policy_formal37_reward/run.py
+@@ -1,3 +1,6 @@
++from deployment_runtime import D, CFG, CONFIG, PROJECT, PACKAGE, TOTAL, MODEL_NAMES
++M=P=PROJECT
++B=PACKAGE
+ """Frozen V4 numeric reward adapter; no synthetic anchor/search provenance."""
+ import hashlib
+ import json
+@@ -7,7 +10,6 @@
+ import tarfile
+ import tempfile
+ 
+-P=Path('/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project')
+ SOURCE=Path(os.environ['EXPANSION_ROOT'])/'interface'
+ GATE=Path(os.environ['EXPANSION_ROOT'])/'gate/attempt_gate_results.json'
+ TRAJ=Path('/tmp/a_x/GPU1_POLICY_VALUE_SUCCESS8_lxtfdxq2')
+@@ -61,7 +63,7 @@
+     inventory_path=GATE.parent/'all_attempts.json'
+     check(inventory_path,load(Path(os.environ['EXPANSION_ROOT'])/'gate_pins.json')['all_attempts.json'])
+     inventory=load(inventory_path)
+-    if len(inventory)!=6216 or len({identity(x) for x in inventory})!=6216:raise ValueError('Inventory mismatch')
++    if len(inventory)!=TOTAL or len({identity(x) for x in inventory})!=TOTAL:raise ValueError('Inventory mismatch')
+     for item in inventory:
+         key=identity(item);rid,model,i=key
+         path=Path(item['source_trajectory']);check(path,item['source_sha256']);t=load(path)
+@@ -90,7 +92,7 @@
+         else: raise ValueError('Unexpected trajectory status: '+t['status'])
+         records.append(r)
+     summary={}
+-    for model in ('initial','round05','round10'):
++    for model in MODEL_NAMES:
+         subset=[r for r in records if r['model']==model]
+         summary[model]={'attempts':len(subset),'packing_rejected':sum(r['generation_status']=='PACKING_REJECTED' for r in subset),
+             'monomer_failed':sum(r['reward_status']=='FAIL_MONOMER_GATE' for r in subset),
+--- original/gpu0_policy_preflight/review.py
++++ gpu0_policy_preflight/review.py
+@@ -1,26 +1,3 @@
+-"""Read-only cohort geometry review and non-test trajectory handoff audit."""
+-import os
+-os.environ['CUDA_VISIBLE_DEVICES']=''
+-os.environ['OMP_NUM_THREADS']='1'
+-os.environ['OPENBLAS_NUM_THREADS']='1'
+-os.environ['MKL_NUM_THREADS']='1'
+-import hashlib
+-import json
+-from pathlib import Path
+-import tarfile
+-import tempfile
+-import traceback
+-
+-M=Path('/public/ldx/x_proj/FoldBindRL_next')
+-P=M/'scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project'
+-R=P/'runs/pdl1_restart_v2/fresh10-5c4ynyqi'
+-C=M/'scripts/experimental/pdl1_policy_only_evaluation/49349c8157ef9c690f8f34dd09b869965a685ad597603f0825d51b9ad92030b9/cohort.json'
+-SMOKE=Path('/tmp/a_x/GPU1_POLICY_VALUE_REAL_SMOKE_w_r4w3wc')
+-
+-def load(p):return json.loads(Path(p).read_text())
+-def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+-def write(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
+-
+ def audit_attempt(result):
+     records=result['trajectory'];accepted=0;previous=None;positions=set();rejected=False;history=[]
+     for step,row in enumerate(records):
+@@ -53,103 +30,3 @@
+             'evaluation_eligible':eligible,'partial_sequence_salvaged':False,
+             'physical_evidence_verified_by_this_function':False}
+ 
+-def fitted_rmsd(ca,cb):
+-    import numpy as np
+-    x=ca-ca.mean(0);y=cb-cb.mean(0)
+-    u,_,vt=np.linalg.svd(x.T@y);d=np.eye(3);d[-1,-1]=np.linalg.det(u@vt)
+-    return float(np.sqrt(np.mean(np.sum((x@u@d@vt-y)**2,axis=1))))
+-
+-def review(work):
+-    import numpy as np
+-    import Bio
+-    from Bio.Align import PairwiseAligner
+-    from Bio.PDB import PDBParser
+-    from Bio.SeqUtils import seq1
+-    if sha(C)!=C.parent.name:raise ValueError('Cohort changed')
+-    cohort=load(C);ids=set(cohort['generation_root_ids'])
+-    if len(ids)!=64 or cohort['supplementary_root_ids']:raise ValueError('Expected primary64 only')
+-    split_path=Path(cohort['source_split'])
+-    if sha(split_path)!=cohort['source_split_file_sha256']:raise ValueError('Split changed')
+-    split=load(split_path)['roots']
+-    test=[r for r in split if r['root_id'] in ids]
+-    other=[r for r in split if r['split']!='LOCKED_TEST']
+-    if len(test)!=64 or any(r['split']!='LOCKED_TEST' for r in test):raise ValueError('Test membership differs')
+-    test_scaffolds={r['scaffold_static_id'] for r in test};other_scaffolds={r['scaffold_static_id'] for r in other}
+-    if len(test_scaffolds)!=25 or test_scaffolds & other_scaffolds:raise ValueError('Scaffold identity overlap')
+-    context=P/'cache/generalized_scaffold_pose_contexts/3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218.json'
+-    if not context.is_file():context=M/context.relative_to(P)
+-    sources={s['scaffold_static_id']:s for s in load(context)['scaffolds']}
+-    coordinates={};input_hashes={str(C):sha(C),str(split_path):sha(split_path),str(context):sha(context)}
+-    for sid in sorted(test_scaffolds | other_scaffolds):
+-        s=sources[sid];rel=Path('resources/scaffold_library/raw/cao_2021/scaffolds')/s['relative_path']
+-        path=P/rel
+-        if not path.is_file():path=M/rel
+-        if sha(path)!=s['structure_sha256']:raise ValueError('Scaffold hash mismatch: '+sid)
+-        model=PDBParser(QUIET=True).get_structure(sid,str(path))[0]
+-        residues=[r for r in model[s['chain_id']] if r.id[0]==' ' and 'CA' in r]
+-        seq=''.join(seq1(r.resname) for r in residues)
+-        if seq!=s['sequence']:raise ValueError('Scaffold sequence mismatch: '+sid)
+-        coordinates[sid]=(seq,np.asarray([r['CA'].coord for r in residues],dtype=float))
+-        input_hashes[str(path)]=sha(path)
+-    align=PairwiseAligner();align.mode='global';align.match_score=2;align.mismatch_score=-1;align.open_gap_score=-3;align.extend_gap_score=-0.5
+-    pairs=[];flagged=[];nearest=[];total=len(test_scaffolds)*len(other_scaffolds)
+-    for a in sorted(test_scaffolds):
+-        best=None;sa,ca=coordinates[a]
+-        for b in sorted(other_scaffolds):
+-            sb,cb=coordinates[b];aln=align.align(sa,sb)[0];ia=[];ib=[]
+-            for ra,rb in zip(*aln.aligned):ia.extend(range(*ra));ib.extend(range(*rb))
+-            if len(ia)<3:raise ValueError('Insufficient aligned coordinates')
+-            rmsd=fitted_rmsd(ca[ia],cb[ib])
+-            row={'test_scaffold':a,'non_test_scaffold':b,'identity':sum(sa[i]==sb[j] for i,j in zip(ia,ib))/len(ia),'coverage_test':len(ia)/len(sa),'coverage_other':len(ia)/len(sb),'aligned_ca_rmsd':rmsd}
+-            pairs.append(row)
+-            if min(row['coverage_test'],row['coverage_other'])>=.9:
+-                if best is None or rmsd<best['aligned_ca_rmsd']:best=row
+-                if rmsd<=1.:flagged.append(row)
+-        nearest.append({'test_scaffold':a,'nearest_high_coverage_pair':best})
+-        print('STRUCTURE_PAIRS='+str(len(pairs))+'/'+str(total),flush=True)
+-    used={rid for window in load(R/'RUN.json')['collection_windows'] for rid in window}
+-    overlap=sorted(ids & used)
+-    if overlap:raise ValueError('Current training collection contains primary test root')
+-    attempts=[];raw_files=set()
+-    smoke_report=load(SMOKE/'report.json')
+-    if smoke_report['root_id'] in ids:raise ValueError('Smoke touched test root')
+-    for label in ('initial','round05','round10'):
+-        result=load(SMOKE/(label+'.json'))
+-        if result['checkpoint_sha256']!=cohort['models'][label]['sha256']:raise ValueError('Smoke checkpoint differs')
+-        item=audit_attempt(result)
+-        for row in result['trajectory']:
+-            for h in row['decision']['packing_fingerprints']:
+-                path=SMOKE/'raw_packing_evidence'/(h+'.json');doc=load(path)
+-                if doc['packing_fingerprint']!=h or doc['raw_evidence']['packing_fingerprint']!=h:
+-                    raise ValueError('Packing evidence identity differs')
+-                raw=doc['raw_evidence']
+-                digest=hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode()).hexdigest()
+-                if digest!=doc['raw_evidence_sha256']:raise ValueError('Raw packing evidence content changed')
+-                raw_files.add(path)
+-        item['physical_evidence_verified_by_this_function']=True;attempts.append(item)
+-    report={'status':'PREFLIGHT_MEASURED_NOT_FORMAL_LAUNCH','primary_roots':64,'primary_scaffolds':25,
+-            'non_test_scaffolds':len(other_scaffolds),'structural_pairs':len(pairs),'structural_review_flag_pairs':len(flagged),
+-            'flagged_test_scaffolds':len({r['test_scaffold'] for r in flagged}),
+-            'diagnostic_thresholds':{'minimum_coverage_both':.9,'maximum_aligned_ca_rmsd_angstrom':1.0},
+-            'cohort_automatically_changed':False,'attempt_handoff':attempts,'current_run_test_root_overlap':overlap,
+-            'historical_test_use':'NOT_ESTABLISHED_BY_CURRENT_RUN_MANIFEST','bio_version':Bio.__version__,
+-            'numpy_version':np.__version__,'gpu_used':False,'generation_started':False,'training_started':False,
+-            'project_files_changed':False,'limitations':['Sequence-aligned Kabsch RMSD, not TM-align; first optimal alignment only',
+-            'Shared fold similarity alone does not prove leakage; flagged pairs require review',
+-            'Current run membership does not establish absence of historical model selection or pretraining exposure',
+-            'Rejected trajectories remain failures; no partial candidate is sent for evaluation',
+-            'Successful terminal-to-structure-evaluator adapter has not yet been tested']}
+-    write(work/'report.json',report);write(work/'structure_pairs.json',pairs);write(work/'flagged_pairs.json',flagged);write(work/'nearest.json',nearest);write(work/'input_hashes.json',input_hashes)
+-    archive=work/'GPU1_POLICY_VALUE_PREFLIGHT_RESULT.tar.gz'
+-    with tarfile.open(archive,'w:gz') as t:
+-        for path in work.glob('*.json'):t.add(path,arcname=path.name)
+-        for path in sorted(raw_files):t.add(path,arcname='smoke/raw_packing_evidence/'+path.name)
+-        for name in ('report.json','inputs.json','initial.json','round05.json','round10.json'):
+-            t.add(SMOKE/name,arcname='smoke/'+name)
+-    print(json.dumps(report,indent=2));print('ARCHIVE='+str(archive))
+-
+-if __name__=='__main__':
+-    work=Path(tempfile.mkdtemp(prefix='GPU1_POLICY_VALUE_PREFLIGHT_',dir='/tmp/a_x'));print('OUTPUT='+str(work),flush=True)
+-    try:review(work)
+-    except Exception as e:
+-        write(work/'FAILED.json',{'status':'FAILED','error':str(e)});raise
+--- original/gpu0_policy_real_smoke/run.py
++++ gpu0_policy_real_smoke/run.py
+@@ -1,6 +1,6 @@
+ """Non-test, single-path real packing smoke. Never launches formal generation."""
+ import os
+-os.environ['CUDA_VISIBLE_DEVICES']='1'
++os.environ['CUDA_VISIBLE_DEVICES']='0'
+ os.environ['PYTHONDONTWRITEBYTECODE']='1'
+ os.environ['OMP_NUM_THREADS']='1'
+ os.environ['MKL_NUM_THREADS']='1'
+@@ -15,11 +15,10 @@
+ import traceback
+ import time
+ 
+-M=Path('/public/ldx/x_proj/FoldBindRL_next')
+-P=M/'scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project'
+-B=M/'scripts/experimental/pdl1_policy_only_evaluation/49349c8157ef9c690f8f34dd09b869965a685ad597603f0825d51b9ad92030b9/budget8/ff8f31976ef794b048b9ce4a418aa32f9826f2f07f5970861058327026f84272'
+-T=B/'trajectory/a4610d0fc561b6697e9918f267b6915cdc2a45c8dcc89dbad976bb1773983c4e'
+-ROOT='3642e6404b415ee023d113278ddaeee0460225ef2f84ab69a8e07e51d2dcac0c'
++from deployment_runtime import D, CFG, CONFIG, PROJECT, PACKAGE, TOTAL, MODEL_NAMES
++M=P=PROJECT
++B=PACKAGE
++ROOT=D['root_ids'][0]
+ AA='ACDEFGHIKLMNPQRSTVWY'
+ 
+ def sha(p):
+@@ -76,27 +75,16 @@
+     encoder_source=Path(sys.modules['foldbindrl.mcts.packing_puct_executor'].__file__)
+     if sha(encoder_source)!='3b939e083f04bbd0e00c2d9d02605cf3fd62db327960d12eb27b87f134ea710e':
+         raise ValueError('Live state encoder differs from audited GPU0 version')
+-    if not torch.cuda.is_available():raise RuntimeError('GPU1 CUDA unavailable')
+-    if sha(B/'sampling_protocol.json')!=B.name or sha(T/'trajectory_protocol.json')!=T.name:
+-        raise ValueError('Installed protocol changed')
+-    protocol=load(B/'sampling_protocol.json')
+-    for name,h in protocol['sampling_source_sha256'].items():
+-        if sha(B/name)!=h:raise ValueError('Sampler changed: '+name)
++    if not torch.cuda.is_available():raise RuntimeError('GPU0 CUDA unavailable')
++    protocol={'models':D['models']}
+     sampler=module(B/'policy_sampling.py','real_smoke_sampler')
+     sampler.paired_seed=lambda r,i:int.from_bytes(hashlib.sha256(('PDL1_POLICY64_V1|'+r+'|'+str(i)).encode()).digest()[:8],'big')
+-    split=asset('configs/training/generation4_reward_v4_no_anchor_static_seed_split_1c047169ff790affbed2dfd025db3af14d2ff10f6887c8de8e3dc8b4aa62d3c9.json')
+-    if sha(split)!='3f0bf42382396300099d88ff56fd934b832bfdf7ede5c609cc74fbf9a0f5d0ac':raise ValueError('Split drift')
++    if ROOT not in D['root_ids'] or attempt_index not in D['attempt_indices']:
++        raise ValueError('Attempt outside pinned deployment scope')
++    split=Path(D['split'])
+     memberships=[r for r in load(split)['roots'] if r['root_id']==ROOT]
+-    if formal:
+-        cohort=load(Path(protocol['cohort']))
+-        if sha(Path(protocol['cohort']))!=protocol['cohort_sha256'] or protocol['cohort_sha256']!='79a45dcda53647eb0e48ab7e89155b77709c04ba73e4dadb5219b76603db9fe4':
+-            raise ValueError('Formal cohort drift')
+-        if len(memberships)!=1 or memberships[0]['split']!='LOCKED_TEST' or ROOT not in protocol['generation_root_ids']:
+-            raise ValueError('Formal membership not proven')
+-        if json.loads(Path(os.environ['EXPANSION_ROOT'],'RUN.json').read_text())['paired_seeds'][ROOT][str(attempt_index)]!=sampler.paired_seed(ROOT,attempt_index):
+-            raise ValueError('Formal seed mismatch')
+-    elif len(memberships)!=1 or memberships[0]['split']!='TRAIN' or ROOT in protocol['generation_root_ids']:
+-        raise ValueError('Non-test smoke membership not proven')
++    if len(memberships)!=1 or memberships[0]['split']!='TRAIN':
++        raise ValueError('Deployment smoke requires a TRAIN root, not held-out evaluation')
+     portfolio=asset('cache/generation4_mcts_root_portfolios/b0fa01856c0693ff40959c2d5b64a87f6acad742145f0bcd2dd6fb10ee2f0311.json')
+     verified=asset('cache/rotamer_verified_contexts/aa53212c7d5be447a3f05b0c557516031b92acafe56ead041ad213e7b80948d4.json')
+     for path in (portfolio,verified):
+@@ -105,10 +93,8 @@
+     if len(roots)!=1:raise ValueError('Nonunique root')
+     root=roots[0]
+     if root['root_tier']!='TIER_B_UNVERIFIED_QUERYABLE':raise ValueError('Smoke expects queryable root')
+-    config_path=asset('configs/learning_cycles/pdl1_generic_v1_explore_v3_on_demand.json')
+-    if sha(config_path)!='f1f83b353fe2a239672b3e0f4f5371da48f4398fda7dca94aa68a3ec89ca9c15':
+-        raise ValueError('Packing configuration changed; review required')
+-    config=load(config_path);od=config['on_demand_packing']
++    config_path=CONFIG
++    config=CFG;od=config['on_demand_packing']
+     packing_project=packing_asset_root(od['rotamer_index_artifact'],od['geometry_audit'])
+     context=asset(config['artifacts']['context']);field=asset(config['artifacts']['field'])
+     scaffold_root=asset(config['artifacts']['scaffold_root'])
+@@ -219,15 +205,15 @@
+                 state=successors[selected]
+             torch.cuda.synchronize()
+             costs['generation_seconds']=time.perf_counter()-started
+-            result={'model':label,'attempt_index':attempt_index,'seed':sampler.paired_seed(ROOT,attempt_index),'checkpoint_sha256':entry['sha256'],'migration':migration,'status':status,'sequence':state.sequence,'accepted_mutations':len(state.mutation_history),'budget':budget,'trajectory':records,'costs':costs,'strategy':'POLICY_VALUE4_GPU1_V1','value_guidance':True,'physical_gpu_id':1}
++            result={'model':label,'attempt_index':attempt_index,'seed':sampler.paired_seed(ROOT,attempt_index),'checkpoint_sha256':entry['sha256'],'migration':migration,'status':status,'sequence':state.sequence,'accepted_mutations':len(state.mutation_history),'budget':budget,'trajectory':records,'costs':costs,'strategy':'POLICY_VALUE4_GPU1_V1','value_guidance':True,'physical_gpu_id':0}
+             if formal:
+                 result.update(root_id=ROOT,source_context_id=cid,scaffold_static_id=static['scaffold_static_id'],initial_sequence=seq,
+-                    sampling_protocol_sha256=B.name,raw_evidence_sha256={p.name:sha(p) for p in sorted((out/'raw_packing_evidence').glob('*.json'))})
++                    sampling_protocol_sha256=D['sampler_sha256'],raw_evidence_sha256={p.name:sha(p) for p in sorted((out/'raw_packing_evidence').glob('*.json'))})
+             results.append(result)
+             temporary=out/(label+'.json.tmp');temporary.write_text(json.dumps(result,indent=2));os.replace(temporary,completed)
+             del model,provider,output;torch.cuda.empty_cache()
+     for p,h in inputs.items():
+         if sha(p)!=h:raise ValueError('Input modified during smoke: '+p)
+-    return {'status':'REAL_NON_TEST_TRAJECTORIES_MEASURED_NOT_FORMAL_READY','root_id':ROOT,'results':[{k:v for k,v in r.items() if k!='trajectory'} for r in results],'multi_step_observed':any(r['accepted_mutations']>=2 for r in results),'gpu_used':True,'physical_gpu_id':1,'training_started':False,'test_generation_started':False,'mcts_executed':False,'value_guidance':True,'attempts_per_model':1,'limitations':['One TRAIN root, not formal evaluation','Packing rejection is an outcome, not a request to resample','Terminal evaluation evidence adapter not validated','Structural similarity and historical test-use review still required']}
++    return {'status':'REAL_NON_TEST_TRAJECTORIES_MEASURED_NOT_FORMAL_READY','root_id':ROOT,'results':[{k:v for k,v in r.items() if k!='trajectory'} for r in results],'multi_step_observed':any(r['accepted_mutations']>=2 for r in results),'gpu_used':True,'physical_gpu_id':0,'training_started':False,'test_generation_started':False,'mcts_executed':False,'value_guidance':True,'attempts_per_model':1,'limitations':['One TRAIN root, not formal evaluation','Packing rejection is an outcome, not a request to resample','Terminal evaluation evidence adapter not validated','Structural similarity and historical test-use review still required']}
+ 
+ if __name__=='__main__':raise SystemExit('Use top-level start.py only')

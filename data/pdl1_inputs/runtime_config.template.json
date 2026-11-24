@@ -1,0 +1,56 @@
+{
+  "artifacts": {
+    "context": "cache/generalized_scaffold_pose_contexts/3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218.json",
+    "field": "cache/interaction_fields/de992963c0ed2f23c5104ec342c369b53fa012a87fc23257df85072d7908687d.json",
+    "scaffold_root": "resources/scaffold_library/raw/cao_2021/scaffolds",
+    "target_manifest": "resources/targets/pdl1_generic_v1/manifests/target_manifest.json",
+    "target_patch": "resources/target_patches/pdl1_generic_v1/design_patch.yaml",
+    "metric_source_workplan": "cache/terminal_workplans/4926c303b3947127c882ff52d425e354d8d51c096e15b403f01e2ba2af57662b.json"
+  },
+  "boltz2": {
+    "timeout_seconds": 43200
+  },
+  "contract": "production-learning-cycle-config-v1",
+  "esmfold": {
+    "chunk_size": 128,
+    "max_tokens_per_batch": 1024,
+    "num_recycles": 4,
+    "timeout_seconds": 7200
+  },
+  "on_demand_packing": {
+    "candidate_limit": 16,
+    "cumulative_probability": 0.99,
+    "enabled": true,
+    "proposal_multiplier": 4,
+    "receptor": "resources/targets/pdl1_generic_v1/normalized/clean_pdl1_generic_v1.pdb",
+    "role": "PHYSICAL_FEASIBILITY_VALIDATOR_AND_PERSISTED_PACKING_EVIDENCE_PROVIDER"
+  },
+  "physical_gpu_id": 0,
+  "portfolio": {
+    "maximum_candidate_count": 64,
+    "maximum_candidates_per_context": 6,
+    "maximum_candidates_per_root": 2
+  },
+  "provider_audit_sample_limit": 32,
+  "search": {
+    "c_puct": 1.5,
+    "inference_batch_size": 32,
+    "maximum_branching": 16,
+    "maximum_pending_terminal_requests_per_root": 8,
+    "simulations_per_root": 256
+  },
+  "target_id": "pdl1_generic_v1",
+  "training": {
+    "batch_size": 8,
+    "early_stopping_patience": 20,
+    "epochs": 100,
+    "gradient_clip_norm": 1.0,
+    "learning_rate": 0.0001,
+    "metric_tolerance": 1e-05,
+    "minimum_improvement": 1e-06,
+    "minimum_policy_top1_accuracy": 0.5,
+    "split_seed": 20260811,
+    "validation_scaffold_fraction": 0.2,
+    "weight_decay": 0.0001
+  }
+}

@@ -1,0 +1,900 @@
+{
+  "anchors": [
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "0b93557a6eb94b4345c70487b6a98f50ebfdaade50a6f825d7c7c8c9c44a0a11",
+      "direction": [
+        -0.3750402718247582,
+        -0.41920730425069147,
+        0.8268071302138605
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        3.886112726777047,
+        50.408781062253496,
+        103.56493728881915
+      ],
+      "receptor_residue_id": "A:106:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "16b6945439f9b9f3b8a02c1049b576b409dce57d1867e9fa009530e5628d4ea9",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "NEGATIVE_CHARGE",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "R"
+      ],
+      "position": [
+        1.0518381614020855,
+        36.42059974217389,
+        109.09214804994811
+      ],
+      "receptor_residue_id": "A:9:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "17944bbc67750d12c87c0f0c389c63dc5321145f929f07df0f0d52d736fcad09",
+      "direction": [
+        0.0030254960625016314,
+        -0.3632112964179056,
+        0.9317018839349849
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -6.964471240201811,
+        54.73699285067326,
+        105.31923612879064
+      ],
+      "receptor_residue_id": "A:39:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "1dc4ab3d9823332334577003f5eaa48f9d26015d4120bf90b723ff7478c0961c",
+      "direction": [
+        -0.4371674417629789,
+        0.6733992025391741,
+        0.5961695579967304
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        5.570069031485901,
+        44.01848156150359,
+        110.24972395587088
+      ],
+      "receptor_residue_id": "A:105:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "2fd22d978ed94e3443099c111c1ce23f82dfc1998409313662ba053d84de1c93",
+      "direction": null,
+      "distance_tolerance": 1.8,
+      "interaction_kind": "HYDROPHOBIC",
+      "partner_amino_acids": [
+        "A",
+        "F",
+        "I",
+        "L",
+        "M",
+        "V",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -1.7423886503373414,
+        58.71803631015535,
+        117.07090319665879
+      ],
+      "receptor_residue_id": "A:37:ILE",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 0.8
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "32542a1c6db69fdf783387d2425478f97b12d72f311abf2e8b2f93c4c404f0f6",
+      "direction": [
+        -0.8768659594408587,
+        0.3465364364918801,
+        -0.3331945187985118
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_DONOR",
+      "partner_amino_acids": [
+        "D",
+        "E",
+        "H",
+        "N",
+        "Q",
+        "S",
+        "T",
+        "Y"
+      ],
+      "position": [
+        6.217224770357744,
+        40.50669916800828,
+        112.30794465263584
+      ],
+      "receptor_residue_id": "A:107:LYS",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "3ba985e71d01ba46ae440b661084ef2a24083970be9593d79e8415185f6be0d8",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "AROMATIC",
+      "partner_amino_acids": [
+        "F",
+        "H",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -0.03767378919394204,
+        48.599298543308095,
+        119.94283071669284
+      ],
+      "receptor_residue_id": "A:2:PHE",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "4ce53258901e244ffb2dd029b73b93098d248a96f6483e2b775079b79ef487ad",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "AROMATIC",
+      "partner_amino_acids": [
+        "F",
+        "H",
+        "W",
+        "Y"
+      ],
+      "position": [
+        2.378748480509799,
+        50.120086199255596,
+        104.85541275928757
+      ],
+      "receptor_residue_id": "A:106:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "4eea9ad3a6068ed9ee6808f38b907d9638d43135bab4c04a18179dce92c44991",
+      "direction": [
+        -0.2624394784589918,
+        -0.9625656836295442,
+        -0.06777038324342526
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        1.9748305492219203,
+        56.57318226621351,
+        118.80876036898003
+      ],
+      "receptor_residue_id": "A:100:SER",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "55e6c44149adfcbd0b49c4b01b58e18ec21e50245a74231b3b42f3cec2665a00",
+      "direction": null,
+      "distance_tolerance": 1.8,
+      "interaction_kind": "HYDROPHOBIC",
+      "partner_amino_acids": [
+        "A",
+        "F",
+        "I",
+        "L",
+        "M",
+        "V",
+        "W",
+        "Y"
+      ],
+      "position": [
+        0.4364023810870199,
+        48.768398813639855,
+        119.94347037209884
+      ],
+      "receptor_residue_id": "A:2:PHE",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 0.8
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "5ebe14e99aa12a5b11784d252dee07957c1b28e5c439900ca5d390c3ad01cdbc",
+      "direction": [
+        -0.9659460391776892,
+        -0.18353360342970906,
+        -0.18238329366759654
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        0.8586489535665476,
+        36.38389302148795,
+        109.05567139121459
+      ],
+      "receptor_residue_id": "A:9:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "659cfd57225671d8083490031643429c13cf7dbf0db87fb166b8f98e76f903bd",
+      "direction": [
+        -0.42782521751493763,
+        -0.6211114789333609,
+        0.6566476330540677
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_DONOR",
+      "partner_amino_acids": [
+        "D",
+        "E",
+        "H",
+        "N",
+        "Q",
+        "S",
+        "T",
+        "Y"
+      ],
+      "position": [
+        -1.8190893509038535,
+        51.77811360585716,
+        102.07938589502673
+      ],
+      "receptor_residue_id": "A:96:ARG",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "67c6c2a00ac13610f65ced0297737f5835ba9edff39b02dd1e15703d5c5887c5",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "NEGATIVE_CHARGE",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "R"
+      ],
+      "position": [
+        1.657899870385978,
+        34.256165493312736,
+        105.659781376161
+      ],
+      "receptor_residue_id": "A:9:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "702baaaa23214fefa11a127743c850973b1cabd8fd9169f455970c1bb693dafc",
+      "direction": null,
+      "distance_tolerance": 1.8,
+      "interaction_kind": "HYDROPHOBIC",
+      "partner_amino_acids": [
+        "A",
+        "F",
+        "I",
+        "L",
+        "M",
+        "V",
+        "W",
+        "Y"
+      ],
+      "position": [
+        2.3532901281545895,
+        50.149964934288604,
+        104.88347712825247
+      ],
+      "receptor_residue_id": "A:106:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 0.8
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "70d2a08d56689791bbf2505a39fcbc7c51f26ffab63d2207812204020199f3b5",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "NEGATIVE_CHARGE",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "R"
+      ],
+      "position": [
+        5.239622958541592,
+        41.533673948287664,
+        113.40834698254622
+      ],
+      "receptor_residue_id": "A:105:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "718352779198c0a9bc85606de5603e5e852af845bf59117ef9d4a6a5f4e88203",
+      "direction": [
+        0.0030254960625016314,
+        -0.3632112964179056,
+        0.9317018839349849
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_DONOR",
+      "partner_amino_acids": [
+        "D",
+        "E",
+        "H",
+        "N",
+        "Q",
+        "S",
+        "T",
+        "Y"
+      ],
+      "position": [
+        -6.964471240201811,
+        54.73699285067326,
+        105.31923612879064
+      ],
+      "receptor_residue_id": "A:39:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "833e516a088104e3b4bad713c9b3cdb4aaa0a8da6c7a302dd34cc4c2808485df",
+      "direction": [
+        -0.9146332786845675,
+        0.17227777216723666,
+        0.3657408026728931
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        1.4749732146490642,
+        34.29062104774619,
+        105.7329295366956
+      ],
+      "receptor_residue_id": "A:9:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "8b79d634243b655257d355cacec3b7cd422a6913acafbe2578b7dbcdc9a6e839",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "POSITIVE_CHARGE",
+      "partner_amino_acids": [
+        "D",
+        "E"
+      ],
+      "position": [
+        -1.7335243074008657,
+        51.90233590164383,
+        101.94805636841592
+      ],
+      "receptor_residue_id": "A:96:ARG",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "8ef6cf861bed83e8d95d0899fbbc5091822da7849e18331468945421ce653a49",
+      "direction": null,
+      "distance_tolerance": 1.8,
+      "interaction_kind": "HYDROPHOBIC",
+      "partner_amino_acids": [
+        "A",
+        "F",
+        "I",
+        "L",
+        "M",
+        "V",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -8.039273794416587,
+        60.85766704478342,
+        113.56123552781249
+      ],
+      "receptor_residue_id": "A:59:VAL",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 0.8
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "a23eaf435234739efcc723c5e13c4de8732dc23b9fcc7608a8d3a88cd78c0ebb",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "AROMATIC",
+      "partner_amino_acids": [
+        "F",
+        "H",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -6.054753528541991,
+        54.64193842199688,
+        107.1972874385993
+      ],
+      "receptor_residue_id": "A:39:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "a625b960f0a2aea93588537753160e54b72a8600f50959db27ed58abffea4db1",
+      "direction": [
+        -0.4850059656117146,
+        -0.47704737129179375,
+        0.732935890009923
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_DONOR",
+      "partner_amino_acids": [
+        "D",
+        "E",
+        "H",
+        "N",
+        "Q",
+        "S",
+        "T",
+        "Y"
+      ],
+      "position": [
+        -6.799983288657804,
+        57.978734196013505,
+        110.34778103385112
+      ],
+      "receptor_residue_id": "A:49:GLN",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "adfa945a8b07151d57d78a116e34c4e8ffbf074ee857247663ca27cdddd9f686",
+      "direction": [
+        -0.5042601946122982,
+        -0.790564917866061,
+        0.34746045353247806
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -6.374071230018426,
+        60.61458274658747,
+        112.82410780042156
+      ],
+      "receptor_residue_id": "A:49:GLN",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "b36e41e75bb34de1ed9093658af453efa0d48a20eb85894c8b031c99e8d7cd32",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "POSITIVE_CHARGE",
+      "partner_amino_acids": [
+        "D",
+        "E"
+      ],
+      "position": [
+        6.392597962245915,
+        40.43739188070991,
+        112.37458355639554
+      ],
+      "receptor_residue_id": "A:107:LYS",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "b812edb45e5ee235ccabcb79102f6c61e3d78f58e83354598c826e1c722bd78e",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "NEGATIVE_CHARGE",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "R"
+      ],
+      "position": [
+        5.657502519838497,
+        43.88380172099576,
+        110.13049004427151
+      ],
+      "receptor_residue_id": "A:105:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "c0a6f505fe2a3a3504bfc1df9179842b4e23b634e56ab49c5dea14c2fd9f8ac4",
+      "direction": [
+        -0.2624394784589918,
+        -0.9625656836295442,
+        -0.06777038324342526
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_DONOR",
+      "partner_amino_acids": [
+        "D",
+        "E",
+        "H",
+        "N",
+        "Q",
+        "S",
+        "T",
+        "Y"
+      ],
+      "position": [
+        1.9748305492219203,
+        56.57318226621351,
+        118.80876036898003
+      ],
+      "receptor_residue_id": "A:100:SER",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "d088a5b025ec4aa53788be3023957f30e4e3dab367349dfed8895779347e5dfa",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "NEGATIVE_CHARGE",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "R"
+      ],
+      "position": [
+        -5.64665413438738,
+        52.611813985198445,
+        102.98862487831214
+      ],
+      "receptor_residue_id": "A:41:GLU",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "d4be412ae779eaa4f5b0859dfe141d3fd8acfc5c3d7d1298111a47e58d88f651",
+      "direction": null,
+      "distance_tolerance": 1.8,
+      "interaction_kind": "HYDROPHOBIC",
+      "partner_amino_acids": [
+        "A",
+        "F",
+        "I",
+        "L",
+        "M",
+        "V",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -6.038199896071051,
+        54.63631321218667,
+        107.21062501939308
+      ],
+      "receptor_residue_id": "A:39:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 0.8
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "d5b906dacb9d03412f140f57fcab57194e33c9f23fa932964287abf3459fd13b",
+      "direction": [
+        -0.322207731684274,
+        0.9461092332205173,
+        0.03254990718511624
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        5.175181412204736,
+        41.72289579493177,
+        113.41485696398324
+      ],
+      "receptor_residue_id": "A:105:ASP",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "d92a2a5c44b768b838d086348ad69308a93747d83db68a65d2fd09460ddda6dc",
+      "direction": [
+        -0.3750402718247582,
+        -0.41920730425069147,
+        0.8268071302138605
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_DONOR",
+      "partner_amino_acids": [
+        "D",
+        "E",
+        "H",
+        "N",
+        "Q",
+        "S",
+        "T",
+        "Y"
+      ],
+      "position": [
+        3.886112726777047,
+        50.408781062253496,
+        103.56493728881915
+      ],
+      "receptor_residue_id": "A:106:TYR",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "dbaada8d821d06637da7830b234ebfab5b8db7bfa731e891d9ce24457ca6d4f3",
+      "direction": null,
+      "distance_tolerance": 1.8,
+      "interaction_kind": "HYDROPHOBIC",
+      "partner_amino_acids": [
+        "A",
+        "F",
+        "I",
+        "L",
+        "M",
+        "V",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -0.20663666408202586,
+        55.05737031917258,
+        113.80655566906746
+      ],
+      "receptor_residue_id": "A:98:MET",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 0.8
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "dfc90992621e29fe52264987e8c601698c6b5cdff3cb2134dee4543a3da753fb",
+      "direction": null,
+      "distance_tolerance": 1.8,
+      "interaction_kind": "HYDROPHOBIC",
+      "partner_amino_acids": [
+        "A",
+        "F",
+        "I",
+        "L",
+        "M",
+        "V",
+        "W",
+        "Y"
+      ],
+      "position": [
+        1.8152382285462176,
+        54.74376584598012,
+        113.4145289176121
+      ],
+      "receptor_residue_id": "A:104:ALA",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 0.8
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "e58a86202996650f65c0c374a5c3e1ccbe76243096daccff8e64221a39566048",
+      "direction": [
+        -0.5581153215982496,
+        -0.406938381622141,
+        0.7231240843451664
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_ACCEPTOR",
+      "partner_amino_acids": [
+        "H",
+        "K",
+        "N",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "W",
+        "Y"
+      ],
+      "position": [
+        -5.758277198707031,
+        52.53042630887403,
+        103.13324969518119
+      ],
+      "receptor_residue_id": "A:41:GLU",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    },
+    {
+      "angular_tolerance_degrees": null,
+      "candidate_id": "f3e20aae6a7dbff02956110724100a3f4206395bd96389adf2d0f745e67a9d30",
+      "direction": null,
+      "distance_tolerance": 1.5,
+      "interaction_kind": "POSITIVE_CHARGE",
+      "partner_amino_acids": [
+        "D",
+        "E"
+      ],
+      "position": [
+        0.7760785462288395,
+        49.98877463725886,
+        101.37963769795962
+      ],
+      "receptor_residue_id": "A:96:ARG",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.5
+    },
+    {
+      "angular_tolerance_degrees": 45.0,
+      "candidate_id": "fb566e46022e0dd1d5f8b3d9d0107014b6e9d6571cfb01b60b22cb80601b253c",
+      "direction": [
+        -0.6406928579617982,
+        -0.3875914745452724,
+        0.6627861726202233
+      ],
+      "distance_tolerance": 1.0,
+      "interaction_kind": "HYDROGEN_BOND_DONOR",
+      "partner_amino_acids": [
+        "D",
+        "E",
+        "H",
+        "N",
+        "Q",
+        "S",
+        "T",
+        "Y"
+      ],
+      "position": [
+        0.6479399746364796,
+        49.91125634234981,
+        101.51219493248368
+      ],
+      "receptor_residue_id": "A:96:ARG",
+      "source": "cluster[observed-sidechain-v1]",
+      "weight": 1.0
+    }
+  ],
+  "artifact_sha256": "de992963c0ed2f23c5104ec342c369b53fa012a87fc23257df85072d7908687d",
+  "artifact_version": "1.0.0-dev0",
+  "chain_id": "A",
+  "clash_removed_count": 5,
+  "observed_field_fingerprint": "85aa4a07639654da0b225d134b243676da846031d39fa9837a7ff05ca3b97896",
+  "raw_candidate_count": 39,
+  "receptor_path": "/public/ldx/x_proj/FoldBindRL_next/resources/targets/pdl1_generic_v1/normalized/clean_pdl1_generic_v1.pdb",
+  "receptor_sha256": "c4d98de0a99f010e60e0330fec9695dc8c7076a822266f5a47b4ec6a81dc2e30",
+  "target_residue_labels": [
+    "2",
+    "6",
+    "9",
+    "37",
+    "39",
+    "41",
+    "49",
+    "59",
+    "96",
+    "98",
+    "100",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108"
+  ]
+}

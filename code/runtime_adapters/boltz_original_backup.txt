@@ -1,0 +1,3 @@
+#!/public/ldx/program/miniconda3/envs/foldbindrl_boltz2/bin/python
+import runpy
+runpy.run_path('/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/scripts/shared-assets-yjg5ky93/boltz_readonly.py',run_name="__main__")

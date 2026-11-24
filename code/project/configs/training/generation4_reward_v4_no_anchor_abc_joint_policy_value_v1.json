@@ -1,0 +1,40 @@
+{
+  "backups": {
+    "scripts/run/train_generation4_reward_v4_no_anchor_full_network.py": "/tmp/a_x/R73_R89_R55_train_generation4_reward_v4_no_anchor_full_network.py.backup.8896e3cb0f6fc5248d82b81afe4e76c07cb848847e0943cddc4705c37fe13c9a"
+  },
+  "checks": {
+    "abc_stage_markers_present": true,
+    "caller_bound_parent_required": true,
+    "candidate_remains_quarantined": true,
+    "isolated_v4_pointer_unchanged": true,
+    "legacy_pointer_unchanged": true,
+    "stage_c_mae_pareto_gate_exact": true,
+    "stage_c_rmse_pareto_gate_exact": true,
+    "syntax_valid": true
+  },
+  "contract": "generation4-reward-v4-no-anchor-abc-joint-policy-value-v1-binding-v1",
+  "gradient_conflict_resolution": "PROJECT_POLICY_GRADIENT_OFF_VALUE_GRADIENT_WHEN_SHARED_COSINE_IS_NEGATIVE",
+  "installed": {
+    "scripts/data/train_generation4_reward_v4_no_anchor_tensor_support_v1.py": "d0e8673a874d0e8935bf6f7df8d43cde1328cf75a23c6c53618e067f9fbb858c",
+    "scripts/run/train_generation4_reward_v4_no_anchor_full_network.py": "2a834f9cac77cc5a593454a85ad93d90d991cb2226c6b80d21bee381d42fea6b"
+  },
+  "next_stage": "R56_AUDIT_CURRENT_ITERATION_SUPERVISOR_AND_PREPARE_FRESH_JOINT_GENERATION0_LAUNCH",
+  "production_pointer_mutated": false,
+  "promotion_executed": false,
+  "search_executed": false,
+  "stage_c_pareto": {
+    "mae_max_ratio": 1.02,
+    "pearson_min_delta": 0.0,
+    "policy_ce_must_improve": true,
+    "policy_kl_cap": 0.1,
+    "rmse_max_ratio": 0.99,
+    "spearman_min_delta": -0.01
+  },
+  "status": "PASS",
+  "training_executed": false,
+  "training_scheme": [
+    "STAGE_A_VALUE_AND_SHARED_WARMUP",
+    "STAGE_B_POLICY_ADAPTER_AND_HEAD",
+    "STAGE_C_VALUE_PRIORITY_PROJECTED_SHARED_JOINT_REFINEMENT"
+  ]
+}

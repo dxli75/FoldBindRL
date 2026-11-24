@@ -1,0 +1,69 @@
+# FoldBindRL 新架构项目元数据
+#
+# 本文件不包含服务器绝对路径，因此项目目录可以安全迁移或改名。
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "foldbindrl"
+dynamic = ["version"]
+
+description = "相互作用场引导的骨架检索、姿态匹配与策略—价值MCTS蛋白质binder设计框架"
+
+requires-python = ">=3.10"
+
+# 当前仅声明新框架基础运行依赖。
+# ESMFold、Boltz和PyRosetta由独立环境与worker管理，
+# 不在主Python包安装阶段自动安装。
+dependencies = [
+    "numpy",
+    "PyYAML",
+    "torch",
+    "pandas",
+    "scipy",
+    "biopython",
+    "networkx",
+]
+
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+
+
+[tool.setuptools]
+# src layout：
+# Python源码位于 src/foldbindrl，而不是仓库根目录。
+package-dir = {"" = "src"}
+
+include-package-data = true
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# 当前只注册具有 __init__.py 的正式包。
+# 尚未实现的空目录不会自动成为namespace package。
+namespaces = false
+
+include = ["foldbindrl", "foldbindrl.*"]
+
+
+[tool.setuptools.dynamic]
+# 项目版本只在 src/foldbindrl/version.py 中维护。
+version = {attr = "foldbindrl.version.__version__"}
+
+
+[tool.pytest.ini_options]
+# 测试默认从 tests 目录发现。
+testpaths = ["tests"]
+
+# 未安装项目时，pytest仍可从src目录解析源码。
+pythonpath = ["src"]
+
+# -ra：显示跳过、失败等测试摘要。
+addopts = ["-ra"]

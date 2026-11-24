@@ -1,0 +1,446 @@
+"""Strict pose-shard aggregation and target-independent normalized coarse ranking."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import os
+import re
+from collections import Counter
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+
+class GlobalPoseSelectionError(ValueError):
+    pass
+
+
+@dataclass(frozen=True, slots=True)
+class WorkTaskMetadata:
+    task_id: str
+    shard_id: int
+    scaffold_rank: int
+    scaffold_id: str
+    source_family: str
+    structure_sha256: str
+    chain_id: str
+    length: int
+    target_fit_score: float
+    face_id: str
+    interface_separation: float
+    expected_pose_count: int
+
+
+@dataclass(frozen=True, slots=True)
+class LoadedRefineWorkplan:
+    artifact_sha256: str
+    plan_fingerprint: str
+    target_id: str
+    spec_fingerprint: str
+    target_frame_fingerprint: str
+    shard_count: int
+    refine_pose_budget: int
+    tasks: Mapping[str, WorkTaskMetadata]
+
+
+@dataclass(frozen=True, slots=True)
+class CoarsePoseCandidate:
+    shard_id: int
+    pose_id: str
+    scaffold_id: str
+    scaffold_rank: int
+    source_family: str
+    structure_sha256: str
+    chain_id: str
+    length: int
+    target_fit_score: float
+    face_id: str
+    interface_separation: float
+    task_id: str
+    rotation: tuple[tuple[float, float, float], ...]
+    translation: tuple[float, float, float]
+    minimum_distance: float
+    contacting_scaffold_atom_count: int
+    normal_angle_degrees: float
+    face_center_separation: float
+    decision_fingerprint: str
+
+
+@dataclass(frozen=True, slots=True)
+class ScoredPoseCandidate:
+    candidate: CoarsePoseCandidate
+    contact_density: float
+    clearance_quality: float
+    target_fit_percentile: float
+    contact_density_percentile: float
+    clearance_percentile: float
+    normal_alignment_percentile: float
+    normalized_coarse_score: float
+
+
+@dataclass(frozen=True, slots=True)
+class AggregationSummary:
+    source_shard_sha256s: tuple[str, ...]
+    receptor_sha256: str
+    registry_fingerprint: str
+    raw_candidate_count: int
+    accepted_decision_count: int
+    unique_admitted_pose_count: int
+    duplicate_accepted_decision_count: int
+    rejection_reason_counts: Mapping[str, int]
+
+
+@dataclass(frozen=True, slots=True)
+class StoredRefineSelection:
+    artifact_sha256: str
+    cache_path: Path
+    selection_fingerprint: str
+    roundtrip_verified: bool
+
+
+def _canonical(value: Any) -> bytes:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _float_tuple(values: Sequence[Any], size: int) -> tuple[float, ...]:
+    result = tuple(float(value) for value in values)
+    if len(result) != size or not all(math.isfinite(value) for value in result):
+        raise GlobalPoseSelectionError("invalid rigid-transform vector")
+    return result
+
+
+class PoseShardAggregator:
+    SHARD_NAME = re.compile(r"shard_(\d{3})_([0-9a-f]{64})\.json")
+
+    def load_workplan(self, source: str | Path) -> LoadedRefineWorkplan:
+        path = Path(source).resolve()
+        if not path.is_file() or path.stem != _sha256(path):
+            raise GlobalPoseSelectionError("work plan is absent or not SHA256 named")
+        document = json.loads(path.read_text(encoding="utf-8"))
+        if document.get("contract") != "multi-scaffold-pose-workplan-v1":
+            raise GlobalPoseSelectionError("unsupported work-plan contract")
+        raw_tasks = document.get("tasks")
+        if not isinstance(raw_tasks, list) or len(raw_tasks) != int(document.get("task_count", -1)):
+            raise GlobalPoseSelectionError("work-plan task inventory mismatch")
+        tasks = {}
+        for item in raw_tasks:
+            task = WorkTaskMetadata(
+                task_id=str(item["task_id"]), shard_id=int(item["shard_id"]),
+                scaffold_rank=int(item["scaffold_rank"]), scaffold_id=str(item["scaffold_id"]),
+                source_family=str(item["source_family"]), structure_sha256=str(item["structure_sha256"]),
+                chain_id=str(item["chain_id"]), length=int(item["length"]),
+                target_fit_score=float(item["target_fit_score"]), face_id=str(item["face_id"]),
+                interface_separation=float(item["interface_separation"]),
+                expected_pose_count=int(item["expected_pose_count"]),
+            )
+            if task.task_id in tasks or task.length < 1 or task.expected_pose_count < 1:
+                raise GlobalPoseSelectionError("invalid or duplicate work-plan task")
+            tasks[task.task_id] = task
+        shard_count = int(document["shard_count"])
+        if set(task.shard_id for task in tasks.values()) != set(range(shard_count)):
+            raise GlobalPoseSelectionError("work plan does not populate every shard")
+        refine_budget = int(document["refine_pose_budget"])
+        if refine_budget < 1:
+            raise GlobalPoseSelectionError("refine pose budget must be positive")
+        return LoadedRefineWorkplan(
+            path.stem, str(document["plan_fingerprint"]), str(document["target_id"]),
+            str(document["spec_fingerprint"]), str(document["target_frame_fingerprint"]),
+            shard_count, refine_budget, tasks,
+        )
+
+    def load_shards(
+        self, workplan: LoadedRefineWorkplan, shard_root: str | Path,
+    ) -> tuple[tuple[CoarsePoseCandidate, ...], AggregationSummary]:
+        root = Path(shard_root).resolve()
+        files = tuple(sorted(root.glob("shard_*.json"))) if root.is_dir() else ()
+        if len(files) != workplan.shard_count:
+            raise GlobalPoseSelectionError(
+                f"expected {workplan.shard_count} shard artifacts, found {len(files)}"
+            )
+        seen_shards = set()
+        seen_poses = set()
+        candidates = []
+        shard_hashes = []
+        raw_total = accepted_total = duplicate_total = 0
+        rejection_total: Counter[str] = Counter()
+        receptor_values = set()
+        registry_values = set()
+        expected_tasks_by_shard = Counter(task.shard_id for task in workplan.tasks.values())
+        expected_raw_by_shard = Counter()
+        for task in workplan.tasks.values():
+            expected_raw_by_shard[task.shard_id] += task.expected_pose_count
+        for path in files:
+            match = self.SHARD_NAME.fullmatch(path.name)
+            if match is None:
+                raise GlobalPoseSelectionError(f"invalid shard filename: {path.name}")
+            filename_shard, filename_digest = int(match.group(1)), match.group(2)
+            if _sha256(path) != filename_digest:
+                raise GlobalPoseSelectionError(f"shard content hash mismatch: {path.name}")
+            document = json.loads(path.read_text(encoding="utf-8"))
+            shard_id = int(document.get("shard_id", -1))
+            if shard_id != filename_shard or shard_id in seen_shards:
+                raise GlobalPoseSelectionError("shard ID/filename mismatch or duplicate shard")
+            seen_shards.add(shard_id)
+            shared = (
+                document.get("contract") == "multi-scaffold-pose-execution-shard-v1"
+                and document.get("workplan_sha256") == workplan.artifact_sha256
+                and document.get("plan_fingerprint") == workplan.plan_fingerprint
+                and document.get("target_id") == workplan.target_id
+                and document.get("spec_fingerprint") == workplan.spec_fingerprint
+                and document.get("target_frame_fingerprint") == workplan.target_frame_fingerprint
+                and int(document.get("shard_count", -1)) == workplan.shard_count
+            )
+            if not shared:
+                raise GlobalPoseSelectionError(f"shard contract/provenance mismatch: {path.name}")
+            task_count = int(document.get("task_count", -1))
+            raw_count = int(document.get("raw_candidate_count", -1))
+            accepted_count = int(document.get("accepted_decision_count", -1))
+            unique_count = int(document.get("unique_accepted_pose_count", -1))
+            duplicate_count = int(document.get("duplicate_accepted_decision_count", -1))
+            raw_poses = document.get("accepted_poses")
+            if (
+                task_count != expected_tasks_by_shard[shard_id]
+                or raw_count != expected_raw_by_shard[shard_id]
+                or not isinstance(raw_poses, list)
+                or len(raw_poses) != unique_count
+                or accepted_count - unique_count != duplicate_count
+            ):
+                raise GlobalPoseSelectionError(f"shard count contract mismatch: {path.name}")
+            for item in raw_poses:
+                task = workplan.tasks.get(str(item["task_id"]))
+                if (
+                    task is None or task.shard_id != shard_id
+                    or task.scaffold_id != str(item["scaffold_id"])
+                    or task.structure_sha256 != str(item["structure_sha256"])
+                    or task.chain_id != str(item["chain_id"])
+                    or task.face_id != str(item["face_id"])
+                    or task.interface_separation != float(item["interface_separation"])
+                ):
+                    raise GlobalPoseSelectionError("accepted pose does not belong to its work-plan shard")
+                pose_id = str(item["pose_id"])
+                key = (task.scaffold_id, pose_id)
+                if key in seen_poses:
+                    raise GlobalPoseSelectionError("cross-shard duplicate scaffold/pose identity")
+                seen_poses.add(key)
+                rotation_rows = tuple(_float_tuple(row, 3) for row in item["rotation"])
+                if len(rotation_rows) != 3:
+                    raise GlobalPoseSelectionError("invalid rigid-transform rotation")
+                candidates.append(CoarsePoseCandidate(
+                    shard_id, pose_id, task.scaffold_id, task.scaffold_rank, task.source_family,
+                    task.structure_sha256, task.chain_id, task.length, task.target_fit_score,
+                    str(item["face_id"]), float(item["interface_separation"]), task.task_id,
+                    rotation_rows, _float_tuple(item["translation"], 3),
+                    float(item["minimum_distance"]), int(item["contacting_scaffold_atom_count"]),
+                    float(item["normal_angle_degrees"]), float(item["face_center_separation"]),
+                    str(item["decision_fingerprint"]),
+                ))
+            receptor_values.add(str(document["receptor_sha256"]))
+            registry_values.add(str(document["registry_fingerprint"]))
+            raw_total += raw_count
+            accepted_total += accepted_count
+            duplicate_total += duplicate_count
+            rejection_total.update({
+                str(key): int(value) for key, value in document.get("rejection_reason_counts", {}).items()
+            })
+            shard_hashes.append(filename_digest)
+        if seen_shards != set(range(workplan.shard_count)):
+            raise GlobalPoseSelectionError("shard inventory is incomplete")
+        if len(receptor_values) != 1 or len(registry_values) != 1:
+            raise GlobalPoseSelectionError("shards disagree on receptor or registry provenance")
+        if raw_total != sum(task.expected_pose_count for task in workplan.tasks.values()):
+            raise GlobalPoseSelectionError("aggregated raw-pose count differs from work plan")
+        summary = AggregationSummary(
+            tuple(shard_hashes), receptor_values.pop(), registry_values.pop(), raw_total,
+            accepted_total, len(candidates), duplicate_total, dict(sorted(rejection_total.items())),
+        )
+        return tuple(candidates), summary
+
+
+def _percentiles(values: Sequence[float], *, higher_is_better: bool) -> Mapping[float, float]:
+    unique = sorted(set(values))
+    if len(unique) == 1:
+        return {unique[0]: 1.0}
+    result = {value: index / (len(unique) - 1) for index, value in enumerate(unique)}
+    return result if higher_is_better else {value: 1.0 - score for value, score in result.items()}
+
+
+class GlobalPoseRefineSelector:
+    WEIGHTS = {
+        "contact_density": 0.45,
+        "target_fit": 0.25,
+        "clearance_quality": 0.15,
+        "normal_alignment": 0.15,
+    }
+
+    def score(self, candidates: Sequence[CoarsePoseCandidate]) -> tuple[ScoredPoseCandidate, ...]:
+        if not candidates:
+            raise GlobalPoseSelectionError("no admitted poses are available for refine selection")
+        density = [item.contacting_scaffold_atom_count / max(1.0, 4.0 * item.length) for item in candidates]
+        # Around 3.2 A is a useful clash-free coarse-contact target; this remains a heuristic, not an energy.
+        clearance = [math.exp(-abs(item.minimum_distance - 3.2) / 1.2) for item in candidates]
+        target_map = _percentiles([item.target_fit_score for item in candidates], higher_is_better=True)
+        density_map = _percentiles(density, higher_is_better=True)
+        clearance_map = _percentiles(clearance, higher_is_better=True)
+        alignment_map = _percentiles([item.normal_angle_degrees for item in candidates], higher_is_better=False)
+        scored = []
+        for item, contact_density, clearance_quality in zip(candidates, density, clearance, strict=True):
+            components = (
+                target_map[item.target_fit_score], density_map[contact_density],
+                clearance_map[clearance_quality], alignment_map[item.normal_angle_degrees],
+            )
+            total = round(
+                self.WEIGHTS["target_fit"] * components[0]
+                + self.WEIGHTS["contact_density"] * components[1]
+                + self.WEIGHTS["clearance_quality"] * components[2]
+                + self.WEIGHTS["normal_alignment"] * components[3],
+                10,
+            )
+            scored.append(ScoredPoseCandidate(
+                item, contact_density, clearance_quality,
+                components[0], components[1], components[2], components[3], total,
+            ))
+        return tuple(sorted(scored, key=lambda item: (
+            -item.normalized_coarse_score, -item.contact_density,
+            item.candidate.normal_angle_degrees, -item.candidate.target_fit_score,
+            item.candidate.scaffold_rank, item.candidate.scaffold_id, item.candidate.pose_id,
+        )))
+
+    def select(
+        self, candidates: Sequence[CoarsePoseCandidate], *, limit: int,
+        maximum_per_scaffold: int = 4, maximum_per_scaffold_face: int = 2,
+        minimum_distinct_scaffolds: int = 128,
+    ) -> tuple[ScoredPoseCandidate, ...]:
+        if min(limit, maximum_per_scaffold, maximum_per_scaffold_face) < 1:
+            raise GlobalPoseSelectionError("selection limits must be positive")
+        ordered = self.score(candidates)
+        available_scaffolds = len({item.candidate.scaffold_id for item in ordered})
+        required_diversity = min(limit, minimum_distinct_scaffolds, available_scaffolds)
+        selected = []
+        selected_keys = set()
+        scaffold_counts: Counter[str] = Counter()
+        face_counts: Counter[tuple[str, str]] = Counter()
+        best_by_scaffold = {}
+        for item in ordered:
+            best_by_scaffold.setdefault(item.candidate.scaffold_id, item)
+        # Dictionaries preserve the first encounter order, which is already global score order.
+        for item in tuple(best_by_scaffold.values())[:required_diversity]:
+            selected.append(item)
+            key = (item.candidate.scaffold_id, item.candidate.pose_id)
+            selected_keys.add(key)
+            scaffold_counts[item.candidate.scaffold_id] += 1
+            face_counts[(item.candidate.scaffold_id, item.candidate.face_id)] += 1
+        for item in ordered:
+            if len(selected) == limit:
+                break
+            candidate = item.candidate
+            key = (candidate.scaffold_id, candidate.pose_id)
+            if key in selected_keys:
+                continue
+            if scaffold_counts[candidate.scaffold_id] >= maximum_per_scaffold:
+                continue
+            if face_counts[(candidate.scaffold_id, candidate.face_id)] >= maximum_per_scaffold_face:
+                continue
+            selected.append(item)
+            selected_keys.add(key)
+            scaffold_counts[candidate.scaffold_id] += 1
+            face_counts[(candidate.scaffold_id, candidate.face_id)] += 1
+        if len(selected) != min(limit, len(ordered)):
+            raise GlobalPoseSelectionError("diversity caps cannot fill the requested refine budget")
+        return tuple(selected)
+
+
+class GlobalPoseRefineSelectionStore:
+    def __init__(self, project_root: str | Path) -> None:
+        self.root = Path(project_root).resolve() / "cache" / "pose_refine_selections"
+
+    def write(
+        self, *, workplan: LoadedRefineWorkplan, summary: AggregationSummary,
+        selected: Sequence[ScoredPoseCandidate], maximum_per_scaffold: int,
+        maximum_per_scaffold_face: int, minimum_distinct_scaffolds: int,
+    ) -> StoredRefineSelection:
+        selected_records = []
+        for rank, item in enumerate(selected, start=1):
+            record = asdict(item.candidate)
+            record.update({
+                "global_refine_rank": rank,
+                "contact_density": round(item.contact_density, 10),
+                "clearance_quality": round(item.clearance_quality, 10),
+                "score_components": {
+                    "target_fit_percentile": item.target_fit_percentile,
+                    "contact_density_percentile": item.contact_density_percentile,
+                    "clearance_percentile": item.clearance_percentile,
+                    "normal_alignment_percentile": item.normal_alignment_percentile,
+                },
+                "normalized_coarse_score": item.normalized_coarse_score,
+            })
+            selected_records.append(record)
+        selection_identity = {
+            "workplan_sha256": workplan.artifact_sha256,
+            "source_shard_sha256s": summary.source_shard_sha256s,
+            "weights": self._weights(),
+            "maximum_per_scaffold": maximum_per_scaffold,
+            "maximum_per_scaffold_face": maximum_per_scaffold_face,
+            "minimum_distinct_scaffolds": minimum_distinct_scaffolds,
+            "selected_pose_keys": [
+                [item.candidate.scaffold_id, item.candidate.pose_id] for item in selected
+            ],
+        }
+        selection_fingerprint = hashlib.sha256(_canonical(selection_identity)).hexdigest()
+        document = {
+            "contract": "global-pose-refine-selection-v1",
+            "target_id": workplan.target_id, "spec_fingerprint": workplan.spec_fingerprint,
+            "workplan_sha256": workplan.artifact_sha256,
+            "plan_fingerprint": workplan.plan_fingerprint,
+            "target_frame_fingerprint": workplan.target_frame_fingerprint,
+            "receptor_sha256": summary.receptor_sha256,
+            "registry_fingerprint": summary.registry_fingerprint,
+            "source_shard_count": len(summary.source_shard_sha256s),
+            "source_shard_sha256s": list(summary.source_shard_sha256s),
+            "raw_candidate_count": summary.raw_candidate_count,
+            "accepted_decision_count": summary.accepted_decision_count,
+            "unique_admitted_pose_count": summary.unique_admitted_pose_count,
+            "duplicate_accepted_decision_count": summary.duplicate_accepted_decision_count,
+            "rejection_reason_counts": dict(summary.rejection_reason_counts),
+            "refine_pose_budget": workplan.refine_pose_budget,
+            "selected_pose_count": len(selected),
+            "selected_scaffold_count": len({item.candidate.scaffold_id for item in selected}),
+            "selection_config": {
+                "maximum_per_scaffold": maximum_per_scaffold,
+                "maximum_per_scaffold_face": maximum_per_scaffold_face,
+                "minimum_distinct_scaffolds": minimum_distinct_scaffolds,
+            },
+            "score_semantics": "GEOMETRIC_COARSE_RANK_NOT_AFFINITY",
+            "score_weights": self._weights(),
+            "selection_fingerprint": selection_fingerprint,
+            "pose_execution_status": "COMPLETE", "global_coarse_ranking_status": "COMPLETE",
+            "opportunity_map_status": "PENDING", "rotamer_feasibility_status": "PENDING",
+            "mcts_eligible": False, "selected_poses": selected_records,
+        }
+        payload = _canonical(document)
+        digest = hashlib.sha256(payload).hexdigest()
+        self.root.mkdir(parents=True, exist_ok=True)
+        output = self.root / f"{digest}.json"
+        if output.exists() and output.read_bytes() != payload:
+            raise GlobalPoseSelectionError("content-addressed refine-selection collision")
+        if not output.exists():
+            temporary = output.with_suffix(f".tmp.{os.getpid()}")
+            temporary.write_bytes(payload)
+            os.replace(temporary, output)
+        verified = hashlib.sha256(output.read_bytes()).hexdigest() == digest
+        if not verified:
+            raise GlobalPoseSelectionError("refine-selection roundtrip failed")
+        return StoredRefineSelection(digest, output, selection_fingerprint, True)
+
+    @staticmethod
+    def _weights() -> Mapping[str, float]:
+        return dict(GlobalPoseRefineSelector.WEIGHTS)

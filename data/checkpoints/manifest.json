@@ -1,0 +1,14 @@
+[
+  {
+    "file": "data/checkpoints/initial/0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91.pt",
+    "sha256": "0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91",
+    "bytes": 7581819,
+    "sidecar_included": true
+  },
+  {
+    "file": "data/checkpoints/trained/623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3.pt",
+    "sha256": "623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3",
+    "bytes": 13441207,
+    "sidecar_included": true
+  }
+]

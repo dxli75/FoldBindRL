@@ -1,0 +1,9 @@
+{
+  "contract": "PDL1_TRAINING_ROUTES_INSTALL_V1",
+  "files": {
+    "train_route_entry.py": "18acf97f77193ea2920863a0714e8cf6dca2e4296b0bbba10ea213882253e7c0",
+    "private_transition.py": "328485fd1290415519bcf8765f6310a1f266975c6171ee1788b6b857b1f84f61",
+    "promote_route_entry.py": "ebee9a529c7ec95f49a0f3f23f9b005ffd202f66a5d06fd5da3afa53633b47d8",
+    "fallback_route_entry.py": "7d70c8909371e5396b3f6c1355642f045bcbdf8bcb2f7ad446f15e6cbc8438b0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "root_id": "ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d",
+  "scaffold_id": "HHH_ems_03524",
+  "scaffold_relative_path": "HHH_ems/HHH_ems_03524.pdb",
+  "scaffold_sha256": "adaf71962d8107ba500f5f35feb01e373ada7f437c8e3d96bae958ff209a222e",
+  "checkpoint_sha256": "623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3",
+  "split": "LOCKED_TEST",
+  "attempt_index": 8,
+  "attempts": 1,
+  "scope": "historical replay, not new held-out evidence",
+  "observed_result": {
+    "source": "user supplied RTX4090 console log",
+    "status": "PASS",
+    "end_to_end_evaluation_exercised": true,
+    "training_executed": false,
+    "mcts_executed": false,
+    "global_joint_packing_verified": false
+  },
+  "external_inputs_required": [
+    "restored deployment/project and runtime_config.json",
+    "matching scaffold, context, field, mask and packing artifacts",
+    "authorized rotamer database",
+    "ESMFold/Boltz weights and environments",
+    "DSSP resources and runtime wrappers"
+  ]
+}

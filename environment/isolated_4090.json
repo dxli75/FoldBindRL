@@ -1,0 +1,13 @@
+{
+  "rotamer_database": "/mnt/shared/xxy/FoldBindRL_check/private_resources/PDL1_rotamer_private_runtime/cache/rotamer_indices/0244282c05ecab9f232a359571e5bc1b27e6fd02f2af09efb98eb28b03e8c3cb.sqlite",
+  "receptor": "/mnt/shared/xxy/foldbindrl_external_inputs/clean_pdl1_generic_v1.pdb",
+  "scaffold_root": "/mnt/shared/xxy/FoldBindRL_check/private_resources/Cao_scaffolds_private_release/scaffolds",
+  "esmfold_python": "/home/hrl/foldbindrl_envs/esmfold_restore/bin/python",
+  "esmfold_hub": "/home/hrl/foldbindrl_runtime_cache/torch/hub",
+  "boltz_python": "/home/hrl/foldbindrl_envs/boltz2_restore/bin/python",
+  "boltz_entry": "/home/hrl/foldbindrl_envs/boltz2_restore/bin/boltz",
+  "boltz_cache": "/mnt/shared/xxy/foldbindrl_runtime_cache/boltz2",
+  "dssp_binary": "/home/hrl/foldbindrl_envs/esmfold_restore/bin/mkdssp",
+  "dssp_dictionary": "/home/hrl/foldbindrl_envs/esmfold_restore/share/libcifpp/mmcif_pdbx.dic",
+  "dssp_resources": "/mnt/shared/xxy/foldbindrl_runtime_cache/dssp_resources_IxW7iw"
+}

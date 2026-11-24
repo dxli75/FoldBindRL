@@ -1,0 +1,21 @@
+{
+  "design_spec_fingerprint": "6a808cca393f31dbe1d288d784ddccdc0db5baa3df710fcb2ea60b82122ae3d5",
+  "manifest_version": "1.0.0",
+  "normalized_receptor": {
+    "chain_id": "A",
+    "first_residue": 1,
+    "last_residue": 115,
+    "normalization_contract": "first-model-single-chain-standard-aa-renumbered-v1",
+    "path": "targets/pdl1_generic_v1/normalized/clean_pdl1_generic_v1.pdb",
+    "residue_count": 115,
+    "resource_id": "pdl1_generic_v1_receptor_only_v1",
+    "sha256": "c4d98de0a99f010e60e0330fec9695dc8c7076a822266f5a47b4ec6a81dc2e30"
+  },
+  "source_structure": {
+    "path": "targets/pdl1_generic_v1/source/4ZQK.pdb",
+    "receptor_chain": "A",
+    "resource_id": "pdl1_generic_v1_source_v1",
+    "sha256": "e0514bc4c74cd1a2fbcb22e023893bf0d69e7b3bab796dbb7fa0acb7b96fa8ad"
+  },
+  "target_id": "pdl1_generic_v1"
+}

@@ -1,0 +1,52 @@
+# FoldBindRL InteractionAnchor示例
+#
+# 注意：
+# 1. 这是数据契约示例，不是已经计算完成的真实锚点。
+# 2. 坐标、方向和分数仅用于展示字段格式。
+# 3. 正式锚点必须由interaction_field模块根据真实结构生成。
+
+schema_version: "1.0.0-dev0"
+
+anchor_id: "anchor_A10_OD1_hbond_001"
+
+target_residue:
+  chain_id: "A"
+  residue_number: 10
+  insertion_code: ""
+
+target_atom:
+  residue:
+    chain_id: "A"
+    residue_number: 10
+    insertion_code: ""
+  atom_name: "OD1"
+  altloc: ""
+
+interaction_type: "hydrogen_bond"
+
+# binder侧可利用该氢键锚点的标准氨基酸。
+allowed_amino_acids:
+  - "N"
+  - "Q"
+  - "S"
+  - "T"
+  - "H"
+  - "K"
+  - "R"
+
+# 靶点功能原子坐标，单位为Å。
+functional_atom_xyz:
+  - 12.500
+  - 18.250
+  - -3.750
+
+# 相互作用方向。读取后会自动规范为单位向量。
+orientation:
+  - 0.0
+  - 0.0
+  - 2.0
+
+rotamer_id: "rotamer_A10_ASP_001"
+
+interaction_score: 1.25
+clash_score: 0.05

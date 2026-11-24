@@ -1,0 +1,11 @@
+{
+  "contract": "PDL1_RESTART_V2_SERVER_TRAINER_INSTALL_V1",
+  "files": {
+    "train_integrated.py": "481ac8298b19afbe9876d39ee15d9ee0c3913725ad559d150935ba3cafd63e1b",
+    "supervision.py": "f1dcfb94e36c4537809c8dd7d35cec0f5f9af6181414d9a8d5492437a5f90a71",
+    "runtime_scope.py": "b9795bbe76325d8507c5cbae63ef578cb860e0e924ac21ed2cfd3d2158e0601b",
+    "test_trainer_regressions.py": "49e751893d3709b63f5322d82b2facdf81b9df3b2e765f42b856849f42fa7ebc",
+    "test_runtime_scope.py": "1d586fbee00bffe5fb6cfc9a3bae8b5afcdcddb6d090dda3499a830533c8ce14",
+    "test_supervision.py": "a98cf62fc27f470318d2d3a6ad0614ffbc958774a1af5c656c2345feb508c4c4"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "architecture": "THREE_CLASS_CONDITIONAL_MUTATION_AWARE_VALUE_PLUS_REWARD_AWARE_POLICY",
+  "contract": "generation4-reward-v4-no-anchor-joint-policy-value-v3-binding-v1",
+  "policy": {
+    "parent_kl_weight": 0.5,
+    "state_centered_downstream_reward_advantage_weight": 0.35,
+    "visit_cross_entropy_weight": 1.0
+  },
+  "production_registry": "pdl1_generic_v1_reward_v4_no_anchor_joint_policy_value_v3",
+  "q_action_included": false,
+  "replay": "CUMULATIVE",
+  "restart_checkpoint_sha256": "0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91",
+  "reward_version": "GENERATION4_STRUCTURE_ONLY_REWARD_V4_NO_ANCHOR_OBJECTIVE",
+  "search": {
+    "c_puct": 2.5,
+    "simulations_per_root": 48
+  },
+  "stage_c_failure": "FALLBACK_TO_STAGE_B"
+}

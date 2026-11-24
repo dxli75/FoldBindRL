@@ -1,0 +1,24 @@
+{
+  "config_version": "exploration_diversification_v1",
+  "root_dirichlet_noise": {
+    "apply_at": "MCTS_ROOT_ONLY",
+    "support": "ALL_LEGAL_ROOT_ACTIONS",
+    "alpha": 0.3,
+    "epsilon": 0.25,
+    "deterministic_seed_required": true
+  },
+  "cross_generation_portfolio_exclusion": {
+    "scope": "EXACT_CANDIDATE_IDENTITY_ONLY",
+    "exclude_historical_exact_candidates": true,
+    "exclude_current_batch_duplicates": true,
+    "exclude_entire_root": false,
+    "exclude_entire_scaffold": false,
+    "allow_same_root_new_candidate": true
+  },
+  "frozen_invariants": {
+    "terminal_reward_unchanged": true,
+    "promotion_thresholds_unchanged": true,
+    "training_loss_definition_unchanged": true,
+    "exactly_once_backup_unchanged": true
+  }
+}

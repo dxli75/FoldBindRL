@@ -1,0 +1,18 @@
+{
+  "contract": "generation4-reward-v4-no-anchor-joint-policy-value-v3-delayed-credit-config-v1",
+  "policy_target": {
+    "type": "ADVANTAGE_TILTED_BEHAVIOR_VISIT",
+    "beta_arms": [0.0, 0.25, 0.5, 1.0],
+    "selected_beta": null,
+    "advantage_clip": 2.0,
+    "zero_advantage_fallback": "EXACT_BEHAVIOR_VISIT",
+    "parent_kl_weight": 0.05
+  },
+  "value_objective": "RETAIN_EXACT_V2_THREE_CLASS_CONDITIONAL_MUTATION_AWARE_VALUE",
+  "q_action_head": "EXCLUDED",
+  "planned_search": {
+    "simulations_per_root": 48,
+    "c_puct": 2.5
+  },
+  "promotion": "DISABLED_UNTIL_R175_AND_R176_PASS"
+}
