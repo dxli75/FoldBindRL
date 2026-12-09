@@ -52,7 +52,7 @@ def packing_asset_root(index_path,audit_path):
 
 def execute(out,attempt_index=0,root_id=None,formal=False):
     ROOT=root_id or globals()['ROOT']
-    if type(attempt_index) is not int or not 8<=attempt_index<64:raise ValueError('Attempt index outside fixed8')
+    if type(attempt_index) is not int or attempt_index not in D['attempt_indices']:raise ValueError('Attempt outside pinned run')
     os.environ['FOLDBINDRL_RAW_PACKING_EVIDENCE_ROOT']=str(out/'raw_packing_evidence')
     sys.path.insert(0,str(P/'src'))
     import numpy as np
@@ -78,13 +78,13 @@ def execute(out,attempt_index=0,root_id=None,formal=False):
     if not torch.cuda.is_available():raise RuntimeError('GPU0 CUDA unavailable')
     protocol={'models':D['models']}
     sampler=module(B/'policy_sampling.py','real_smoke_sampler')
-    sampler.paired_seed=lambda r,i:int.from_bytes(hashlib.sha256(('PDL1_POLICY64_V1|'+r+'|'+str(i)).encode()).digest()[:8],'big')
+    sampler.paired_seed=lambda r,i:int.from_bytes(hashlib.sha256((('PDL1_POLICY64_V1|' if D.get('seed') is None else 'PDL1_POLICY64_V1|seed='+str(D['seed'])+'|')+r+'|'+str(i)).encode()).digest()[:8],'big')
     if ROOT not in D['root_ids'] or attempt_index not in D['attempt_indices']:
         raise ValueError('Attempt outside pinned deployment scope')
     split=Path(D['split'])
     memberships=[r for r in load(split)['roots'] if r['root_id']==ROOT]
-    if len(memberships)!=1 or memberships[0]['split']!='LOCKED_TEST' or ROOT!='ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d' or attempt_index!=8 or D['models']['trained']['sha256']!='623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3':
-        raise ValueError('Historical replay root/checkpoint/attempt mismatch')
+    if len(memberships)!=1 or memberships[0]['split']!=D['root_splits'][ROOT]:
+        raise ValueError('Root split differs from pinned run')
     portfolio=asset('cache/generation4_mcts_root_portfolios/b0fa01856c0693ff40959c2d5b64a87f6acad742145f0bcd2dd6fb10ee2f0311.json')
     verified=asset(CFG['artifacts']['verified_contexts'])
     for path in (portfolio,verified):
@@ -144,10 +144,20 @@ def execute(out,attempt_index=0,root_id=None,formal=False):
                     if Path(name).name!=name or sha(out/'raw_packing_evidence'/name)!=h:raise ValueError('Resume evidence changed')
                 results.append(saved);continue
             model_load_start=time.perf_counter()
-            torch.manual_seed(20260901)
+            torch.manual_seed(20260901 if D.get('seed') is None else D['seed'])
             provider=load_production_policy_value_provider(cp,device='cuda:0')
             model,migration=model_from_parent(provider.model);model=model.to('cuda:0').eval()
             for param in model.parameters():param.requires_grad_(False)
+            provider.model.eval()
+            for param in provider.model.parameters():param.requires_grad_(False)
+            def state_digest(network):
+                h=hashlib.sha256()
+                for name,value in sorted(network.state_dict().items()):
+                    t=value.detach().cpu().contiguous()
+                    h.update(name.encode());h.update(str(t.dtype).encode());h.update(str(tuple(t.shape)).encode())
+                    h.update(t.reshape(-1).view(torch.uint8).numpy().tobytes())
+                return h.hexdigest()
+            before=(state_digest(model),state_digest(provider.model))
             state=SearchNode(cid,seq,(),budget,(),());output=None
             started=time.perf_counter()
             costs=dict(policy_forwards=0,migration_check_forwards=0,value_forwards=0,packing_calls=0,selection_steps=0,tied_best_steps=0,model_load_seconds=started-model_load_start)
@@ -205,7 +215,9 @@ def execute(out,attempt_index=0,root_id=None,formal=False):
                 state=successors[selected]
             torch.cuda.synchronize()
             costs['generation_seconds']=time.perf_counter()-started
-            result={'model':label,'attempt_index':attempt_index,'seed':sampler.paired_seed(ROOT,attempt_index),'checkpoint_sha256':entry['sha256'],'migration':migration,'status':status,'sequence':state.sequence,'accepted_mutations':len(state.mutation_history),'budget':budget,'trajectory':records,'costs':costs,'strategy':'POLICY_VALUE4_GPU1_V1','value_guidance':True,'physical_gpu_id':0}
+            after=(state_digest(model),state_digest(provider.model))
+            if before!=after:raise RuntimeError('Frozen model state changed during generation')
+            result={'frozen_state_before':before,'frozen_state_after':after,'parameters_unchanged':True,'model':label,'attempt_index':attempt_index,'seed':sampler.paired_seed(ROOT,attempt_index),'checkpoint_sha256':entry['sha256'],'migration':migration,'status':status,'sequence':state.sequence,'accepted_mutations':len(state.mutation_history),'budget':budget,'trajectory':records,'costs':costs,'strategy':'POLICY_VALUE4_GPU1_V1','value_guidance':True,'physical_gpu_id':0}
             if formal:
                 result.update(root_id=ROOT,source_context_id=cid,scaffold_static_id=static['scaffold_static_id'],initial_sequence=seq,
                     sampling_protocol_sha256=D['sampler_sha256'],raw_evidence_sha256={p.name:sha(p) for p in sorted((out/'raw_packing_evidence').glob('*.json'))})

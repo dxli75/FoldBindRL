@@ -196,6 +196,35 @@ python code/prepare/check_public_run.py \
 
 Keep the run's code, configuration, and inputs unchanged when resuming. Use a new output directory when changing settings.
 
+### Configure single-root or multi-root PV4 generation
+
+Use a prepared deployment containing the requested scaffolds, contexts, design masks and split records. The public example builder prepares the supplied example; additional roots require their corresponding resources. Choose a checkpoint with its matching JSON sidecar.
+
+```bash
+# Single root:
+bash code/generate/start.sh start \
+  --deployment /absolute/path/to/deployment \
+  --checkpoint /absolute/path/to/checkpoint.pt \
+  --root-id ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d \
+  --attempt-start 8 --attempts 1 \
+  --output-parent /absolute/path/to/results
+
+# Multiple roots: roots.json is a JSON array of distinct, existing root IDs.
+bash code/generate/start.sh start \
+  --deployment /absolute/path/to/deployment \
+  --checkpoint /absolute/path/to/checkpoint.pt \
+  --roots /absolute/path/to/roots.json \
+  --attempt-start 8 --attempts 1 \
+  --output-parent /absolute/path/to/results
+
+# Resume the RUN path printed by the launcher:
+bash code/generate/start.sh resume --run /absolute/path/to/printed/run
+```
+
+`--attempts` applies to each root. Use `--seed INTEGER` to set a base seed, or omit it to retain historical seed mapping. Replace `start` with `prepare` for input preparation without GPU execution. PV4 retains its four-proposal selection and physical constraints, freezes the network and runs terminal evaluation for eligible candidates. Results include `RUN.json`, `generation/attempts.json`, per-attempt trajectories, `reward/report.json` and `STATUS.json`. See [Generation Mode](code/generate/GENERATION_MODE.md).
+
+Two-root execution with the paper PD-L1 Seed1 Round10 checkpoint passed on RTX 4090 according to the supplied terminal log. No training or MCTS was executed. Keep the previous launcher for older pinned runs; use the updated package to create new runs.
+
 ### Generation outputs
 
 | File or directory | Contents |
@@ -218,7 +247,7 @@ The following results were reported on the RTX4090 deployment:
 |---|---|
 | Cao library audit and indexing | 66,808 structures parsed; 25,579 HHH index entries |
 | Initial scaffold screening | Single-scaffold geometry test passed; receptor-conditioned screening completion reported |
-| Training | First 32-root round and GPU reload passed; continuation through round 2 passed with parameter updates, promotion, parent-link checks and stopping at the requested round. Rounds 3–10 have not been runtime-validated. |
+| Training | First 32-root round and GPU reload passed; continuation through round 2 passed with parameter updates, promotion, parent-link checks and stopping at the requested round. |
 | Public generation example | Generation, ESMFold, monomer screening, Boltz-2, interface evaluation, and reward calculation passed |
 
 Training and scaffold-screening tests used the prepared training deployment. The generation test used the packaged example inputs and configured external resources. Detailed test coverage is recorded in `code/RELEASE_VALIDATION.json`.

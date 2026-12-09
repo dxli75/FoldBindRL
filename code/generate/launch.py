@@ -53,13 +53,17 @@ def prepare(args):
     require(cp.is_file(),'Missing trained checkpoint: '+str(cp))
     require(sha(cp)==cp.stem,'Checkpoint SHA256 does not match filename')
     require(cp.with_suffix('.json').is_file(),'Missing checkpoint sidecar')
-    root=args.root_id
+    root_ids=load(args.roots) if args.roots else [args.root_id]
+    require(isinstance(root_ids,list) and root_ids and all(isinstance(r,str) for r in root_ids),'Roots must be a JSON list of root IDs')
+    require(len(set(root_ids))==len(root_ids),'Duplicate roots')
     portfolio=load(project/PORT)
-    roots=[r for r in portfolio['roots'] if r['root_id']==root]
-    require(len(roots)==1,'Root not unique in original portfolio')
-    membership=[r for r in load(project/SPLIT)['roots'] if r['root_id']==root]
-    require(len(membership)==1 and membership[0]['split']=='LOCKED_TEST' and root=='ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d' and sha(cp)=='623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3' and args.attempts==1, 'Historical check requires the pinned root/checkpoint and one attempt')
-    require(1<=args.attempts<=56,'Attempts must be 1..56; original indices 8..63')
+    roots=[next((r for r in portfolio['roots'] if r['root_id']==rid),None) for rid in root_ids]
+    require(all(r is not None for r in roots),'Root missing from portfolio')
+    memberships={r['root_id']:r['split'] for r in load(project/SPLIT)['roots']}
+    require(all(r in memberships for r in root_ids),'Root missing from split manifest')
+    require(all(r['root_tier']=='TIER_B_UNVERIFIED_QUERYABLE' for r in roots),'This PV4 entry requires source-context queryable roots')
+    require(args.seed is None or 0<=args.seed<2**63,'Seed must be in 0..2**63-1')
+    require(args.attempts>=1 and args.attempt_start>=0,'Invalid attempt count or start')
     # Keep runtime numeric/physical parameters unchanged; resolve paths only.
     def path(v):
         p=Path(v)
@@ -77,12 +81,15 @@ def prepare(args):
     for name in ('boltz2_conf.ckpt','boltz2_aff.ckpt','mols/NUL.pkl'):
         require((Path(config['boltz_cache'])/name).is_file(),'Missing Boltz asset: '+name)
     context=load(config['artifacts']['context'])
-    ctx=next(c for c in context['contexts'] if c['context_id']==roots[0]['source_context_id'])
-    scaffold=next(s for s in context['scaffolds'] if s['scaffold_static_id']==ctx['scaffold_static_id'])
-    pdb=Path(config['artifacts']['scaffold_root'])/scaffold['relative_path']
-    require(sha(pdb)==scaffold['structure_sha256'],'Scaffold differs')
-    mask=project/'cache/geometry_bound_design_position_masks'/(roots[0]['geometry_design_mask_sha256']+'.json')
-    require(mask.is_file(),'Missing design mask')
+    root_files=[]
+    for root in roots:
+        ctx=next(c for c in context['contexts'] if c['context_id']==root['source_context_id'])
+        scaffold=next(s for s in context['scaffolds'] if s['scaffold_static_id']==ctx['scaffold_static_id'])
+        pdb=Path(config['artifacts']['scaffold_root'])/scaffold['relative_path']
+        require(sha(pdb)==scaffold['structure_sha256'],'Scaffold differs: '+str(pdb))
+        mask=project/'cache/geometry_bound_design_position_masks'/(root['geometry_design_mask_sha256']+'.json')
+        require(mask.is_file(),'Missing design mask: '+str(mask))
+        root_files.extend([pdb,mask])
     # Capture the original project and all file inputs used by this deployment.
     pinned={}
     def pin(p):
@@ -90,7 +97,7 @@ def prepare(args):
     for folder in ('src','scripts','configs','deployment_tools'):
         for p in (project/folder).rglob('*'):
             if p.is_file() and p.suffix in ('.py','.sh','.json','.yaml','.yml','') and '__pycache__' not in p.parts:pin(p)
-    for p in (cp,cp.with_suffix('.json'),project/PORT,project/SPLIT,pdb,mask):pin(p)
+    for p in (cp,cp.with_suffix('.json'),project/PORT,project/SPLIT,*root_files):pin(p)
     # Fail before GPU work if frozen encoder/evaluation implementations differ.
     for rel,h in load(HERE/'project_source_hashes.json').items():
         require(sha(project/rel) in (h if isinstance(h,list) else [h]),'Original implementation differs: '+rel)
@@ -107,7 +114,7 @@ def prepare(args):
     args.output_parent.mkdir(parents=True,exist_ok=True)
     run=Path(tempfile.mkdtemp(prefix='policy_value4_',dir=args.output_parent.resolve()))
     write(run/'runtime_config.json',config)
-    manifest=dict(contract='POLICY_VALUE4_4090_DEPLOYMENT_TEST_V1',project=str(project),root_ids=[root],attempt_indices=list(range(8,8+args.attempts)),models={'trained':{'path':str(cp),'sha256':sha(cp)}},split=str(project/SPLIT),config_sha256=sha(run/'runtime_config.json'),sampler_sha256=sha(HERE/'policy_sampling.py'),package=load(HERE/'PACKAGE_SHA256.json'),input_hashes=pinned,scope='HISTORICAL_LOCKED_TEST_REPLAY_NOT_NEW_HELDOUT_EVIDENCE',training_enabled=False,mcts=False,gpu=0,global_joint_packing_verified=False)
+    manifest=dict(contract='POLICY_VALUE4_4090_DEPLOYMENT_TEST_V1',project=str(project),root_ids=root_ids,root_splits={r:memberships[r] for r in root_ids},seed=args.seed,attempt_indices=list(range(args.attempt_start,args.attempt_start+args.attempts)),models={'trained':{'path':str(cp),'sha256':sha(cp)}},split=str(project/SPLIT),config_sha256=sha(run/'runtime_config.json'),sampler_sha256=sha(HERE/'policy_sampling.py'),package=load(HERE/'PACKAGE_SHA256.json'),input_hashes=pinned,scope='FROZEN_PV4_GENERATION',training_enabled=False,mcts=False,gpu=0,global_joint_packing_verified=False)
     write(run/'RUN.json',manifest)
     write(run/'run_binding.json',{'sha256':sha(run/'RUN.json')})
     print('RUN:',run,flush=True)
@@ -192,6 +199,9 @@ def execute(run,preflight=False):
 def main():
     p=argparse.ArgumentParser();p.add_argument('command',choices=['start','resume','prepare']);p.add_argument('--run',type=Path)
     p.add_argument('--deployment',type=Path,default=DEFAULT_DEPLOYMENT);p.add_argument('--checkpoint',type=Path);p.add_argument('--root-id',default=ROOT_ID);p.add_argument('--attempts',type=int,default=1)
+    p.add_argument('--roots',type=Path,help='JSON array of root IDs')
+    p.add_argument('--seed',type=int,default=None,help='Base seed; omit to retain original historical seed mapping')
+    p.add_argument('--attempt-start',type=int,default=8)
     p.add_argument('--output-parent',type=Path,default=Path('runs/generation'))
     a=p.parse_args()
     if a.command=='resume':

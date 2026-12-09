@@ -1,0 +1,14 @@
+{
+  "syntax": "PASS",
+  "sampler_and_selection_unchanged": true,
+  "gpu_validation": "PASS_USER_REPORTED",
+  "multi_root_validation": "PASS_USER_REPORTED",
+  "roots": 2,
+  "attempts_per_root": 1,
+  "training_executed": false,
+  "mcts_executed": false,
+  "end_to_end_evaluation_exercised": true,
+  "interruption_resume_gpu_verified": false,
+  "global_joint_packing_verified": false,
+  "evidence": "User terminal transcript; no new experiment executed during packaging"
+}
