@@ -15,7 +15,7 @@ python code/prepare/verify_paper_data.py --repository "$PWD" \
   --output /absolute/path/to/checks/file_verification.json
 ```
 
-The three archives are independent ZIPs with distinct file sets; extract each one rather than concatenating them. Together they supply all 5,957 coordinate/confidence files. The directory layout and data correspondence tables are unchanged. Archive sizes and individual download links are listed in `structures/README.md`.
+The three archives are independent ZIPs with distinct scientific payloads; extract each one rather than concatenating them. Together they supply all 5,957 coordinate/confidence files. Each archive also includes the same three AF3 terms, use-notice and attribution documents. The directory layout and data correspondence tables are unchanged. Archive sizes and individual download links are listed in `structures/README.md`.
 
 ## Files and cohorts
 
@@ -95,4 +95,6 @@ The [checkpoint guide](../data/checkpoints/README.md) maps all eight FoldBindRL 
 
 Cao et al., *Design of protein-binding proteins from the target structure alone*, Nature 605, 551–560 (2022), [doi:10.1038/s41586-022-04654-9](https://doi.org/10.1038/s41586-022-04654-9). Receptor structures come from the [Protein Data Bank](https://www.rcsb.org/). Generated sequences, model predictions and evaluation values are study results with their original scaffold and model provenance retained.
 
-Original Cao coordinates, rotamer database contents, AF3 model parameters, PyRosetta binaries and external baseline weights are not redistributed in this deposit. Their providers' terms apply to obtaining and using those resources. AF3 and Rosetta coordinate outputs are distributed as historical research results, not as experimental binding measurements. Repository software terms are in `LICENSE.md`; this data supplement does not change that file.
+Original Cao coordinates, rotamer database contents, AF3 model parameters, PyRosetta binaries and external baseline weights are not redistributed in this deposit. Their providers' terms apply to obtaining and using those resources. AF3 outputs and substantially derived material, including PyRosetta-repacked AF3 complexes, remain subject to the [AlphaFold 3 Output Terms of Use](structures/AF3_OUTPUT_TERMS_OF_USE.md). The [data notice](structures/AF3_DATA_NOTICE.md) describes the files, modifications and required attribution; retain the accompanying [Legally Binding Terms of Use](structures/Legally_Binding_Terms_of_Use.txt) when sharing these outputs. Their public availability does not grant unrestricted reuse. Repository software copyright notices are in [LICENSE.md](../LICENSE.md) and do not override these third-party terms.
+
+AF3 citation: Abramson, J. et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature* (2024). [doi:10.1038/s41586-024-07487-w](https://doi.org/10.1038/s41586-024-07487-w).

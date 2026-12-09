@@ -280,3 +280,5 @@ The geometry check uses NumPy. File and statistics checks use the Python standar
 `data/pdl1_reference_sequences.csv` contains 27 reference PD-L1 binder sequences and evaluation values from Supplementary Table S3. See [the data guide](data/README.md) for the input and output files.
 
 Consult `LICENSE.md` for code terms and the original providers for third-party resource licenses. Keep authorized rotamer resources and locally generated database files in your local resource directories.
+
+AF3 predictions, confidence outputs and substantially derived structures/measurements are distributed under the [AlphaFold 3 Output Terms of Use](paper_data/structures/AF3_OUTPUT_TERMS_OF_USE.md). See [AF3 attribution and modifications](paper_data/structures/AF3_DATA_NOTICE.md) for the required citation and the distinction between original AF3 predictions and PyRosetta-repacked derivatives. Each structure ZIP includes the applicable notices; retain them when sharing these outputs. Public access does not grant unrestricted reuse.
