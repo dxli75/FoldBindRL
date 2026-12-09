@@ -58,5 +58,16 @@
     "single_scaffold_geometry": "PASS_USER_REPORTED",
     "receptor_conditioned_query": "USER_REPORTED_COMPLETE_FULL_REPORT_NOT_BUNDLED"
   },
-  "release_change": "Documentation and validation metadata only; generation code and model weights unchanged from the successful public example"
+  "release_change": "Documentation and validation metadata only; generation code and model weights unchanged from the successful public example",
+  "training_continuation": {
+    "status": "PASS_USER_REPORTED",
+    "completed_through_round": 2,
+    "parent_generation": 1,
+    "parameter_update_executed": true,
+    "promotion_executed": true,
+    "later_round_started": false,
+    "rounds_3_to_10_runtime_verified": false,
+    "mid_round_resume_runtime_verified": false,
+    "evidence_source": "User-supplied RTX 4090 transcript; local source inspection, no experiments executed"
+  }
 }

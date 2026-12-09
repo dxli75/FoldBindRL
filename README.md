@@ -1,114 +1,230 @@
-# FoldBindRL: PD-L1 deployment example
+# FoldBindRL
 
-FoldBindRL combines a policy/value network, MCTS-assisted training, side-chain feasibility checks, and structural evaluation. Frozen Policy+Value4 generation runs without MCTS.
+FoldBindRL combines a policy/value network with Monte Carlo tree search (MCTS), side-chain feasibility checks, and structure-based evaluation for protein binder design. The workflow consists of scaffold preparation, MCTS-assisted training, and frozen-weight candidate generation followed by ESMFold and Boltz-2 evaluation.
 
-## Repository layout
+This repository provides the FoldBindRL implementation, initial and trained checkpoints, and a PD-L1 generation example using the Cao scaffold `HHH_ems_03524`.
 
-- `code/`: core source, scaffold preparation, training, generation, and deployment adapters.
-- `data/`: initial/trained checkpoints and metadata, PD-L1 example inputs, and 27 reference sequences.
-- `environment/`: environment specifications, resource settings, and deployment instructions.
-- `readme_picture/`: framework illustration.
-- `LICENSE.md`: copyright reservation and third-party notices.
+![FoldBindRL framework](readme_picture/figure1.png)
 
-## Historical example
+## Repository structure
 
-The example uses Cao scaffold `HHH_ems_03524`, root `ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d`, LOCKED_TEST membership, attempt index 8, and trained checkpoint `623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3`.
-
-It runs four mutation steps, ESMFold, monomer filtering, Boltz-2, interface evaluation and reward calculation. It does not run training or MCTS. This is historical replay, not new held-out evidence or a reproduction of all paper results. Global joint side-chain packing is not claimed.
-
-The public-input example passed on the user-operated RTX4090: all six stages executed, with `status=PASS`, `end_to_end_evaluation_exercised=true`, `review_archive_used=false` and `old_deployment_used=false`. The four selected proposal ranks were 1, 0, 1, and 2. Evidence is the user-supplied console transcript, not an independent OS-level file-access trace. See `code/RELEASE_VALIDATION.json`.
-
-## Prepare resources
-
-Use Linux and the three configured environments described in [Deployment](environment/DEPLOYMENT.md). Obtain the Cao scaffold using [these commands](data/CAO_EXAMPLE.md). Prepare the original receptor and authorized rotamer input using [the public example guide](environment/ISOLATED.md).
-
-Copy `environment/isolated.example.json` to a local settings file and fill in explicit paths. `environment/isolated_4090.json` is a convenience preset for the previously tested machine; other users must edit paths. No old FoldBindRL deployment or private review archive is accepted by the example builder.
-
-External inputs are the Cao PDB, normalized PD-L1 receptor, authorized rotamer source or pinned index, ESMFold/Boltz assets, three interpreters, and DSSP resources. Model weights for FoldBindRL itself are included. Structural context, design masks, target configuration, split, and evaluation settings are packaged. Restricted rotamer statistics and cached packing results are not published.
-
-## Run the example
-
-From the repository root, after preparing the environments and settings:
-
-```bash
-export FOLDBINDRL_PYTHON=/absolute/path/to/main/environment/bin/python
-bash code/prepare/test_public_example.sh /absolute/path/to/settings.json /absolute/path/to/new-test-directory
+```text
+FoldBindRL/
+├── code/
+│   ├── project/              # Core implementation and configurations
+│   ├── prepare/              # Resource and scaffold preparation
+│   ├── train/                # Training launcher
+│   ├── generate/             # Generation and evaluation launcher
+│   ├── runtime_adapters/     # External model adapters
+│   └── path_patch/           # Deployment path compatibility
+├── data/
+│   ├── checkpoints/          # Initial and trained model weights
+│   └── pdl1_inputs/          # PD-L1 example inputs
+├── environment/              # Environment and resource configuration
+├── readme_picture/           # README illustrations
+├── LICENSE.md
+└── README.md
 ```
 
-The new test directory must not exist. The script checks the package, builds a new deployment, runs generation and evaluation, and checks recorded input provenance. It writes `build.log`, `prepare.log`, `generation.log`, `run_path.txt`, and `PUBLIC_EXAMPLE_RESULT.json`.
+Main directories and entry points are shown above.
 
-If GPU execution is interrupted, resume the same pinned run:
+## 1. Set up the environments
+
+Use Linux with an NVIDIA GPU. Configure separate Python environments for FoldBindRL, ESMFold, and Boltz-2. Environment specifications and setup details are in [the deployment guide](environment/DEPLOYMENT.md).
+
+Activate the FoldBindRL environment and run these commands from the repository root:
 
 ```bash
-run=$(cat /absolute/path/to/new-test-directory/run_path.txt)
-bash code/generate/start.sh resume --run "$run"
-python code/prepare/check_public_run.py --package "$PWD" --test-root /absolute/path/to/new-test-directory
+python -m pip install --no-deps -e code/project
+python -m pip check
+python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
+export FOLDBINDRL_PYTHON="$(command -v python)"
 ```
 
-Do not rebuild into an existing deployment or modify a pinned run. A failed preparation has no resumable GPU run; correct the settings and use a new test directory.
+The examples below use `python` from this main environment. Replace `/absolute/path/to/...` with your local paths.
 
-## Validation coverage
+## 2. Prepare external resources
 
-| Workflow | Reported test result | Scope |
-|---|---|---|
-| Cao release validation and original audit/index scripts | PASS: 66,808 structures parsed, 25,579 HHH index entries; 17,668 recommended HHH entries | Full-library audit/index on the restored RTX4090 setup; index admission is not receptor-conditioned approval |
-| Initial scaffold geometry and receptor-conditioned screening | Single-scaffold geometry test passed; the user also reported completion of the earlier screening test | Earlier restored deployment; no complete receptor-conditioned output report is included in this release |
-| Original training transaction | PASS: first 32-root round, parameter update, validation/promotion, and candidate reload | Earlier restored deployment with complete private training inputs; no second round started |
-| Packaged frozen-weight generation and evaluation | PASS: generation, monomer prediction, gate, complex prediction, interface, reward | New public-input deployment; no review archive or old deployment used |
+| Resource | Preparation |
+|---|---|
+| Cao scaffold library | Follow [Cao example preparation](data/CAO_EXAMPLE.md) to download or extract the example scaffold |
+| PD-L1 receptor | Prepare the 4ZQK source structure using the command below |
+| Rotamer library | Obtain the authorized BBDep2010 resource and configure its source or matching index as described in [resource preparation](environment/ISOLATED.md) |
+| ESMFold | Prepare its Python environment and the three model files listed in the deployment guide |
+| Boltz-2 | Prepare its Python environment, `boltz2_conf.ckpt`, `boltz2_aff.ckpt`, and molecular resources |
+| DSSP | Prepare `mkdssp`, `mmcif_pdbx.dic`, and `components.cif` |
 
-These tests cover different entry points and datasets. The successful public generation test does not certify a fresh installation, the complete training dataset, all paper results, or global joint packing. The local database-rebuild option and new receptor-preparation helper were not exercised in this latest GPU test: it used the existing verified index and receptor.
+Extract the example from an existing Cao library:
 
-## Test initial scaffold preparation
+```bash
+python code/prepare/prepare_cao_example.py \
+  --library /absolute/path/to/Cao/scaffolds \
+  --destination /absolute/path/to/prepared/scaffolds
+```
 
-The original scripts select existing Cao scaffolds; they do not generate a new de novo scaffold library. In the main environment, audit the complete external library and build its HHH index in a separate output directory:
+Prepare the receptor in a new directory:
+
+```bash
+python code/prepare/prepare_receptor_example.py \
+  --source /absolute/path/to/4ZQK.pdb \
+  --destination /absolute/path/to/new/receptor-preparation
+```
+
+Copy the resource settings template and edit its paths:
+
+```bash
+cp environment/isolated.example.json /absolute/path/to/settings.json
+```
+
+Set `scaffold_root` to the directory containing `HHH_ems/HHH_ems_03524.pdb`, and `receptor` to the normalized PDB printed by the receptor preparation script. Fill in the interpreter, model-cache, rotamer, and DSSP paths. For an authorized raw rotamer library, replace the `rotamer_database` entry with `rotamer_source`; the preparation script builds its local index.
+
+## 3. Prepare and screen initial scaffolds
+
+For full-library preparation, audit the Cao library and build its HHH index:
 
 ```bash
 export PYTHONPATH="$PWD/code/project/src"
-scaffolds=/absolute/path/to/scaffolds
+scaffolds=/absolute/path/to/Cao/scaffolds
 audit_root=$(mktemp -d)
+
 python code/project/scripts/data/audit_scaffold_library.py \
   --project-root "$audit_root" --raw-root "$scaffolds" \
   --manifest "$audit_root/scaffold_audit.json" --require-nonempty --write
+
 python code/project/scripts/data/build_hhh_scaffold_index.py \
   --project-root "$audit_root" --manifest "$audit_root/scaffold_audit.json" \
   --scaffold-root "$scaffolds" --write
 ```
 
-The index manifest is written under `$audit_root/resources/scaffold_library/index/`. Index entries are candidates, not final PD-L1 training starts. Receptor-conditioned querying additionally requires the original target specification, original source receptor, normalized receptor/manifest, patch and working DSSP wrapper. Its full command is in [Deployment instructions](environment/DEPLOYMENT.md#receptor-conditioned-query).
+The index manifest is saved to `$audit_root/resources/scaffold_library/index/hhh_scaffold_index_manifest.json`. Continue with the [receptor-conditioned query](environment/DEPLOYMENT.md#receptor-conditioned-query), using the target specification, normalized receptor, design patch, scaffold index, and DSSP entry point. The target specification defines the length, topology, pose-search, and selection settings.
 
-For a small geometry/interface test using a prepared example deployment:
+To check an individual scaffold against a prepared target deployment:
 
 ```bash
 python code/prepare/test_scaffold.py \
-  --project /absolute/path/to/new-test-directory/deployment/project \
-  --scaffold-id HHH_ems_03524
+  --project /absolute/path/to/prepared/project \
+  --scaffold-id HHH_ems_00334
 ```
 
-This runs the original geometry smoke script and writes a separate `entry_tests/scaffold_*` report. It does not certify the full-library screening pipeline or start training. The earlier successful geometry smoke used HHH_ems_00334; the command above uses the scaffold present in the public example and has not been separately rerun for this documentation update.
+Use a scaffold present in that project's library. The command prints the report location under `entry_tests/scaffold_*`.
 
-## Test the training entry point
+## 4. Run training
 
-The training entry follows the original first-round transaction. It requires the complete matching training inputs, initial checkpoint/JSON, split and runtime configuration. **The single LOCKED_TEST generation example is not a training dataset.** Do not relabel it or pass its minimal deployment as the full training source.
+Prepare a training project containing the complete matching training inputs and runtime configuration. The training launcher reads:
 
-With a fully prepared training project, first validate and prepare, then execute or resume:
+- Source, scripts, configurations, resources, and predictor wrappers.
+- Training roots, scaffold/pose contexts, design masks, interaction fields, and the training/validation split.
+- Rotamer index, geometry audit, and configured packing artifacts.
+- The initial checkpoint and its JSON metadata under `checkpoints/mcts_policy_value/`.
+
+The initial checkpoint supplied in `data/checkpoints/initial/` is:
+
+```text
+0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91.pt
+```
+
+The generation example inputs and the complete training inputs are prepared separately. See [training setup](environment/DEPLOYMENT.md#training) for the expected project configuration.
+
+Prepare the training run:
 
 ```bash
-export FOLDBINDRL_PYTHON=/absolute/path/to/main/environment/bin/python
 bash code/train/start.sh start \
-  --source-project /absolute/path/to/complete/training/project \
+  --source-project /absolute/path/to/prepared/training/project \
   --config /absolute/path/to/training/runtime_config.json \
-  --output-parent /absolute/path/to/training-tests --prepare-only
-# Use the deployment directory printed by preparation:
-bash code/train/start.sh resume --deployment /absolute/path/to/printed/deployment
-bash code/train/start.sh status --deployment /absolute/path/to/printed/deployment
+  --output-parent /absolute/path/to/training-runs \
+  --prepare-only
 ```
 
-The earlier restored-project test reported `parameter_update_executed=true`, `promotion_executed=true`, `parent_checkpoint_fallback_executed=false`, `next_iteration_eligible=true`, and successful candidate reload. Legacy and production-v2 pointers were not mutated. That test validates the original transaction in its restored setting; this documentation update does not claim the packaged training launcher was newly tested from public inputs alone.
+The command prints `DEPLOYMENT: ...`. Use that directory to execute the first training round:
 
-## Scope and outputs
+```bash
+bash code/train/start.sh resume \
+  --deployment /absolute/path/to/printed/deployment
+```
 
-`PASS` with `end_to_end_evaluation_exercised=true` verifies the software chain. It does not establish experimental binding. Normal filtering may produce no terminal candidate; report that outcome rather than changing thresholds. Outputs include trajectories, generated structures, gate decisions, interface metrics and rewards.
+Use the same `resume` command after interruption. View the current result with:
 
-The included training source and earlier restored-project training validation are separate from this single historical generation example. This input bundle is not the complete 32-root training dataset. See the deployment guide for training scope. Reference CSV rows are paper reference outputs, not training inputs. Copyright remains reserved.
+```bash
+bash code/train/start.sh status \
+  --deployment /absolute/path/to/printed/deployment
+```
 
-![Framework](readme_picture/figure1.png)
+The launcher executes the original first-round transaction, including search, evaluation, training-data compilation, parameter updates, validation, checkpoint selection, and GPU reload. It saves the summary in `STATUS.json` and the reload result in `reload.json`. The reports identify the selected checkpoint and stage outputs.
+
+### Execute successive rounds and resume
+
+Use the prepared deployment with the original ten-round plan:
+
+```bash
+python code/train/train.py --deployment /absolute/path/to/printed/deployment --until-round 2 --check-only
+python -u code/train/train.py --deployment /absolute/path/to/printed/deployment --until-round 2
+# Continue through round 10:
+python -u code/train/train.py --deployment /absolute/path/to/printed/deployment --until-round 10
+```
+
+Repeat the execution command to resume. `--until-round` specifies the absolute final round, from 1 to 10. Each new round uses the preceding round's selected checkpoint: the promoted candidate or the retained parent after fallback. The original training and cumulative-data rules are unchanged. Read `TRAINING_MODE_RESULT.json` in the deployment directory for continuation results; `STATUS.json` above reports the first-round launcher only. See [the continuation guide](code/train/README.md) for inputs, interruption and validation details.
+
+## 5. Run frozen-weight generation and evaluation
+
+The supplied generation example uses scaffold `HHH_ems_03524`, historical LOCKED_TEST root `ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d`, attempt index 8, and this trained checkpoint:
+
+```text
+data/checkpoints/trained/623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3.pt
+```
+
+Its matching JSON metadata and structural inputs are included. The example executes policy/value-guided generation with live side-chain checks, then evaluates eligible candidates with ESMFold, monomer screening, Boltz-2, interface metrics, and reward calculation.
+
+Run the complete example with your resource settings and a new output directory:
+
+```bash
+bash code/prepare/test_public_example.sh \
+  /absolute/path/to/settings.json \
+  /absolute/path/to/new-generation-run
+```
+
+The script creates the deployment, prepares a pinned run, and executes the stages in order. The output directory must be new.
+
+To resume after interruption:
+
+```bash
+run=$(cat /absolute/path/to/new-generation-run/run_path.txt)
+bash code/generate/start.sh resume --run "$run"
+python code/prepare/check_public_run.py \
+  --package "$PWD" \
+  --test-root /absolute/path/to/new-generation-run
+```
+
+Keep the run's code, configuration, and inputs unchanged when resuming. Use a new output directory when changing settings.
+
+### Generation outputs
+
+| File or directory | Contents |
+|---|---|
+| `build.log` | Resource preparation and input checks |
+| `prepare.log` | Generation setup and run location |
+| `generation.log` | Stage execution log |
+| `run_path.txt` | Path to the generation run |
+| `PUBLIC_EXAMPLE_RESULT.json` | Overall example result |
+| Run directory | Mutation trajectories, structural predictions, screening results, interface metrics, and rewards |
+| Run `reward/report.json` | Reward summary |
+
+A completed evaluation reports `status=PASS` and `end_to_end_evaluation_exercised=true`. If screening removes all candidates, inspect the trajectory and gate reports to see the rejection reasons. For execution errors, inspect the corresponding stage logs.
+
+## Tested workflows
+
+The following results were reported on the RTX4090 deployment:
+
+| Workflow | Result |
+|---|---|
+| Cao library audit and indexing | 66,808 structures parsed; 25,579 HHH index entries |
+| Initial scaffold screening | Single-scaffold geometry test passed; receptor-conditioned screening completion reported |
+| Training | First 32-root round and GPU reload passed; continuation through round 2 passed with parameter updates, promotion, parent-link checks and stopping at the requested round. Rounds 3–10 have not been runtime-validated. |
+| Public generation example | Generation, ESMFold, monomer screening, Boltz-2, interface evaluation, and reward calculation passed |
+
+Training and scaffold-screening tests used the prepared training deployment. The generation test used the packaged example inputs and configured external resources. Detailed test coverage is recorded in `code/RELEASE_VALIDATION.json`.
+
+## Data and licensing
+
+`data/pdl1_reference_sequences.csv` contains 27 reference PD-L1 binder sequences and evaluation values from Supplementary Table S3. See [the data guide](data/README.md) for the input and output files.
+
+Consult `LICENSE.md` for code terms and the original providers for third-party resource licenses. Keep authorized rotamer resources and locally generated database files in your local resource directories.
