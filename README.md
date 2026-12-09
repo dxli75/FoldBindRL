@@ -2,7 +2,7 @@
 
 FoldBindRL combines a policy/value network with Monte Carlo tree search (MCTS), side-chain feasibility checks, and structure-based evaluation for protein binder design. The workflow consists of scaffold preparation, MCTS-assisted training, and frozen-weight candidate generation followed by ESMFold and Boltz-2 evaluation.
 
-This repository provides the FoldBindRL implementation, initial and trained checkpoints, and a PD-L1 generation example using the Cao scaffold `HHH_ems_03524`.
+This repository provides the FoldBindRL implementation, eight paper checkpoints, manuscript data, and a PD-L1 generation example using the Cao scaffold `HHH_ems_03524`.
 
 ![FoldBindRL framework](readme_picture/figure1.png)
 
@@ -20,6 +20,7 @@ FoldBindRL/
 ├── data/
 │   ├── checkpoints/          # Initial and trained model weights
 │   └── pdl1_inputs/          # PD-L1 example inputs
+├── paper_data/               # Manuscript results and structure correspondence
 ├── environment/              # Environment and resource configuration
 ├── readme_picture/           # README illustrations
 ├── LICENSE.md
@@ -251,6 +252,28 @@ The following results were reported on the RTX4090 deployment:
 | Public generation example | Generation, ESMFold, monomer screening, Boltz-2, interface evaluation, and reward calculation passed |
 
 Training and scaffold-screening tests used the prepared training deployment. The generation test used the packaged example inputs and configured external resources. Detailed test coverage is recorded in `code/RELEASE_VALIDATION.json`.
+
+## Paper data and model weights
+
+The [paper data guide](paper_data/README.md) maps Figures 1–6, Tables 1–6 and Tables S1–S3 to the historical attempt records, structure-level measurements and molecular structures. It includes independent PD-L1 seeds, method comparisons, ablations, IL7RA/HER2 experiments, and AF3/PyRosetta analyses. Failed attempts and repeated-sequence counts are retained with their original statistical definitions.
+
+[Eight FoldBindRL checkpoints](data/checkpoints/README.md) are identified in `data/checkpoints/manifest.json`: Initial; PD-L1 Seeds 1–3 Round10; CF-off Round10; Packing-train-off Round10; IL7RA Round10; and the accepted HER2 Round02 model. Select a weight with its JSON sidecar and a matching target/root deployment using the Generation Mode commands above.
+
+The three [structure archives](paper_data/structures/README.md) are stored in this repository. Clone the repository or download all three archives, then run from the repository root:
+
+```bash
+for part in paper_data/structures/FoldBindRL_structures_part{01,02,03}.zip; do
+  unzip -n "$part" -d .
+done
+python code/prepare/verify_paper_data.py --repository "$PWD" \
+  --output /absolute/path/to/checks/files.json
+python code/prepare/recompute_paper_tables.py \
+  --paper-data paper_data --output /absolute/path/to/checks/statistics
+python code/prepare/recheck_paper_geometry.py \
+  --paper-data paper_data --output /absolute/path/to/checks/geometry.json
+```
+
+The geometry check uses NumPy. File and statistics checks use the Python standard library. Original Cao inputs are acquired using the [scaffold manifest and extraction commands](paper_data/CAO_SOURCES.md). Receptor and external baseline model identifiers are in `paper_data/external_resources.json`. The tables, eight checkpoints and all three structure archives are available in the repository; extracting the three archives prepares the coordinate files used by the analysis scripts.
 
 ## Data and licensing
 

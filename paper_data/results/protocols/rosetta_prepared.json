@@ -1,0 +1,23 @@
+{
+  "attempt_mapping_count": 3710,
+  "contract": "PDL1_PYROSETTA_7X530_ALL_ATTEMPTS_PREPARED_V1",
+  "esm_if1_unique_expected": 367,
+  "five_methods_cross_method_unique_expected": 2270,
+  "global_unique_structure_count": 2981,
+  "gpu_used": false,
+  "method_mapping_counts": {
+    "esm_if1": 530,
+    "initial_policy_value4": 530,
+    "packing_train_off_infer_off_round10_pv4": 530,
+    "proteinmpnn_adapted": 530,
+    "random_legal": 530,
+    "round10_no_counterfactual_value4": 530,
+    "round10_policy_value4": 530
+  },
+  "packing_unique_expected": 508,
+  "protocol": "h5c4_sidechain_repack_only_v1_no_design_no_backbone",
+  "pyrosetta_init_sha256": "c9f800f6bf1b521cef12d6151ec2f2493f57a0b074173ba31eb5e8fa9fd2ea1d",
+  "qc_sha256": "2b1b173c6c6e48d04ece974c09a716fd8d957d9bde0dc66a1a1214bd93c4556a",
+  "rosetta_so_sha256": "cb252327a8f1e418fccada543b6dbdad2d9e65590c11a0f2482e2b78d9e30b94",
+  "status": "PASS"
+}

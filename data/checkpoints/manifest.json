@@ -1,14 +1,82 @@
 [
   {
+    "experiment": "Initial",
     "file": "data/checkpoints/initial/0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91.pt",
     "sha256": "0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91",
     "bytes": 7581819,
+    "sidecar": "data/checkpoints/initial/0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91.json",
+    "sidecar_sha256": "ae3164160c26b051d4114c546c702760e21ca070aea4fa577b1fd76dd1d821ce",
+    "generation": 0,
     "sidecar_included": true
   },
   {
+    "experiment": "PDL1 Seed1 Round10",
     "file": "data/checkpoints/trained/623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3.pt",
     "sha256": "623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3",
     "bytes": 13441207,
+    "sidecar": "data/checkpoints/trained/623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3.json",
+    "sidecar_sha256": "22217536208c4f1c495e16c54049fdcbd69de47613efb105a17f3fccb51e5f0e",
+    "generation": 10,
+    "sidecar_included": true
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "file": "data/checkpoints/paper/a4ae11d85195f0c628d1a41c75b9aa84831f0a7c797c9eedbb73ec147933321d.pt",
+    "sha256": "a4ae11d85195f0c628d1a41c75b9aa84831f0a7c797c9eedbb73ec147933321d",
+    "bytes": 13441207,
+    "sidecar": "data/checkpoints/paper/a4ae11d85195f0c628d1a41c75b9aa84831f0a7c797c9eedbb73ec147933321d.json",
+    "sidecar_sha256": "29920316a8030133d64f0a008d749fd539a8228e8082c1f6a0835776bc58a4c2",
+    "generation": 10,
+    "sidecar_included": true
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "file": "data/checkpoints/paper/8cb580c1fad357b46aa608abcf41f28cedbc72a55d010c5d2258406b931435c5.pt",
+    "sha256": "8cb580c1fad357b46aa608abcf41f28cedbc72a55d010c5d2258406b931435c5",
+    "bytes": 13441207,
+    "sidecar": "data/checkpoints/paper/8cb580c1fad357b46aa608abcf41f28cedbc72a55d010c5d2258406b931435c5.json",
+    "sidecar_sha256": "db234313a3e1b84a5856d0a42aea767bd61f6c43f804690c133b1af51c827a7d",
+    "generation": 10,
+    "sidecar_included": true
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "file": "data/checkpoints/paper/861edffd4a40a6bac02575b20dae766f971de4c2621e4fbed37625f4a1ced065.pt",
+    "sha256": "861edffd4a40a6bac02575b20dae766f971de4c2621e4fbed37625f4a1ced065",
+    "bytes": 13441207,
+    "sidecar": "data/checkpoints/paper/861edffd4a40a6bac02575b20dae766f971de4c2621e4fbed37625f4a1ced065.json",
+    "sidecar_sha256": "567f9a89bac74adbd10a5191a03300d1005e065e104e17e5d6d44358d6d268cc",
+    "generation": 10,
+    "sidecar_included": true
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "file": "data/checkpoints/paper/fb3ee3d25d701916397138ffaf63869a6fe8a36d9c2029fc7fcd7e346106a522.pt",
+    "sha256": "fb3ee3d25d701916397138ffaf63869a6fe8a36d9c2029fc7fcd7e346106a522",
+    "bytes": 13441207,
+    "sidecar": "data/checkpoints/paper/fb3ee3d25d701916397138ffaf63869a6fe8a36d9c2029fc7fcd7e346106a522.json",
+    "sidecar_sha256": "a373ee98cb4dca421d859f8fe98c9a9c264c906486a30211d14c872aadf6ee1b",
+    "generation": 10,
+    "sidecar_included": true
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "file": "data/checkpoints/paper/493877b114b6ddbd74a0e5d1a58933f1cdb76ab34e45e234cbd94f5f88cebeb1.pt",
+    "sha256": "493877b114b6ddbd74a0e5d1a58933f1cdb76ab34e45e234cbd94f5f88cebeb1",
+    "bytes": 13441207,
+    "sidecar": "data/checkpoints/paper/493877b114b6ddbd74a0e5d1a58933f1cdb76ab34e45e234cbd94f5f88cebeb1.json",
+    "sidecar_sha256": "0cd9df3bb0d59545abe81989c1865f25a82ffb725ce85415439a5c91e53e2793",
+    "generation": 10,
+    "sidecar_included": true
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "file": "data/checkpoints/paper/b4cf75267cac96c5266658ef51295cdd1b200657f657aff1931e38f58f854a71.pt",
+    "sha256": "b4cf75267cac96c5266658ef51295cdd1b200657f657aff1931e38f58f854a71",
+    "bytes": 13441207,
+    "sidecar": "data/checkpoints/paper/b4cf75267cac96c5266658ef51295cdd1b200657f657aff1931e38f58f854a71.json",
+    "sidecar_sha256": "41250a32aa37535c6b3d8f90a5d90ff95c96139898e01c3550ee02598467e16d",
+    "generation": 2,
     "sidecar_included": true
   }
 ]

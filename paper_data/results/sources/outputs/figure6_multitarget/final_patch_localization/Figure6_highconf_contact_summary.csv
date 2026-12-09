@@ -1,0 +1,4 @@
+﻿target,allocated_attempts,terminal_high_iptm,on_patch_count,off_patch_count,total_yield_pct,on_patch_yield_pct,off_patch_yield_pct,on_patch_fraction_among_high_iptm
+PD-L1,530,32,32,0,6.037735849056604,6.037735849056604,0.0,1.0
+IL7RA,530,20,18,2,3.7735849056603774,3.3962264150943398,0.37735849056603776,0.9
+HER2,530,6,0,6,1.1320754716981132,0.0,1.1320754716981132,0.0

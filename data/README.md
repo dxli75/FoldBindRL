@@ -1,7 +1,9 @@
-# PD-L1 resources
+# Data and checkpoints
 
-`pdl1_inputs/` supplies the structural context, field, mask, target inputs and frozen evaluation settings for one historical generation example. `checkpoints/` includes the initial and trained model files and matching JSON metadata. `pdl1_example.json` identifies the example.
+`pdl1_inputs/` contains the context, field, design mask, target settings and frozen evaluation inputs for the supplied historical PD-L1 generation example. `pdl1_example.json` identifies that example. See [the main README](../README.md) for preparation and execution commands.
 
-`pdl1_reference_sequences.csv` contains 27 reference binder sequences and displayed evaluation values from Supplementary Table S3. These are reference outputs, not training data.
+`checkpoints/manifest.json` lists eight paper models and their exact file hashes. Each binary is accompanied by its original JSON metadata. See [checkpoint selection](checkpoints/README.md).
 
-Cao coordinates, receptor coordinates, authorized rotamer resources and external predictor weights are obtained separately; see `environment/ISOLATED.md`. No private review archive is required. Do not publish generated private database files or packing caches. This bundle does not provide the full original training dataset or all paper targets/seeds.
+`pdl1_reference_sequences.csv` contains the 27 trained PD-L1 sequences and displayed values from Supplementary Table S3. The complete attempt records, other targets/seeds, structure-level metrics and coordinate mappings are in [paper_data](../paper_data/README.md). Use its full-precision source tables for statistical recomputation.
+
+Obtain Cao source structures with the [scaffold extraction instructions](../paper_data/CAO_SOURCES.md). Receptor identifiers, residue mappings and original file hashes are supplied with the paper data. Configure external model assets and the authorized rotamer resource using [the environment guide](../environment/DEPLOYMENT.md).

@@ -1,0 +1,128 @@
+[
+  {
+    "target": "il7ra_generic_v1",
+    "role": "context",
+    "file": "results/inputs/il7ra_generic_v1/4106752b799ccb365c0f06bf55c693312aebb157d5ff7218809675412154138d.json.gz",
+    "original_sha256": "4106752b799ccb365c0f06bf55c693312aebb157d5ff7218809675412154138d",
+    "original_bytes": 30349990,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/cache/generalized_scaffold_pose_contexts/4106752b799ccb365c0f06bf55c693312aebb157d5ff7218809675412154138d.json",
+    "encoding": "gzip"
+  },
+  {
+    "target": "il7ra_generic_v1",
+    "role": "field",
+    "file": "results/inputs/il7ra_generic_v1/6d16246f5d3d2486ef9c539b04b478f600667123e83a0c1fd3f453c4378d59b1.json",
+    "original_sha256": "6d16246f5d3d2486ef9c539b04b478f600667123e83a0c1fd3f453c4378d59b1",
+    "original_bytes": 29768,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/cache/interaction_fields/5c75050dcf6a4ee83af6b203f4bad6a20ef5954711c40b57a070a7fb39040c1d.json",
+    "encoding": "plain"
+  },
+  {
+    "target": "il7ra_generic_v1",
+    "role": "target_manifest",
+    "file": "results/inputs/il7ra_generic_v1/02f0543f04c4c5aed27be3510b4207344464572ac3b80746c27cc7707871c636.json",
+    "original_sha256": "02f0543f04c4c5aed27be3510b4207344464572ac3b80746c27cc7707871c636",
+    "original_bytes": 840,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/resources/targets/il7ra_generic_v1/manifests/target_manifest.json",
+    "encoding": "plain"
+  },
+  {
+    "target": "il7ra_generic_v1",
+    "role": "target_patch",
+    "file": "results/inputs/il7ra_generic_v1/cdb0a0659adfe8d866ff754a7b516d888bfec60b3fb7e775d549b17cbe19724e.yaml",
+    "original_sha256": "cdb0a0659adfe8d866ff754a7b516d888bfec60b3fb7e775d549b17cbe19724e",
+    "original_bytes": 511,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/resources/target_patches/il7ra_generic_wide_v1/design_patch.yaml",
+    "encoding": "plain"
+  },
+  {
+    "target": "her2_ecd_affibody_site_v1",
+    "role": "context",
+    "file": "results/inputs/her2_ecd_affibody_site_v1/3ea303e3ba7e0fa85cdb51e7a3436ff0d22e77a6e0e1c8ee1240e7334d74f0d1.json.gz",
+    "original_sha256": "3ea303e3ba7e0fa85cdb51e7a3436ff0d22e77a6e0e1c8ee1240e7334d74f0d1",
+    "original_bytes": 31771737,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/cache/her2_content_addressed_inputs/3ea303e3ba7e0fa85cdb51e7a3436ff0d22e77a6e0e1c8ee1240e7334d74f0d1.json",
+    "encoding": "gzip"
+  },
+  {
+    "target": "her2_ecd_affibody_site_v1",
+    "role": "field",
+    "file": "results/inputs/her2_ecd_affibody_site_v1/e7128eebba6ae58942edc63dfc661d9f4ea9548e7afaadd4a4371584b37d33da.json",
+    "original_sha256": "e7128eebba6ae58942edc63dfc661d9f4ea9548e7afaadd4a4371584b37d33da",
+    "original_bytes": 36532,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/cache/interaction_fields/41e52d703ff3717d0a0b0f4342f7728e49f5b6d66244fbf2997e1e3cbc10cab0.json",
+    "encoding": "plain"
+  },
+  {
+    "target": "her2_ecd_affibody_site_v1",
+    "role": "target_manifest",
+    "file": "results/inputs/her2_ecd_affibody_site_v1/821f3e202fdc84fcdb2e8c90d627d89064914a1f3d0115e0c9ceffd327326d13.json",
+    "original_sha256": "821f3e202fdc84fcdb2e8c90d627d89064914a1f3d0115e0c9ceffd327326d13",
+    "original_bytes": 894,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/resources/targets/her2_ecd_affibody_site_v1/manifests/target_manifest.json",
+    "encoding": "plain"
+  },
+  {
+    "target": "her2_ecd_affibody_site_v1",
+    "role": "target_patch",
+    "file": "results/inputs/her2_ecd_affibody_site_v1/a6525a31bfc31e7cbea772b4319900ccad405044145f78d08bbd187939c5b9f8.yaml",
+    "original_sha256": "a6525a31bfc31e7cbea772b4319900ccad405044145f78d08bbd187939c5b9f8",
+    "original_bytes": 946,
+    "archive_path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/resources/target_patches/her2_ecd_affibody_site_v1/design_patch.yaml",
+    "encoding": "plain"
+  },
+  {
+    "target": "pdl1_generic_v1",
+    "role": "generalized_scaffold_pose_contexts",
+    "file": "results/inputs/pdl1_generic_v1/3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218.json.gz",
+    "original_sha256": "3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218",
+    "original_bytes": 4933070,
+    "repository_source": "data/pdl1_inputs/cache/generalized_scaffold_pose_contexts/3ed3bd1cfb46fb4042d82ac55911795ddc3b8be47710f91932d38b52f48b5218.json",
+    "encoding": "gzip"
+  },
+  {
+    "target": "pdl1_generic_v1",
+    "role": "generation4_mcts_root_portfolios",
+    "file": "results/inputs/pdl1_generic_v1/b0fa01856c0693ff40959c2d5b64a87f6acad742145f0bcd2dd6fb10ee2f0311.json.gz",
+    "original_sha256": "b0fa01856c0693ff40959c2d5b64a87f6acad742145f0bcd2dd6fb10ee2f0311",
+    "original_bytes": 462040,
+    "repository_source": "data/pdl1_inputs/cache/generation4_mcts_root_portfolios/b0fa01856c0693ff40959c2d5b64a87f6acad742145f0bcd2dd6fb10ee2f0311.json",
+    "encoding": "gzip"
+  },
+  {
+    "target": "pdl1_generic_v1",
+    "role": "geometry_bound_design_position_masks",
+    "file": "results/inputs/pdl1_generic_v1/2a9584a5a5be2dfdd553a9e6016b9610f67b7a87ee4ec54c461ef8c4069fddf4.json.gz",
+    "original_sha256": "2a9584a5a5be2dfdd553a9e6016b9610f67b7a87ee4ec54c461ef8c4069fddf4",
+    "original_bytes": 280927,
+    "repository_source": "data/pdl1_inputs/cache/geometry_bound_design_position_masks/efa4458ee12862f26842f0b8c40e97ca56a70f3f7dae17699419465b55bc6f85.json",
+    "encoding": "gzip"
+  },
+  {
+    "target": "pdl1_generic_v1",
+    "role": "interaction_fields",
+    "file": "results/inputs/pdl1_generic_v1/27da047fe5c8a430c4a55670fee759a4ea03a0e02985a272d8d32f45db130705.json.gz",
+    "original_sha256": "27da047fe5c8a430c4a55670fee759a4ea03a0e02985a272d8d32f45db130705",
+    "original_bytes": 22469,
+    "repository_source": "data/pdl1_inputs/cache/interaction_fields/de992963c0ed2f23c5104ec342c369b53fa012a87fc23257df85072d7908687d.json",
+    "encoding": "gzip"
+  },
+  {
+    "target": "pdl1_generic_v1",
+    "role": "manifests",
+    "file": "results/inputs/pdl1_generic_v1/b717e266adac071ef29e98b9a73d917381a693501c96883b28cdb59de75fbc0c.json.gz",
+    "original_sha256": "b717e266adac071ef29e98b9a73d917381a693501c96883b28cdb59de75fbc0c",
+    "original_bytes": 829,
+    "repository_source": "data/pdl1_inputs/resources/targets/pdl1_generic_v1/manifests/target_manifest.json",
+    "encoding": "gzip"
+  },
+  {
+    "target": "pdl1_generic_v1",
+    "role": "pdl1_generic_v1",
+    "file": "results/inputs/pdl1_generic_v1/0c4d2a4716fc2ccfd31fd607e30516fc9d534e35774df187196fb52375bd5726.yaml.gz",
+    "original_sha256": "0c4d2a4716fc2ccfd31fd607e30516fc9d534e35774df187196fb52375bd5726",
+    "original_bytes": 682,
+    "repository_source": "data/pdl1_inputs/resources/target_patches/pdl1_generic_v1/design_patch.yaml",
+    "encoding": "gzip"
+  }
+]

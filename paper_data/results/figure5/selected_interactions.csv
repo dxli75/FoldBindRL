@@ -1,0 +1,4 @@
+﻿type,receptor,binder,distance_A,donor_base_angle_deg
+H-bond candidate,A:Q49:OE1,B:K33:NZ,3.238959723455019,133.88818255580202
+H-bond candidate,A:R96:NH1,B:T26:OG1,2.6541817394366434,126.45546875918457
+Salt-bridge candidate,A:R96:NH1,B:D25:OD2,2.958882885743779,143.93211309516593

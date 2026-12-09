@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-09",
+  "statistics": {
+    "checks": 977,
+    "matched": 977,
+    "mismatches": [],
+    "attempt_record_metric_joins": 3499,
+    "distinct_sequences": 3086,
+    "joint_sequences": 237,
+    "high_patch_sequences": 131,
+    "manuscript_S3": 27,
+    "model_inference_executed": false
+  },
+  "geometry": {
+    "status": "PASS",
+    "checks": 1946,
+    "figure6_rows": 131,
+    "joint_cohort_rows": 237,
+    "unique_coordinate_target_pairs": 318,
+    "mismatches": [],
+    "model_inference_executed": false
+  },
+  "cao_extraction": {
+    "status": "PASS",
+    "scaffold_count": 67,
+    "exact_PDB_hashes_checked": 67,
+    "sequence_count": 67,
+    "idempotent_second_run": "PASS",
+    "online_download_executed": false,
+    "matches_upstream_sequence_index": 67
+  },
+  "model_weights": {
+    "verified_binary_and_sidecar_pairs": 8
+  },
+  "validation_scope": "Offline integrity, historical statistics and coordinate-derived measurements. Existing runtime validation remains documented in the repository.",
+  "file_integrity": {
+    "status": "PASS",
+    "paper_files_checked": 6134,
+    "coordinate_and_confidence_files": 5957,
+    "method_sequence_links": 3086,
+    "checkpoints_verified": 8,
+    "model_inference_executed": false
+  }
+}

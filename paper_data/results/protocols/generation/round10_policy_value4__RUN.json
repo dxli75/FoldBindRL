@@ -1,0 +1,80 @@
+{
+  "contract": "GPU1_POLICY_VALUE_EARLY_STOP_1590_V1",
+  "total_attempts": 1590,
+  "eligible_attempts": 1568,
+  "packing_rejected": 22,
+  "models": {
+    "initial": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/checkpoints/mcts_policy_value/0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91.pt",
+      "sha256": "0792b7b44a31fb990ba470725a57382dd8f91b2a7bc0dcbd26d9484664760f91"
+    },
+    "round05": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/runs/pdl1_restart_v2/fresh10-5c4ynyqi/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/0c2a9ee858f297efc735b6f853a0d6eebcb907db5d7656b244fa4851864147e4.pt",
+      "sha256": "0c2a9ee858f297efc735b6f853a0d6eebcb907db5d7656b244fa4851864147e4"
+    },
+    "round10": {
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_gpu0_full_domain/runtime-d4z2u44u/project/runs/pdl1_restart_v2/fresh10-5c4ynyqi/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3.pt",
+      "sha256": "623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3"
+    }
+  },
+  "root_ids": [
+    "ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d",
+    "a60ae16c4a9f188aa1f48df529a211babde415b3b4de66286b07b873585d0e47",
+    "a232ff4bd4a9716f93712daca99fbae532ee6893789e0e7174b7a044bbe51222",
+    "6b1490f6513c1c49c461149c0638eea909fb9fb2033ddb1d93447e22294eee1d",
+    "a97fbdb1d6e4175ade47a26de322c72bcf8b94c2f42424a2f352eef4c6aef96c",
+    "5844fd9ddc5bad9c63f93002cb98d35420160319a43b356e501a1c5e0006d407",
+    "3ab1e52e6cacdfaba1f26d453d5aa1091834528facb37dc74bc66c3ade43681d",
+    "aa58ae8cc0ed888c1a2f81d0034a5da799af858512328ceea003418e5128cfe2",
+    "440fa1b12d1b36c65eb09c211f728fa638cd6b534f7d18ff536e7a8ad9ccfc82",
+    "19ceb8a3046ca447fd634767b0232677320e32db7f993bb8662415677b6f127f"
+  ],
+  "root_scaffold_mapping": {
+    "ad26bd349ed8047c3e923cc27a2fd517c8bba5837c9ec820a243c4db3cbeef2d": "e590a20fb1bc617898267cf2a284931b6fd7843f6593da0be4461e0d75149385",
+    "a60ae16c4a9f188aa1f48df529a211babde415b3b4de66286b07b873585d0e47": "dc21a38327dd83140b646bbc26aba4c224a01a945d2cf2e94b24578c9b7b11ac",
+    "a232ff4bd4a9716f93712daca99fbae532ee6893789e0e7174b7a044bbe51222": "1c9d8b9d0c0af5390c2bce990d4f54931e07d079583fcc437ff59ffb7c65b6e7",
+    "6b1490f6513c1c49c461149c0638eea909fb9fb2033ddb1d93447e22294eee1d": "dc21a38327dd83140b646bbc26aba4c224a01a945d2cf2e94b24578c9b7b11ac",
+    "a97fbdb1d6e4175ade47a26de322c72bcf8b94c2f42424a2f352eef4c6aef96c": "4da64154dfa2df8654ee8ab3f3e8612d8f44e678ecac8b00f10e4e75678b329b",
+    "5844fd9ddc5bad9c63f93002cb98d35420160319a43b356e501a1c5e0006d407": "1a0079b6602fa88a55300837d300a6db0623a86f32e974d1aaead97dba451dff",
+    "3ab1e52e6cacdfaba1f26d453d5aa1091834528facb37dc74bc66c3ade43681d": "1c9d8b9d0c0af5390c2bce990d4f54931e07d079583fcc437ff59ffb7c65b6e7",
+    "aa58ae8cc0ed888c1a2f81d0034a5da799af858512328ceea003418e5128cfe2": "dc21a38327dd83140b646bbc26aba4c224a01a945d2cf2e94b24578c9b7b11ac",
+    "440fa1b12d1b36c65eb09c211f728fa638cd6b534f7d18ff536e7a8ad9ccfc82": "e590a20fb1bc617898267cf2a284931b6fd7843f6593da0be4461e0d75149385",
+    "19ceb8a3046ca447fd634767b0232677320e32db7f993bb8662415677b6f127f": "2095d9ab0a875c09dd0306813a5bd6350b3f534e2690eb77ba8610d97ccf35f3"
+  },
+  "scaffold_count": 6,
+  "stop_reason": "COMPUTATIONAL_TIME_USER_REQUEST_NOT_REWARD_SELECTION",
+  "source_run": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/pdl1_policy_only_evaluation/79a45dcda53647eb0e48ab7e89155b77709c04ba73e4dadb5219b76603db9fe4/budget8/8d35d957bc94dd0b24d31d5ec95340d0a76d18306e849996e527ec7610b23650/policy_value4_gpu1_v1",
+  "source_pause": {
+    "pid": 1980341,
+    "state": "PAUSED",
+    "threads": 4
+  },
+  "package": {
+    "gpu0_policy_formal37_complex/run.py": "ac7a5121bac699bab71f2fb4c7aa9045273300f3441681082b9de2c0dd5a2bc7",
+    "gpu0_policy_formal37_gate/run.py": "41b4a55215975b295408a432144d041c2c6e37b77e14ebdc11027a6f7423d74a",
+    "gpu0_policy_formal37_interface/run.py": "40b67e63009494150c4e192b9e42fe83ca94c68a023a839d90d31ad50d872b12",
+    "gpu0_policy_formal37_monomer/local_evidence.py": "dc0182cfbe4424a53ad6cd05ca70d1324ed13d6b67bbf1bda1b018176524627c",
+    "gpu0_policy_formal37_monomer/run.py": "bbeb5488b260dabf42f086dc1277a49fc99fe49e17bdbd198596866e9ac95417",
+    "gpu0_policy_formal37_reward/run.py": "43205bf0988eff763ae9c981e6cb141e86be7d01bbc114c536abe075704742e1",
+    "gpu0_policy_preflight/review.py": "4df6ba63f8c191278af279d76b5d952eeef6f63f701ad256b303f01bcd9fbb45",
+    "README.md": "9c536eb07e2e4adf12b37f88f0288cd32294fba4694e321ef6145932093d4b4a",
+    "selection.py": "7c8f59a9429bc6ad8c8669937472e9b7606b1147eab6611163194670195b233e",
+    "start.py": "56039a564dd4fb76698dbe8d9ff8d0a4e16ee953c7b94368e5e21878113b3414",
+    "test_partial.py": "71c02f3cded3d84ed0bb19f4493f159c3e1c02d20775eb05a79401882e73b32c",
+    "upstream.json": "c9a1155b5ddf8212e8a4e84055361585c3634fcacef510b336f318f0cf6bd0e2"
+  },
+  "gpu": 1,
+  "generation_enabled": false,
+  "historical_test_use": "UNKNOWN",
+  "global_joint_packing_verified": false,
+  "source_inventory_sha256": "5cedc33039f1c8ec607c1c453adc6d135e699f41d3299555ec1cbe8c147d4ccf",
+  "frozen_evaluation": {
+    "reward_source_sha256": "fde3639e63bb473cacf7fdeb970936ef74019a7b51c57b6404709028e8fc9d3c",
+    "reward_metric_config_fingerprint": "807c16cf781643d7aca7e06a02d355757691c7e9a4a5bbaf31356d82954809ed",
+    "geometry_config_fingerprint": "f36117846042c490653f45517cd94f2adeea9521d45da7870f38a4eda496fa2a",
+    "validity_config_fingerprint": "c9cbd4c19102f6d9f7890fbe1201e4b2bc877b079fb6e8b5f8be7934f39204f0",
+    "chemistry_config_fingerprint": "653b4f2ca094f6b8c35b4a336bda4dd65efeb9e63ff2ae6e53e506a7864cf941",
+    "evaluation_must_reuse_frozen_smoke_rules": true,
+    "generation_outputs_must_not_select_or_tune_evaluator": true
+  }
+}

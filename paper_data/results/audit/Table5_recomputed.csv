@@ -1,0 +1,8 @@
+﻿method,distinct,ipTM_pass,pLDDT_pass,dG_pass,joint,patch
+FoldBindRL (Trained),502,30,84,241,27,21
+FoldBindRL (Initial),513,43,103,265,41,21
+CF-off,489,25,88,231,24,20
+Packing OFF/OFF,508,47,99,269,45,22
+ProteinMPNN,368,29,89,182,28,11
+ESM-IF1,367,32,88,197,32,20
+Random mutation,339,42,84,202,40,16

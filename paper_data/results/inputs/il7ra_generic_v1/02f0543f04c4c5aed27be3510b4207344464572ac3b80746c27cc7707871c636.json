@@ -1,0 +1,21 @@
+{
+  "design_spec_fingerprint": "76fff383e8d011db995bf7a79ff105be8b920ebabde9ce1805473e8d9be8a0ea",
+  "manifest_version": "1.0.0",
+  "normalized_receptor": {
+    "chain_id": "A",
+    "first_residue": 1,
+    "last_residue": 195,
+    "normalization_contract": "first-model-single-chain-standard-aa-renumbered-v1",
+    "path": "targets/il7ra_generic_v1/normalized/clean_il7ra_generic_v1.pdb",
+    "residue_count": 195,
+    "resource_id": "il7ra_generic_v1_receptor_only_v1",
+    "sha256": "b027355117d4c6f4b6cd00d13e24ab6d5a2156a48f1682491df0c59d815ea1b2"
+  },
+  "source_structure": {
+    "path": "targets/il7ra_generic_v1/source/3DI2.pdb",
+    "receptor_chain": "B",
+    "resource_id": "il7ra_generic_v1_source_3di2_v1",
+    "sha256": "2f255659ab831e349e19f6bbf49edb0fa0dabac7f4d5c6f003d253d1c9d73d0f"
+  },
+  "target_id": "il7ra_generic_v1"
+}

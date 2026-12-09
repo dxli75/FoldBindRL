@@ -1,0 +1,77 @@
+{
+  "artifacts": {
+    "context": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/cache/her2_content_addressed_inputs/3ea303e3ba7e0fa85cdb51e7a3436ff0d22e77a6e0e1c8ee1240e7334d74f0d1.json",
+    "field": "/public/ldx/x_proj/FoldBindRL_next/cache/interaction_fields/41e52d703ff3717d0a0b0f4342f7728e49f5b6d66244fbf2997e1e3cbc10cab0.json",
+    "scaffold_root": "/public/ldx/x_proj/FoldBindRL_next/resources/scaffold_library/raw/cao_2021/scaffolds",
+    "verified_contexts": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/cache/her2_content_addressed_inputs/2d6f85bab7e572b2e8d4757562d6a84c8c5bc6618b1ccf3bb38b9bcc8165ae16.json",
+    "target_manifest": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/resources/targets/her2_ecd_affibody_site_v1/manifests/target_manifest.json",
+    "target_patch": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/resources/target_patches/her2_ecd_affibody_site_v1/design_patch.yaml",
+    "packing_features": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/scripts/experimental/her2_search_inputs/binding-j57v1bcc/native_features.json",
+    "packing_roots": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/inputs/target/roots.json",
+    "metric_source_workplan": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/cache/her2_content_addressed_inputs/7da397c1b3bcdcf9829bc2617768bf341ff54d38a8b95328d53c6f257f4ca533.json"
+  },
+  "contract": "HER2_SEARCH_CONFIG_V1",
+  "her2_search_inputs": {
+    "context": {
+      "file_sha256": "3ea303e3ba7e0fa85cdb51e7a3436ff0d22e77a6e0e1c8ee1240e7334d74f0d1",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/cache/her2_content_addressed_inputs/3ea303e3ba7e0fa85cdb51e7a3436ff0d22e77a6e0e1c8ee1240e7334d74f0d1.json"
+    },
+    "field": {
+      "file_sha256": "e7128eebba6ae58942edc63dfc661d9f4ea9548e7afaadd4a4371584b37d33da",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/cache/interaction_fields/41e52d703ff3717d0a0b0f4342f7728e49f5b6d66244fbf2997e1e3cbc10cab0.json"
+    },
+    "geometry_mask": {
+      "file_sha256": "29dfb4270ec31c0caf5db0b3938f272798487fbeaad76c1791737d664efb9940",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/scripts/experimental/her2_geometry/binding-6u8sd0qw/masks/492f8a8b2e6c4daecaeff67d0a87ea1e787eb58592c95af8681ac9801fafdf97.json"
+    },
+    "native_feature": {
+      "file_sha256": "baf91a9c708f24a10c0bb7d977216eb6e90e52616c90c132fa5248584d122ecc",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/scripts/experimental/her2_search_inputs/binding-j57v1bcc/native_features.json"
+    },
+    "portfolio": {
+      "file_sha256": "46989de16cfea5c6eadb37f6b956372e17b689e046ade85909da2d39fa65aabd",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/scripts/experimental/her2_search_inputs/binding-j57v1bcc/portfolio.json"
+    },
+    "query": {
+      "file_sha256": "e5760f6c9d1369ca805f2ac68e951f4c2c6e6244056eccf6f5fb5700beb08757",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/scripts/experimental/her2_search_inputs/binding-j57v1bcc/query.json"
+    },
+    "verified": {
+      "file_sha256": "2d6f85bab7e572b2e8d4757562d6a84c8c5bc6618b1ccf3bb38b9bcc8165ae16",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/cache/her2_content_addressed_inputs/2d6f85bab7e572b2e8d4757562d6a84c8c5bc6618b1ccf3bb38b9bcc8165ae16.json"
+    }
+  },
+  "on_demand_packing": {
+    "candidate_limit": 16,
+    "cumulative_probability": 0.99,
+    "enabled": true,
+    "geometry_audit": "/public/ldx/x_proj/FoldBindRL_next/cache/sidechain_geometry_source_audits/2d3ecb6d0532416fae7298a5105e368fbeb6c0e552cf29496c5b88f117e00ec9.json",
+    "proposal_multiplier": 4,
+    "receptor": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/resources/targets/her2_ecd_affibody_site_v1/normalized/clean_her2_ecd_affibody_site_v1.pdb",
+    "role": "PHYSICAL_FEASIBILITY_VALIDATOR_AND_PERSISTED_PACKING_EVIDENCE_PROVIDER",
+    "rotamer_index_artifact": "/public/ldx/x_proj/FoldBindRL_next/cache/rotamer_index_manifests/090c5a55aba6d5a1b1434dbacc16a6fa440d588e3d744db622eda175ebabc5c9.json"
+  },
+  "physical_gpu_id": 3,
+  "search_actual_parameters": {
+    "c_puct": 2.5,
+    "inference_batch_size": 32,
+    "maximum_branching": 4,
+    "simulations_per_root": 12
+  },
+  "target_id": "her2_ecd_affibody_site_v1",
+  "training_enabled": false,
+  "esm_fold": "/public/ldx/program/miniconda3/envs/foldbindrl_esmfold/bin/esm-fold",
+  "mkdssp": "/public/ldx/program/miniconda3/envs/dssp_env/bin/mkdssp",
+  "boltz_executable": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/scripts/experimental/her2_reward_runtime/binding-bimp41dp/boltz",
+  "boltz_python": "/public/ldx/program/miniconda3/envs/foldbindrl_boltz2/bin/python",
+  "boltz_cache": "/public/ldx/x_proj/FoldBindRL_next/cache/boltz2",
+  "boltz2": {
+    "timeout_seconds": 43200
+  },
+  "esmfold": {
+    "num_recycles": 4,
+    "chunk_size": 128,
+    "max_tokens_per_batch": 1024,
+    "timeout_seconds": 7200
+  }
+}

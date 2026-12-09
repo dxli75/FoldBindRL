@@ -1,0 +1,71 @@
+patch_version: 1.0.0
+patch_id: her2_ecd_affibody_site_v1_design_patch_v1
+target_id: her2_ecd_affibody_site_v1
+receptor_resource_id: her2_ecd_affibody_site_v1_receptor_only_v1
+chain_id: A
+residues:
+- 363
+- 364
+- 366
+- 367
+- 370
+- 386
+- 387
+- 388
+- 389
+- 390
+- 392
+- 393
+- 395
+- 396
+- 418
+- 419
+- 420
+- 421
+- 425
+- 476
+- 477
+- 478
+- 492
+- 493
+- 494
+- 495
+- 496
+- 507
+- 508
+source_residue_labels:
+- '372'
+- '373'
+- '375'
+- '376'
+- '379'
+- '395'
+- '396'
+- '397'
+- '398'
+- '399'
+- '401'
+- '402'
+- '404'
+- '405'
+- '427'
+- '428'
+- '429'
+- '430'
+- '434'
+- '485'
+- '486'
+- '487'
+- '501'
+- '502'
+- '503'
+- '504'
+- '505'
+- '516'
+- '517'
+derivation:
+  mode: experimental_affibody_contact_5A
+  source_partner: ZHER2_342_chain_B_in_3MZW
+  source_structure_sha256: 90d9369b25d25707d657b68e7c8d36d946abce305d3a154d46c75d9ec9970a7a
+  design_spec_fingerprint: dcc5c00d5d780fbc2e0695fc6553df87569866c683ec2d1428aa7897ca6d3356
+native_contact_pattern_required: false

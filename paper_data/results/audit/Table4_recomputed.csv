@@ -1,0 +1,6 @@
+﻿configuration,method,attempts,ready,conditional_mean,yield_weighted,high
+FoldBindRL,round10_policy_value4,530,416,0.489870482239874,0.3845021143618634,174
+CF-off,round10_no_counterfactual_value4,530,409,0.4768037345280801,0.3679485423056317,148
+Train ON / Gen OFF,packing_on_off,530,420,0.4943662615824878,0.3917619431408394,189
+Train OFF / Gen ON,packing_off_on,530,411,0.47653475801582706,0.36953921800849987,161
+Train OFF / Gen OFF,packing_train_off_infer_off_round10_pv4,530,417,0.47721274585628753,0.3754673868340979,167

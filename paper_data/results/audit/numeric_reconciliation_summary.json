@@ -1,0 +1,11 @@
+{
+  "checks": 977,
+  "matched": 977,
+  "mismatches": [],
+  "attempt_record_metric_joins": 3499,
+  "distinct_sequences": 3086,
+  "joint_sequences": 237,
+  "high_patch_sequences": 131,
+  "manuscript_S3": 27,
+  "model_inference_executed": false
+}

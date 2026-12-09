@@ -1,0 +1,14 @@
+{
+  "scope": "PD-L1 seven-method matched benchmark; does not freeze IL7RA/HER2 or independent-training-seed tables",
+  "primary_structural_unit": "six scaffolds; equal roots within each scaffold",
+  "secondary_unit": "ten equal-weight roots",
+  "attempts": "530 per method for delivered yield only, not independent samples",
+  "reward_authority": "Archived harmonized matched benchmark where explicitly bound; per-run evaluator otherwise. Raw per-run values retained separately; never substitute across these estimands.",
+  "missing": "raw missing Reward preserved; yield-weighted composite assigns non-success contribution zero, not a measured zero",
+  "thresholds": "exploratory",
+  "scaffold_bootstrap": "exact 6**6 ordered samples",
+  "root_bootstrap": "50000, numpy default_rng seed20260921; common resample indices across metrics",
+  "multiplicity": "unadjusted exploratory percentile intervals",
+  "energy": "repaired canonical only; original coordinate/protocol, cross-predictor intersection with Boltz-route Reward",
+  "status": "PDL1_MASTER_V1; three-seed and other-target summaries are not frozen by this table"
+}

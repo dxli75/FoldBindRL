@@ -1,0 +1,1844 @@
+[
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round01",
+    "status": "PASS",
+    "dataset_record_count": 448,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 364,
+      "validation_count": 84,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "4ce52b048c249d5572e73d9d4f0f45b8f31da650e81f6e0d965b58a5f2c2adb8",
+    "compiled_snapshot_sha256": "18afc2fbeea38a7cd064392c23b684b8a16810d3d95ec014b08cc431b6c23331"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round02",
+    "status": "PASS",
+    "dataset_record_count": 896,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 714,
+      "validation_count": 182,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "eb5d00be96f09cd97dff4d3161d8707beaea2120bd2ebae377eb99966607b0b5",
+    "compiled_snapshot_sha256": "2631e64737f10cd1619c86972a4254d221a9bea62d3272d73ab84f5d9d140a8a"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round03",
+    "status": "PASS",
+    "dataset_record_count": 1344,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1120,
+      "validation_count": 224,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "0f759d42ada4207ba3d96fd7932f7464a4247b9162593c24a574262e7b2f5e0f",
+    "compiled_snapshot_sha256": "d6a41cc04b3fff67d5e5eac380acb5dd2d6676faa3470b64460e8ed0baed6a6f"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round04",
+    "status": "PASS",
+    "dataset_record_count": 1792,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1554,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "8af7b1a1cd404e35fb2e7d104de4b65f0264e07637dfc51757b2e6eceeeed42c",
+    "compiled_snapshot_sha256": "257b3fc947efb87ff9b085974a172ad3ebe8114341a5cd5f55a884b62ac3faa2"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round05",
+    "status": "PASS",
+    "dataset_record_count": 2240,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2002,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "0c2a9ee858f297efc735b6f853a0d6eebcb907db5d7656b244fa4851864147e4",
+    "compiled_snapshot_sha256": "d958a5a8ca06cb344c690a9e2ae107b3d599e54220dd66a835e4cc1d3fae2296"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round06",
+    "status": "PASS",
+    "dataset_record_count": 2688,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2450,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "e7861aebd1b39baacefce38d05fc48ac5eb9dca1e138e7876ebce3ea3cda2da4",
+    "compiled_snapshot_sha256": "e52f2e7795a6145561aeca1a811e6a47a9738624f070dc17e09caf5fa32a1c71"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round07",
+    "status": "PASS",
+    "dataset_record_count": 3136,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2884,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "98ec44f2de2c39bc15516e42306947a0c51b522073b005125740c889f4679caa",
+    "compiled_snapshot_sha256": "3e0b59eaee822a1b520ae882b1a1a2349c7228e26d8e7d2c20c64863dd36e4a8"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round08",
+    "status": "PASS",
+    "dataset_record_count": 3584,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3332,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "787db218ef8a53b2343de064824d0c05cf3af61d2e9b74e3a8a831213081db36",
+    "compiled_snapshot_sha256": "933aa1a28e885f07f7d2f3fe7c5f8b1f3cc1b8505a355370f26190d8bed444ce"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round09",
+    "status": "PASS",
+    "dataset_record_count": 4032,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3766,
+      "validation_count": 266,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "91b0fd3647ac40b5c43e3063ebe12357282ad376d4659cba54c7a5ae7ee1729b",
+    "compiled_snapshot_sha256": "e1f67674db2e0becfa5523bd00eec0e3618b91f3723dce2d392c1e748e7a3129"
+  },
+  {
+    "experiment": "PDL1 Seed1 Round10",
+    "round": "round10",
+    "status": "PASS",
+    "dataset_record_count": 4479,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 4172,
+      "validation_count": 307,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "623cb34f8ebf2a8fabfd0b9d27d49cdd11a4b0027f1bc7df0faa8d3df947dcc3",
+    "compiled_snapshot_sha256": "6bdda887a9f0e5a57b70ffd81aeba2d1ac14666126f2652d577d21c8e071fcba"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round01",
+    "status": "PASS",
+    "dataset_record_count": 448,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 364,
+      "validation_count": 84,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "949d021df161272ba360edc2ec42957e875e25ae4b590582809b2db55b8910af",
+    "compiled_snapshot_sha256": "33fc8242a4d1bca90c31d93f37918d3b45d11eb6cd1dec0d5f100694c5f0f1bc"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round02",
+    "status": "PASS",
+    "dataset_record_count": 896,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 714,
+      "validation_count": 182,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "69f2c6d6646d9e885ac3a6659c22fabf496a1318400d1217ff8578fe810d035e",
+    "compiled_snapshot_sha256": "827b40a86053450efa9ce2f453af62072c7d017ebf836eaa476f0bef9508b9da"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round03",
+    "status": "PASS",
+    "dataset_record_count": 1344,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1120,
+      "validation_count": 224,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "02b260079c70e38de16be86e8f9470ebc349a20778395c07f651532d03f3042d",
+    "compiled_snapshot_sha256": "9b54c9a8d695c83eb1ce1640ded0c565cf362a3ac4d8d9f2103d6de5e02a6439"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round04",
+    "status": "PASS",
+    "dataset_record_count": 1792,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1554,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "1172fe18f6b20ed370f2d18def0a39c77561a2b2f4b8c65cd8707828ab772f22",
+    "compiled_snapshot_sha256": "e4260e09b93b0294dbb41b460d2658ce8a4c9f7e1ab7ff4058b3bce8857b5e81"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round05",
+    "status": "PASS",
+    "dataset_record_count": 2240,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2002,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "85b9697df8afcfb37408da2ee48c882be1258c0bda5863e2f120c4ef9de92d3e",
+    "compiled_snapshot_sha256": "ceb3e6dee9ddcbe4ac4fbec888c29fc5dbbd3449a7990242e17bdceccf380df8"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round06",
+    "status": "PASS",
+    "dataset_record_count": 2688,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2450,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "17390465b27abb1e1c6003801412fdcf13dfa7fb230e43da30516d3113625e27",
+    "compiled_snapshot_sha256": "ab61092d40c3ffca9367974c09bd929cb1328b7c65be7116afdc7ff1ff2f4990"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round07",
+    "status": "PASS",
+    "dataset_record_count": 3136,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2884,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "423942dfa8fa6421518fa9f4926a99a53426dfa06eb5440095c0ab2b1ab83ee4",
+    "compiled_snapshot_sha256": "a397ccd26dd243d2db915a2dbd25109aeae21bec325052fb6fe96044de9c5c0e"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round08",
+    "status": "PASS",
+    "dataset_record_count": 3584,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3332,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "f17bbc93153907e924774de7165ad79816b9ed28a8dc7a7695e2cf6755c87bb5",
+    "compiled_snapshot_sha256": "e70e7411e2cc424a4e358a452163f30ce1de18f354711405f58ea6c485263e72"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round09",
+    "status": "PASS",
+    "dataset_record_count": 4032,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3766,
+      "validation_count": 266,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "b021a18b7bc99f829e6ff733548004a5fecaef7a144832c7158b797cef752a47",
+    "compiled_snapshot_sha256": "aacbde1eba663a21476e22e23fd6ea33cdb507a9eb5504871dc8c74cb01c2b9b"
+  },
+  {
+    "experiment": "PDL1 CF-off Round10",
+    "round": "round10",
+    "status": "PASS",
+    "dataset_record_count": 4479,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 4172,
+      "validation_count": 307,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "a4ae11d85195f0c628d1a41c75b9aa84831f0a7c797c9eedbb73ec147933321d",
+    "compiled_snapshot_sha256": "7a44a502cf2c5a9266f41d5e7f076128803cea5bfc5261e8684165c61fe103db"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round01",
+    "status": "PASS",
+    "dataset_record_count": 448,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 364,
+      "validation_count": 84,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "13248426320ed4f82542d9ff3a46a6d0a3d7896ffa89e3c4f6a64b3513b07b80",
+    "compiled_snapshot_sha256": "0f261c6f0eedac6be7afe666fe7dddb665e5af1b491aa6b6f90a6f0c94127739"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round02",
+    "status": "PASS",
+    "dataset_record_count": 896,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 714,
+      "validation_count": 182,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "16a91df4771c4c924458685d95cf866ebdb7f1e6a792ff817831a852515e6965",
+    "compiled_snapshot_sha256": "9bf770ec77467dfa3c26047af28c7cd871eb3c1259e6a8b8812a2f973117bc52"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round03",
+    "status": "PASS",
+    "dataset_record_count": 1344,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1120,
+      "validation_count": 224,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "5a4947d98d863b1aed507f24553a2373fbeed4b5b31262bdf309c35126ca9ff2",
+    "compiled_snapshot_sha256": "50d726f039459b10bcbcf87ad97fe3a163281fd0c922190fac852b8883388e32"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round04",
+    "status": "PASS",
+    "dataset_record_count": 1792,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1554,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "f8c76e870db3c53b6a42303cfc9ad677d8c92484103a25539ca356d86a9e3832",
+    "compiled_snapshot_sha256": "7ba91ba5aac1749ac1d2eca45528ebef23665cd213f52eefd15439f555f7a534"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round05",
+    "status": "PASS",
+    "dataset_record_count": 2240,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2002,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "0ba748b4783187faa32706f86bda50183f15950b1ca60b11f5eb17d7ceab9b2b",
+    "compiled_snapshot_sha256": "6005c26f01fadd40f6d8cf50c65c80fe4b16dda83a50350bc2a8b96804181a17"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round06",
+    "status": "PASS",
+    "dataset_record_count": 2688,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2450,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "5838015774292f9f3eac44640c1775c99da4fe027e452bd245a9c3bf09df8a82",
+    "compiled_snapshot_sha256": "af0de974215278ed6d714a17fee4cc550d5325c00a35ae8b482516b946d3fff0"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round07",
+    "status": "PASS",
+    "dataset_record_count": 3136,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2884,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "5eb53dd583edc07ba4f33547d19ceb0c91faa1cdccf7020e348820a2bcfb497f",
+    "compiled_snapshot_sha256": "f0ad0bf0242cfdf0e200b59086476a4a9fbf369ccbae67ce1c504265131b0891"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round08",
+    "status": "PASS",
+    "dataset_record_count": 3584,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3332,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "8e97a0c9b2032da13af495e186d76591c207857b75b089912a6df8ebf0531549",
+    "compiled_snapshot_sha256": "4f695d3dd2fe00a44a35dd7eef5bcd52724d62e9c70704e07c2e2952f4de7293"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round09",
+    "status": "PASS",
+    "dataset_record_count": 4032,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3766,
+      "validation_count": 266,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "9c432b82796ead017d3795b5b120278f740a24fd5d4ff3288d64bdee6b9fd853",
+    "compiled_snapshot_sha256": "d01cd5d301763d009026909940062e00d0569642615ea60e50a09f839bdf14bc"
+  },
+  {
+    "experiment": "PDL1 packing-train-off Round10",
+    "round": "round10",
+    "status": "PASS",
+    "dataset_record_count": 4480,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 4172,
+      "validation_count": 308,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "8cb580c1fad357b46aa608abcf41f28cedbc72a55d010c5d2258406b931435c5",
+    "compiled_snapshot_sha256": "c079ba5926060eed820dd7fd6793abb9e5d679d32eb69a1fd347c287ce0ef090"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round01",
+    "status": "PASS",
+    "dataset_record_count": 448,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 364,
+      "validation_count": 84,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "cbe926b78e6023dab8daf078ab8c4505eb5b397529bb7ff03ec55bec92960e32",
+    "compiled_snapshot_sha256": "129458e3732bcf6ba88f20fbb6e2da167f26b1839c984e1255f7998d1c7d3633"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round02",
+    "status": "PASS",
+    "dataset_record_count": 896,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 714,
+      "validation_count": 182,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "6114dcea8ac8d52949faa2aa479ffa8f968137d618eb2b62c9ab0300cb5a6983",
+    "compiled_snapshot_sha256": "e8a6594fa07716dfb300049f1443e2211038d1ea2a42c46db15b73de61725631"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round03",
+    "status": "PASS",
+    "dataset_record_count": 1344,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1120,
+      "validation_count": 224,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "ddf2d96ea5d7fd61e84008907012a961ce3dec812ba0cd96bf311bb8e6aca8b6",
+    "compiled_snapshot_sha256": "79339d27fd082e049c265f3d94685122517f3a325ba1b75bf7e1b71bafd650d3"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round04",
+    "status": "PASS",
+    "dataset_record_count": 1792,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1554,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "1eed7853864ff52aa27293d54f5929946b8238e700edf1f15b1269921562d534",
+    "compiled_snapshot_sha256": "9e29a924e94f4d5cc36d8f5b59cf7a63bf5cf04d5f310966deb9f547875ffe4b"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round05",
+    "status": "PASS",
+    "dataset_record_count": 2240,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2002,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "e0b25963efd4dffcde1a87871753a11349121a9907ad330d1c8e555dae3318af",
+    "compiled_snapshot_sha256": "39434f443578480fe07aac7fc1400e4cbbaf6e5cce688e1c8004fc9206b94045"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round06",
+    "status": "PASS",
+    "dataset_record_count": 2688,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2450,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "f8c3b0e71ac052f0ac0ed5a7acd63893552d5537c3650ebc0c46a8914057bc19",
+    "compiled_snapshot_sha256": "fc01eb5d1cba745cda010bcfc2e111be027b5e9c2ee44ffe74b8432ff25ce281"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round07",
+    "status": "PASS",
+    "dataset_record_count": 3136,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2884,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "8dff2cb1769f1669b5e375c4eeb050a7e41327e700ac75d5dcbd9ac402e0b41e",
+    "compiled_snapshot_sha256": "8ef5169cb2c011f6b89be5ab31ba3994396120e10691c70719bd21b323fcf5e3"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round08",
+    "status": "PASS",
+    "dataset_record_count": 3584,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3332,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "b8f4d94a1e410e2aeb214b482088e1a7c8bb3174cd9bf55b4104fdfa3a8ad9e8",
+    "compiled_snapshot_sha256": "350a223db5983e87430afbd9b4ed5c43f7baa8455313c0660f4ba06e669b2e05"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round09",
+    "status": "PASS",
+    "dataset_record_count": 4032,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3766,
+      "validation_count": 266,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "f62dd1edc9ee73163f6a2fe60f805e2a5c7ceadd940bc62107d707dd40b10348",
+    "compiled_snapshot_sha256": "f21362bbd659626c6f7263af8ad8af856384f5d4acb0cd83ca49638f1c05333b"
+  },
+  {
+    "experiment": "PDL1 Seed2 Round10",
+    "round": "round10",
+    "status": "PASS",
+    "dataset_record_count": 4479,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 4172,
+      "validation_count": 307,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "861edffd4a40a6bac02575b20dae766f971de4c2621e4fbed37625f4a1ced065",
+    "compiled_snapshot_sha256": "75965b53749f0f7e909b268945c5ce76be0eceeee782c9bbeb4858c5a09681fd"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round01",
+    "status": "PASS",
+    "dataset_record_count": 448,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 364,
+      "validation_count": 84,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "dc01fe1c7d122bedc42d4db972f81fd03d93a4515d71b945d18d14b455748b4a",
+    "compiled_snapshot_sha256": "49f95885f029fc2b996e117690995938f84614e5bcd2d0ad961c2606df28ecde"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round02",
+    "status": "PASS",
+    "dataset_record_count": 896,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 714,
+      "validation_count": 182,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "11d4189905fac1fb930a7a6934e8877ea00d2c50e3a4ba552d47467b36053261",
+    "compiled_snapshot_sha256": "5338798bad0e062d6bcb3428925c7dfdbf851dbafbe34ffde94be500929d1121"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round03",
+    "status": "PASS",
+    "dataset_record_count": 1344,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1120,
+      "validation_count": 224,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "84e079adeaf36c8b247a7d19e18927f0ef4d56fa0d54dd80cc59b2e26a3520d0",
+    "compiled_snapshot_sha256": "eaf57bda58719dfecb599885d5127543fb25e5004f72ed216b25c26353e8677d"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round04",
+    "status": "PASS",
+    "dataset_record_count": 1792,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 1554,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "15714e20f41ecfc99b402fab523d713dd3924512938e9d23f74ff6b2a85e25c9",
+    "compiled_snapshot_sha256": "0ae392f3e1ba135309560927f03312788b544fcff1c77557573c75cfa1c09539"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round05",
+    "status": "PASS",
+    "dataset_record_count": 2240,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2002,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "03b37b4cf87199bb8ff7b3ba857095f5f4ef077a363d7c41880ff29280abef63",
+    "compiled_snapshot_sha256": "b20a386e5b04d81ce6f9bf4553b5cf2fba65832c78de56d50c07d709e9b85c76"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round06",
+    "status": "PASS",
+    "dataset_record_count": 2688,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2450,
+      "validation_count": 238,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "81055d5c308d65e1233964e2af6b4fe25049240072047e85ca0d583b876632b3",
+    "compiled_snapshot_sha256": "958b22cb92a560d51254fc3f8461dccd1d95e1bbdc4e4d8632bf1cfc07339219"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round07",
+    "status": "PASS",
+    "dataset_record_count": 3136,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 2884,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "2ef93b50c99ab660a62c545a0d97208b64e7cfbabdd5b8814075b8ab5ed4c5b1",
+    "compiled_snapshot_sha256": "5c838ad3ee609eaedad80cc97b645b3091f41254347c70d906c6b40ab91e843a"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round08",
+    "status": "PASS",
+    "dataset_record_count": 3584,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3332,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "92825d6bff2d594578faace91eb0704acb26694186c10f07e88135e957f6c494",
+    "compiled_snapshot_sha256": "5b1409c32aa633cbba392c6c1c0308c682590e55af74433b2181837a4bebf8c4"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round09",
+    "status": "PASS",
+    "dataset_record_count": 4032,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 3766,
+      "validation_count": 266,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "c1581800f1939d32071e01c886ca91876f9209e7d041b863a94bd313fb3a506a",
+    "compiled_snapshot_sha256": "6edd61b5b35aa0e111ffbd978ac75c859976dfb5e152b13046481670db3ad7ff"
+  },
+  {
+    "experiment": "PDL1 Seed3 Round10",
+    "round": "round10",
+    "status": "PASS",
+    "dataset_record_count": 4479,
+    "split": {
+      "method": "FIXED_SCAFFOLD",
+      "train_count": 4172,
+      "validation_count": 307,
+      "validation_scaffolds": [
+        "HHH_bc_14026",
+        "HHH_ems_00334",
+        "HHH_ems_01688",
+        "HHH_ems_02374",
+        "HHH_ems_03688",
+        "HHH_ems_04467"
+      ]
+    },
+    "candidate_checkpoint_sha256": "fb3ee3d25d701916397138ffaf63869a6fe8a36d9c2029fc7fcd7e346106a522",
+    "compiled_snapshot_sha256": "fabe4207b43384197a65609762070c7fb36611dd01471994fc2065358fd26e9e"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round01",
+    "status": "PASS",
+    "dataset_record_count": 442,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 350,
+      "validation_count": 92,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "b8b5963c5dee73af2bd5e4db762c536c1a65ad588c3483c8dd3b316169165b42",
+    "compiled_snapshot_sha256": "9cede250a186ae0a5038e72be8d7199947e3cf964e5ad2932a4dced4781565f6"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round02",
+    "status": "PASS",
+    "dataset_record_count": 879,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 717,
+      "validation_count": 162,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "7a1bf2f30d9a3c8de1b2ea1327b5b592bca00f854fe48f5c86432fa6f14eff23",
+    "compiled_snapshot_sha256": "b9a88f08cb38787eac259072f07d778048d87f1889c1e8b90216852c388051ae"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round03",
+    "status": "PASS",
+    "dataset_record_count": 1312,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 1024,
+      "validation_count": 288,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "949881040cff25ca6ea0d31932bd3ebeebf9274fadc0c761376ec0837474b2f7",
+    "compiled_snapshot_sha256": "0015d5ffd4833476b3472687f9779148e0a5cd804910036ea073e4f6ac1af325"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round04",
+    "status": "PASS",
+    "dataset_record_count": 1712,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 1382,
+      "validation_count": 330,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "e6f05a855ac2b38c2b3bab1b24e38d35da4cc92b3388740228e94b4f326d7099",
+    "compiled_snapshot_sha256": "f061342fbcdd1401626ecbacdc595510756526ac620a61b39d0a195ca87cf86b"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round05",
+    "status": "PASS",
+    "dataset_record_count": 2132,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 1679,
+      "validation_count": 453,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "7a3e4a8a3678a4688514547d4b022ae8667fd79bd8414a9e03614a4133cee2b3",
+    "compiled_snapshot_sha256": "68b9c0486342d16944e4de2262ef6057664cfbcd7981c5d6c9c07b6d77a0f301"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round06",
+    "status": "PASS",
+    "dataset_record_count": 2558,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 2024,
+      "validation_count": 534,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "a1f3be88d069e1a097297d8a7ec174f4580c635964bed5d8b011310b9c47e275",
+    "compiled_snapshot_sha256": "ffa45a1a95df4a1db43e1f152ea68f6fda8fd33ffcd59afa084c9b40c10b11ee"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round07",
+    "status": "PASS",
+    "dataset_record_count": 2953,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 2375,
+      "validation_count": 578,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "f85afe8b717b4a43a796dacf8160fb167d58ba07e899c4e8a8a45553e4b623a6",
+    "compiled_snapshot_sha256": "4ff161b7cce6631a78aa4524608b974e3db5e3923fee5e793c589b880f4d7c83"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round08",
+    "status": "PASS",
+    "dataset_record_count": 3384,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 2722,
+      "validation_count": 662,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "4d003c5820f458c42c555db172757eefef09e332962505e2513478207744d8d4",
+    "compiled_snapshot_sha256": "50d8eaeb687370dfee18ad7068bbbdbe9addc1d1590badcf250140abc87a60b2"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round09",
+    "status": "PASS",
+    "dataset_record_count": 3794,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 2987,
+      "validation_count": 807,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "5e5b7d80aa3e935b385d8ff63bebbab5faf4c008a4ea52346707aae4ad09cc9a",
+    "compiled_snapshot_sha256": "dbd8b4d8c2a69faf413cc6b97747d6590a75682497444e6777dc228ffeee3a62"
+  },
+  {
+    "experiment": "IL7RA Round10",
+    "round": "round10",
+    "status": "PASS",
+    "dataset_record_count": 4233,
+    "split": {
+      "method": "FIXED_IL7RA_INTERNAL_CLUSTER",
+      "split_spec_sha256": "40404ea275f532d85890393b78d0448fb3eac7f6525385f1c6d5fea30e0c6098",
+      "train_count": 3370,
+      "validation_count": 863,
+      "validation_scaffolds": [
+        "HHH_bc_06588",
+        "HHH_bc_11616",
+        "HHH_bc_16061",
+        "HHH_bc_16270",
+        "HHH_ems_00026",
+        "HHH_ems_00178",
+        "HHH_ems_00351",
+        "HHH_ems_00371",
+        "HHH_ems_00477",
+        "HHH_ems_00623",
+        "HHH_ems_01272",
+        "HHH_ems_01277",
+        "HHH_ems_01322",
+        "HHH_ems_01555",
+        "HHH_ems_01666",
+        "HHH_ems_01726",
+        "HHH_ems_03181",
+        "HHH_ems_03304",
+        "HHH_ems_03489",
+        "HHH_ems_03521",
+        "HHH_ems_03524",
+        "HHH_ems_03640",
+        "HHH_ems_03658",
+        "HHH_ems_03702",
+        "HHH_ems_03781",
+        "HHH_ems_03826",
+        "HHH_ems_03844",
+        "HHH_ems_03883",
+        "HHH_ems_04059",
+        "HHH_ems_04215",
+        "HHH_ems_04347",
+        "HHH_ems_04875"
+      ]
+    },
+    "candidate_checkpoint_sha256": "493877b114b6ddbd74a0e5d1a58933f1cdb76ab34e45e234cbd94f5f88cebeb1",
+    "compiled_snapshot_sha256": "305b6d6b3539138f379c8ccffa42f55265c5748cbdd7b501e6b35b208640e9e4"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round01",
+    "status": "PASS",
+    "dataset_record_count": 406,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 322,
+      "validation_count": 84,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "5171dc92cdd7e693f7ce62675f609a4db18d52f47832a514d2a7746900c4135c",
+    "compiled_snapshot_sha256": "e64a6a58b10163e3b8e06331ea19e9cab24958134cc76c8278d61d5cca0588f5"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round02",
+    "status": "PASS",
+    "dataset_record_count": 812,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 644,
+      "validation_count": 168,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "b4cf75267cac96c5266658ef51295cdd1b200657f657aff1931e38f58f854a71",
+    "compiled_snapshot_sha256": "a2bdbd05c27b7b268fa6816dfd92f3bed5e64b9e33bb7d48abfcc43ed9a82287"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round03",
+    "status": "PASS",
+    "dataset_record_count": 1218,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 966,
+      "validation_count": 252,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "768e2b3b07985ab8471be46286a0edc1c0b075a355db718112ceb801d612c830",
+    "compiled_snapshot_sha256": "c1b8aa9fcda0e25dc7625df6a2492231d52a43e6ff5d44b28179b984a2131ee9"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round04",
+    "status": "PASS",
+    "dataset_record_count": 1624,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 1288,
+      "validation_count": 336,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "3a8b37acd62c3397f110544780b06c10b8dc17d20f0e30c4b2ca4dfb9c4d9a58",
+    "compiled_snapshot_sha256": "40ce53a199060613999e08ac17ed8362abea978f7a30b82c4e86cb9afa2dc17c"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round05",
+    "status": "PASS",
+    "dataset_record_count": 2021,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 1610,
+      "validation_count": 411,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "e4f935a27f33447a8cbbed4792f942a003e5feb7a371149b1beadbbf61e26ab5",
+    "compiled_snapshot_sha256": "5d77a68330a3dd756c8bef4b658205db3d19aedcb53b2cbe2ffe86bf7328534d"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round06",
+    "status": "PASS",
+    "dataset_record_count": 2427,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 1932,
+      "validation_count": 495,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "78a191ccfce5b898534545242c1c1151c6e34e65059e96ade2cb4b890e03256a",
+    "compiled_snapshot_sha256": "957ed997d4abfbb498d7d7566bfc85919c2035576a13058f269e6769cf5b56a3"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round07",
+    "status": "PASS",
+    "dataset_record_count": 2833,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 2254,
+      "validation_count": 579,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "5b564d802cfeaeeabc5840390778faef1c1fc0e211a2b0c44fdb6e604561f680",
+    "compiled_snapshot_sha256": "b560a87c77d29df6f076276ae3e284b60e7ce7bae610953f48c6181ec9c287d9"
+  },
+  {
+    "experiment": "HER2 accepted Round02",
+    "round": "round08",
+    "status": "PASS",
+    "dataset_record_count": 3239,
+    "split": {
+      "method": "FIXED_HER2_INTERNAL_CLUSTER",
+      "split_spec_sha256": "24f1827ba6b0b7a07712d6c9c230a08a4f913560d7215ac458ecf484dca3ca43",
+      "train_count": 2576,
+      "validation_count": 663,
+      "validation_scaffolds": [
+        "HHH_bc_05192",
+        "HHH_bc_09133",
+        "HHH_bc_09149",
+        "HHH_bc_10479",
+        "HHH_bc_13042",
+        "HHH_bc_16373",
+        "HHH_ems_00085",
+        "HHH_ems_00268",
+        "HHH_ems_00419",
+        "HHH_ems_00504",
+        "HHH_ems_00896",
+        "HHH_ems_01117",
+        "HHH_ems_01135",
+        "HHH_ems_01463",
+        "HHH_ems_01623",
+        "HHH_ems_01689",
+        "HHH_ems_02787",
+        "HHH_ems_03060",
+        "HHH_ems_03303",
+        "HHH_ems_03489",
+        "HHH_ems_03883",
+        "HHH_ems_04191",
+        "HHH_ems_04302"
+      ]
+    },
+    "candidate_checkpoint_sha256": "815f0bbc505e38dfd9dc3b74b782883a41ff0be3e3f59d6b23dee0667ed7cd37",
+    "compiled_snapshot_sha256": "8711fcb7fada8e32240ce6b2805ad5e6f6e0ebac5943b59c0ebf1417c3fd6718"
+  }
+]

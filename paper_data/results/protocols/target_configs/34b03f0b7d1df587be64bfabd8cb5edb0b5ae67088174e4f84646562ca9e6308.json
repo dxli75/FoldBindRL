@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "context": "/public/ldx/x_proj/FoldBindRL_next/cache/generalized_scaffold_pose_contexts/4106752b799ccb365c0f06bf55c693312aebb157d5ff7218809675412154138d.json",
+    "field": "/public/ldx/x_proj/FoldBindRL_next/cache/interaction_fields/5c75050dcf6a4ee83af6b203f4bad6a20ef5954711c40b57a070a7fb39040c1d.json",
+    "metric_source_workplan": "/public/ldx/x_proj/FoldBindRL_next/cache/terminal_workplans/ba9667ae39a79cd493f29dbcc4bc3670c5149957285e5a218fc06d82f720ea7c.json",
+    "packing_features": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/il7ra_full4096_runtime/target-b587vhsz/selected_packing_features.json",
+    "packing_roots": "/public/ldx/x_proj/FoldBindRL_next/cache/packing_bound_seed_roots/dbbfcfb55e2612f60f044c4b6e47a8086483163297036869224f770eba4dc120.json",
+    "scaffold_root": "/public/ldx/x_proj/FoldBindRL_next/resources/scaffold_library/raw/cao_2021/scaffolds",
+    "target_manifest": "/public/ldx/x_proj/FoldBindRL_next/resources/targets/il7ra_generic_v1/manifests/target_manifest.json",
+    "target_patch": "/public/ldx/x_proj/FoldBindRL_next/resources/target_patches/il7ra_generic_wide_v1/design_patch.yaml",
+    "verified_contexts": "/public/ldx/x_proj/FoldBindRL_next/cache/rotamer_verified_contexts/c1328b238e8b8062b8fa6d824eb7ec7e838374d59ce3b8a6cef29f1184f4aa15.json"
+  },
+  "boltz2": {
+    "timeout_seconds": 43200
+  },
+  "boltz_cache": "/public/ldx/x_proj/FoldBindRL_next/cache/boltz2",
+  "boltz_executable": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/il7ra_full4096_runtime/trainer-cic3xcwj/project/scripts/experimental/il7ra_runtime_foundation/binding-ne7_zw4i/boltz",
+  "boltz_python": "/public/ldx/program/miniconda3/envs/foldbindrl_boltz2/bin/python",
+  "contract": "IL7RA_SEARCH_CONFIG_V1",
+  "esm_fold": "/public/ldx/program/miniconda3/envs/foldbindrl_esmfold/bin/esm-fold",
+  "esmfold": {
+    "chunk_size": 128,
+    "max_tokens_per_batch": 1024,
+    "num_recycles": 4,
+    "timeout_seconds": 7200
+  },
+  "il7ra_search_inputs": {
+    "geometry_mask": {
+      "file_sha256": "9418993f6e222cb25e170f2b87409ca9666333968bd2287dbdfd5d2e47ed412c",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/il7ra_full4096_runtime/trainer-cic3xcwj/project/scripts/experimental/il7ra_geometry/binding-fzml35xw/masks/36c8d5401e50e7ee7f1b8db8b3f841a36c516e2a715a62962971dde7a1af257d.json"
+    },
+    "native_feature": {
+      "file_sha256": "1514190dceb06f1e162efa41e71e8abb662f88051a3a19188618ab60fdf5250f",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/il7ra_full4096_runtime/target-b587vhsz/selected_packing_features.json"
+    },
+    "portfolio": {
+      "file_sha256": "44ece2f586d7008c1bfcfd9054ce49c9d75c1d7b4433599f0131eb4d8d6cd82c",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/il7ra_full4096_runtime/trainer-cic3xcwj/project/scripts/experimental/il7ra_search/config-y3i4h0ch/portfolio.json"
+    },
+    "query": {
+      "file_sha256": "8ced866df3d363e4d603dffc798120d327cb3dcbc4ce90c4346205fae43b2349",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/il7ra_full4096_runtime/trainer-cic3xcwj/project/scripts/experimental/il7ra_search/config-y3i4h0ch/query.json"
+    },
+    "verified": {
+      "file_sha256": "c1328b238e8b8062b8fa6d824eb7ec7e838374d59ce3b8a6cef29f1184f4aa15",
+      "path": "/public/ldx/x_proj/FoldBindRL_next/cache/rotamer_verified_contexts/c1328b238e8b8062b8fa6d824eb7ec7e838374d59ce3b8a6cef29f1184f4aa15.json"
+    }
+  },
+  "mkdssp": "/public/ldx/program/miniconda3/envs/dssp_env/bin/mkdssp",
+  "on_demand_packing": {
+    "candidate_limit": 16,
+    "cumulative_probability": 0.99,
+    "enabled": true,
+    "geometry_audit": "/public/ldx/x_proj/FoldBindRL_next/cache/sidechain_geometry_source_audits/2d3ecb6d0532416fae7298a5105e368fbeb6c0e552cf29496c5b88f117e00ec9.json",
+    "proposal_multiplier": 4,
+    "receptor": "/public/ldx/x_proj/FoldBindRL_next/resources/targets/il7ra_generic_v1/normalized/clean_il7ra_generic_v1.pdb",
+    "role": "PHYSICAL_FEASIBILITY_VALIDATOR_AND_PERSISTED_PACKING_EVIDENCE_PROVIDER",
+    "rotamer_index_artifact": "/public/ldx/x_proj/FoldBindRL_next/cache/rotamer_index_manifests/090c5a55aba6d5a1b1434dbacc16a6fa440d588e3d744db622eda175ebabc5c9.json"
+  },
+  "physical_gpu_id": 3,
+  "search_actual_parameters": {
+    "c_puct": 2.5,
+    "inference_batch_size": 32,
+    "maximum_branching": 4,
+    "simulations_per_root": 12
+  },
+  "target_id": "il7ra_generic_v1",
+  "training_enabled": false
+}

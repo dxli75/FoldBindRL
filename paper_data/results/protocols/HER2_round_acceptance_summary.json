@@ -1,0 +1,66 @@
+[
+  {
+    "round": "round01",
+    "status": "PASS",
+    "parameter_update_executed": true,
+    "promotion_executed": true,
+    "parent_checkpoint_fallback_executed": false,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/5171dc92cdd7e693f7ce62675f609a4db18d52f47832a514d2a7746900c4135c.pt"
+  },
+  {
+    "round": "round02",
+    "status": "PASS",
+    "parameter_update_executed": true,
+    "promotion_executed": true,
+    "parent_checkpoint_fallback_executed": false,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/b4cf75267cac96c5266658ef51295cdd1b200657f657aff1931e38f58f854a71.pt"
+  },
+  {
+    "round": "round03",
+    "status": "PASS",
+    "parameter_update_executed": false,
+    "promotion_executed": false,
+    "parent_checkpoint_fallback_executed": true,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/768e2b3b07985ab8471be46286a0edc1c0b075a355db718112ceb801d612c830.pt"
+  },
+  {
+    "round": "round04",
+    "status": "PASS",
+    "parameter_update_executed": false,
+    "promotion_executed": false,
+    "parent_checkpoint_fallback_executed": true,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/3a8b37acd62c3397f110544780b06c10b8dc17d20f0e30c4b2ca4dfb9c4d9a58.pt"
+  },
+  {
+    "round": "round05",
+    "status": "PASS",
+    "parameter_update_executed": false,
+    "promotion_executed": false,
+    "parent_checkpoint_fallback_executed": true,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/e4f935a27f33447a8cbbed4792f942a003e5feb7a371149b1beadbbf61e26ab5.pt"
+  },
+  {
+    "round": "round06",
+    "status": "PASS",
+    "parameter_update_executed": false,
+    "promotion_executed": false,
+    "parent_checkpoint_fallback_executed": true,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/78a191ccfce5b898534545242c1c1151c6e34e65059e96ade2cb4b890e03256a.pt"
+  },
+  {
+    "round": "round07",
+    "status": "PASS",
+    "parameter_update_executed": false,
+    "promotion_executed": false,
+    "parent_checkpoint_fallback_executed": true,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/5b564d802cfeaeeabc5840390778faef1c1fc0e211a2b0c44fdb6e604561f680.pt"
+  },
+  {
+    "round": "round08",
+    "status": "PASS",
+    "parameter_update_executed": false,
+    "promotion_executed": false,
+    "parent_checkpoint_fallback_executed": true,
+    "candidate_checkpoint": "/public/ldx/x_proj/FoldBindRL_next/scripts/experimental/her2_training_runtime/base-bynlsypm/project/runs/her2_online/fresh10-xt3bubni/cache/generation4_reward_v4_no_anchor_joint_policy_value_v3_delayed_credit_quarantined_candidates/815f0bbc505e38dfd9dc3b74b782883a41ff0be3e3f59d6b23dee0667ed7cd37.pt"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "design_spec_fingerprint": "dcc5c00d5d780fbc2e0695fc6553df87569866c683ec2d1428aa7897ca6d3356",
+  "manifest_version": "1.0.0",
+  "normalized_receptor": {
+    "chain_id": "A",
+    "first_residue": 1,
+    "last_residue": 569,
+    "normalization_contract": "first-model-single-chain-standard-aa-renumbered-v1",
+    "path": "targets/her2_ecd_affibody_site_v1/normalized/clean_her2_ecd_affibody_site_v1.pdb",
+    "residue_count": 569,
+    "resource_id": "her2_ecd_affibody_site_v1_receptor_only_v1",
+    "sha256": "8758f0aa5a43746f580f744f533a46d5cef6aaf4bd41fd6c22d50977cdac87a9"
+  },
+  "source_structure": {
+    "path": "targets/her2_ecd_affibody_site_v1/source/3MZW.pdb",
+    "receptor_chain": "A",
+    "resource_id": "her2_ecd_affibody_site_v1_source_3mzw_v1",
+    "sha256": "90d9369b25d25707d657b68e7c8d36d946abce305d3a154d46c75d9ec9970a7a"
+  },
+  "target_id": "her2_ecd_affibody_site_v1"
+}

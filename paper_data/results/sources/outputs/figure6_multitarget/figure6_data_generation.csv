@@ -1,0 +1,4 @@
+﻿target,trained_model,attempts,terminal,reward_ready,reward_ready_percent,yield_weighted_reward,af3_terminal_high_confidence,af3_terminal_high_confidence_percent,af3_all_mapping_high_confidence,diagnostic_high_confidence
+PD-L1,round10_policy_value4,530,522,416,78.49056603773585,0.38454877971726587,32,6.037735849056604,32,0
+IL7RA,round10,530,524,213,40.18867924528302,0.06422669539395073,20,3.7735849056603774,20,0
+HER2,round02,530,492,34,6.415094339622642,0.007926217596721392,6,1.1320754716981132,6,0

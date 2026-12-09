@@ -1,0 +1,32 @@
+[
+  {
+    "omitted_duplicate": "results/sources/outputs/manuscript/supplementary_tables_audit_20261025/Table_S1_root_high_reward_yields.csv",
+    "retained_file": "results/supplementary/Table_S1_root_high_reward_yields.csv",
+    "sha256": "9384278a82d1a63f375ab1eb5fadc15448a9f04fb19f7b102d138244ff67004c"
+  },
+  {
+    "omitted_duplicate": "results/sources/outputs/manuscript/supplementary_tables_audit_20261025/Table_S2_root_interface_components.csv",
+    "retained_file": "results/supplementary/Table_S2_root_interface_components.csv",
+    "sha256": "6f2505c5f0296157b91e090bd2fa75448855961db9514333071f31b869d89480"
+  },
+  {
+    "omitted_duplicate": "results/sources/outputs/manuscript/supplementary_tables_audit_20261025/Table_S3_all_unique_sequence_index.csv",
+    "retained_file": "results/supplementary/Table_S3_all_unique_sequence_index.csv",
+    "sha256": "a2267fc9cf13018641ccbbd0e3cea95f919c293c2d185346e5afba54e42a699e"
+  },
+  {
+    "omitted_duplicate": "results/sources/outputs/manuscript/supplementary_tables_audit_20261025/Table_S3_high_patch_candidates.csv",
+    "retained_file": "results/supplementary/Table_S3_high_patch_candidates.csv",
+    "sha256": "f560af09241d40fb1df28376290d54e802ff5f6cd16002ad512615edbca6a809"
+  },
+  {
+    "omitted_duplicate": "results/sources/outputs/manuscript/supplementary_tables_audit_20261025/Table_S3_joint_pass_candidates.csv",
+    "retained_file": "results/supplementary/Table_S3_joint_pass_candidates.csv",
+    "sha256": "47eb7c4a879c3a61ca19b642ac5b9fb51850ab48d0844a5b831abd8637b4a24d"
+  },
+  {
+    "omitted_duplicate": "results/sources/training_seed_supplement_20261012/per_attempt_results.json",
+    "retained_file": "results/sources/results_extension_20260921/training_seeds_master.json",
+    "sha256": "88a94d85487248292cfda0d979f1e227b27f8f655c02cff6226df132470257b6"
+  }
+]

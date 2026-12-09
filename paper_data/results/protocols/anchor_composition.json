@@ -1,0 +1,121 @@
+{
+  "IL7RA": {
+    "source": {
+      "server_path": "/public/ldx/x_proj/FoldBindRL_next/cache/interaction_fields/5c75050dcf6a4ee83af6b203f4bad6a20ef5954711c40b57a070a7fb39040c1d.json",
+      "sha256": "6d16246f5d3d2486ef9c539b04b478f600667123e83a0c1fd3f453c4378d59b1",
+      "pack": "objects-0007.zip"
+    },
+    "count": 45,
+    "composition": {
+      "HYDROGEN_BOND_ACCEPTOR": 12,
+      "AROMATIC": 6,
+      "HYDROPHOBIC": 9,
+      "HYDROGEN_BOND_DONOR": 11,
+      "POSITIVE_CHARGE": 3,
+      "NEGATIVE_CHARGE": 4
+    },
+    "patch_labels": [
+      "15",
+      "17",
+      "41",
+      "42",
+      "43",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66",
+      "67",
+      "86",
+      "88",
+      "122",
+      "123",
+      "175",
+      "176",
+      "177"
+    ]
+  },
+  "HER2": {
+    "source": {
+      "server_path": "/public/ldx/x_proj/FoldBindRL_next/cache/interaction_fields/41e52d703ff3717d0a0b0f4342f7728e49f5b6d66244fbf2997e1e3cbc10cab0.json",
+      "sha256": "e7128eebba6ae58942edc63dfc661d9f4ea9548e7afaadd4a4371584b37d33da",
+      "pack": "objects-0007.zip"
+    },
+    "count": 54,
+    "composition": {
+      "NEGATIVE_CHARGE": 12,
+      "HYDROGEN_BOND_ACCEPTOR": 21,
+      "HYDROPHOBIC": 6,
+      "HYDROGEN_BOND_DONOR": 12,
+      "POSITIVE_CHARGE": 2,
+      "AROMATIC": 1
+    },
+    "patch_labels": [
+      "363",
+      "364",
+      "366",
+      "367",
+      "370",
+      "386",
+      "387",
+      "388",
+      "389",
+      "390",
+      "392",
+      "393",
+      "395",
+      "396",
+      "418",
+      "419",
+      "420",
+      "421",
+      "425",
+      "476",
+      "477",
+      "478",
+      "492",
+      "493",
+      "494",
+      "495",
+      "496",
+      "507",
+      "508"
+    ]
+  },
+  "PDL1": {
+    "source": {
+      "local_path": "D:\\program\\foldbindrl\\gpu0_dependencies_current\\inputs\\cache\\interaction_fields\\de992963c0ed2f23c5104ec342c369b53fa012a87fc23257df85072d7908687d.json",
+      "sha256": "27da047fe5c8a430c4a55670fee759a4ea03a0e02985a272d8d32f45db130705"
+    },
+    "count": 34,
+    "composition": {
+      "HYDROGEN_BOND_ACCEPTOR": 9,
+      "NEGATIVE_CHARGE": 5,
+      "HYDROPHOBIC": 7,
+      "HYDROGEN_BOND_DONOR": 7,
+      "AROMATIC": 3,
+      "POSITIVE_CHARGE": 3
+    },
+    "patch_labels": [
+      "2",
+      "6",
+      "9",
+      "37",
+      "39",
+      "41",
+      "49",
+      "59",
+      "96",
+      "98",
+      "100",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106",
+      "107",
+      "108"
+    ]
+  }
+}

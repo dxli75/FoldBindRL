@@ -1,0 +1,31 @@
+patch_version: 1.0.0
+patch_id: il7ra_generic_wide_v1_design_patch_v1
+target_id: il7ra_generic_v1
+receptor_resource_id: il7ra_generic_v1_receptor_only_v1
+chain_id: A
+residues:
+- 15
+- 17
+- 41
+- 42
+- 43
+- 61
+- 62
+- 63
+- 64
+- 65
+- 66
+- 67
+- 86
+- 88
+- 122
+- 123
+- 175
+- 176
+- 177
+derivation:
+  mode: native_partner_contact_6A_sequence_mapped
+  source_partner: IL7_chain_A_in_3DI2
+  source_receptor_chain: B
+  normalization_mapping: source_chain_order_to_normalized_chain_order
+native_contact_pattern_required: false
